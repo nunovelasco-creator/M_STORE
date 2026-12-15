@@ -1,0 +1,178 @@
+#!/usr/bin/env python3
+"""Aggregate explicitly allowed public GitHub release catalogs; no code or packages republished."""
+import copy
+import hashlib
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VER = re.compile(r'^\d+\.\d+\.\d+$')
+ID = re.compile(r'^[a-z0-9][a-z0-9_-]*$')
+HEX = re.compile(r'^[0-9a-f]{64}$')
+OWNER = 'nunovelasco-creator'
+MAX_CATALOG = 2 * 1024 * 1024
+TOKEN = os.environ.get('GITHUB_TOKEN', '')
+
+def read_url(url, limit, api=False):
+    parsed = urllib.parse.urlparse(url)
+    if parsed.scheme != 'https' or parsed.hostname not in ('github.com','api.github.com','raw.githubusercontent.com'):
+        raise ValueError('Unapproved URL')
+    headers = {'User-Agent':'M-STORE-catalog-sync'}
+    if api:
+        headers['Accept'] = 'application/vnd.github+json'
+        if TOKEN:
+            headers['Authorization'] = 'Bearer ' + TOKEN
+    with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=45) as response:
+        data = response.read(limit+1)
+        if len(data) > limit:
+            raise ValueError('Response too large')
+        return data
+
+def api(path):
+    return json.loads(read_url('https://api.github.com/repos/'+path, 8*1024*1024, True))
+
+def artifact_index(repo, tag, initial=None):
+    release = initial if initial is not None else api(repo+'/releases/tags/'+urllib.parse.quote(tag,safe=''))
+    if release.get('draft') or release.get('prerelease'):
+        raise ValueError('Not a published stable catalog release: '+repo+'/'+tag)
+    return {a['name']:a for a in release.get('assets',[]) if a.get('state')=='uploaded'}
+
+def resolve_asset(repo, url, name, indices):
+    p = urllib.parse.urlparse(url)
+    parts = urllib.parse.unquote(p.path).split('/')
+    prefix = ['']+repo.split('/')+['releases','download']
+    if p.scheme != 'https' or p.netloc != 'github.com' or p.query or p.fragment or parts[:5] != prefix or len(parts)<7 or parts[-1]!=name:
+        raise ValueError('Artifact outside its public release repository: '+url)
+    tag = '/'.join(parts[5:-1])
+    if tag not in indices:
+        indices[tag] = artifact_index(repo,tag)
+    asset = indices[tag].get(name)
+    if not asset:
+        raise ValueError('Missing published asset: '+name)
+    return asset
+
+def verify_asset(asset, sha, size=None):
+    if not isinstance(sha,str) or not HEX.fullmatch(sha):
+        raise ValueError('Missing/invalid SHA256: '+asset['name'])
+    if asset.get('digest') != 'sha256:'+sha:
+        raise ValueError('SHA256 differs from GitHub release metadata: '+asset['name'])
+    if size is not None and (type(size) is not int or size<=0 or size!=asset.get('size')):
+        raise ValueError('Size differs: '+asset['name'])
+
+def load_source(repo):
+    if not repo.startswith(OWNER+'/') or repo.count('/')!=1:
+        raise ValueError('Source not in owner allowlist')
+    try:
+        release=api(repo+'/releases/tags/catalog')
+    except urllib.error.HTTPError as e:
+        if e.code==404:
+            return None
+        raise
+    indices={'catalog':artifact_index(repo,'catalog',release)}
+    a=indices['catalog'].get('catalog.json')
+    if not a:
+        raise ValueError('Catalog release exists but catalog.json missing: '+repo)
+    data=read_url(a['browser_download_url'],MAX_CATALOG)
+    verify_asset(a,hashlib.sha256(data).hexdigest(),len(data))
+    obj=json.loads(data)
+    if obj.get('schema') not in (1,2) or not isinstance(obj.get('components'),list) or not obj['components']:
+        raise ValueError('Invalid or empty release catalog: '+repo)
+    result=[]
+    seen=set()
+    for raw in obj['components']:
+        c=copy.deepcopy(raw)
+        cid,ver=c.get('id'),c.get('version')
+        if not isinstance(cid,str) or not ID.fullmatch(cid) or cid in seen or not isinstance(ver,str) or not VER.fullmatch(ver) or c.get('kind') not in ('app','tool'):
+            raise ValueError('Invalid component identity: '+str(cid))
+        seen.add(cid)
+        if 'highest' in c and (not isinstance(c['highest'],str) or not VER.fullmatch(c['highest']) or version_tuple(c['highest'])<version_tuple(ver)):
+            raise ValueError('Invalid highest version: '+cid)
+        art=c['artifact']
+        if art.get('name')!=cid+'@'+ver+'.tgz':
+            raise ValueError('Invalid artifact name: '+cid)
+        asset=resolve_asset(repo,art['url'],art['name'],indices)
+        verify_asset(asset,art.get('sha256'),art.get('size'))
+        art['url']=asset['browser_download_url']
+        requires=c.get('requires',{})
+        if not isinstance(requires,dict) or any(not ID.fullmatch(k) or not isinstance(v,str) or not VER.fullmatch(v) for k,v in requires.items()):
+            raise ValueError('Invalid requires: '+cid)
+        icon=c.get('icon')
+        if icon:
+            name=urllib.parse.unquote(urllib.parse.urlparse(icon).path.split('/')[-1])
+            try:
+                ia=resolve_asset(repo,icon,name,indices) if icon.startswith('https://') else indices['catalog'].get(icon)
+                if not ia or ia.get('size',0)>128*1024:
+                    raise ValueError('Icon absent/oversized')
+                if c.get('iconSha256'):
+                    verify_asset(ia,c['iconSha256'])
+                c['icon']=ia['browser_download_url']
+            except (ValueError, KeyError):
+                c.pop('icon',None);c.pop('iconSha256',None)
+        result.append(c)
+    return result
+
+def version_tuple(v):
+    return tuple(map(int,v.split('.')))
+
+def runtime_versions(components, shared):
+    versions={}
+    for c in components:
+        if c['id'] in shared:
+            versions.setdefault(c['id'],set()).add(c['version'])
+        for k,v in c.get('requires',{}).items():
+            if k in shared:
+                versions.setdefault(k,set()).add(v)
+    return versions
+
+def merge_sources(sources, shared):
+    result={}; owners={}; statuses={}
+    for repo, entries in sources:
+        if entries is None:
+            statuses[repo]={'status':'pending release catalog'}
+            continue
+        overlap=[c['id'] for c in entries if c['id'] in result and c!=result[c['id']]]
+        left=runtime_versions(list(result.values()),shared)
+        right=runtime_versions(entries,shared)
+        conflicts=[k for k in sorted(left.keys() & right.keys()) if left[k]!=right[k]]
+        if overlap or conflicts:
+            statuses[repo]={'status':'blocked: shared runtime review required','duplicate_ids':overlap,'runtime_conflicts':conflicts}
+            continue
+        for c in entries:
+            result[c['id']]=c
+            owners[c['id']]=repo
+        statuses[repo]={'status':'included','components':len(entries)}
+    return {'schema':2,'components':sorted(result.values(),key=lambda c:(c['kind']!='tool',c['id']))},statuses,owners
+
+def main():
+    conf=json.loads((ROOT/'sources.json').read_text())
+    loaded=[]
+    for src in conf['sources']:
+        repo=src['repo']
+        entries=load_source(repo)
+        if entries is None and src.get('required'):
+            raise ValueError('Required catalog missing: '+repo)
+        loaded.append((repo,entries))
+    catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']))
+    if not catalog['components']:
+        raise ValueError('Refusing to publish empty catalog')
+    # Preserve previously published sources on an accidental disappearance.
+    prev=ROOT/'status.json'
+    if prev.exists():
+        old=json.loads(prev.read_text())
+        for repo,st in old.get('sources',{}).items():
+            if st.get('status')=='included' and status.get(repo,{}).get('status')!='included':
+                raise ValueError('Previously included source no longer eligible: '+repo)
+    for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
+        p=ROOT/name; tmp=p.with_suffix('.tmp')
+        tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+        tmp.replace(p)
+    print(json.dumps(status,indent=2))
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,24 @@
+{
+  "sources": [
+    {
+      "repo": "nunovelasco-creator/M_Tube",
+      "required": true
+    },
+    {
+      "repo": "nunovelasco-creator/M_Vision-AI-",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Cockpit-Plus",
+      "required": false
+    }
+  ],
+  "sharedRuntimeIds": [
+    "cluster-render",
+    "waze-on-cluster",
+    "cockpit-fullview",
+    "idrive7-renderd",
+    "mgu-python",
+    "mgu-render"
+  ]
+}
