@@ -47,6 +47,10 @@
       ],
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
     }
-  ]
+  ],
+  "lastManualSyncRequest": {
+    "source": "nunovelasco-creator/M_Cockpit-Plus",
+    "release": "v1.2.1",
+    "date": "2026-12-15"
+  }
 }
-
