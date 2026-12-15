@@ -197,5 +197,27 @@
         }
       }
     }
+  ],
+  "offers": [
+    {
+      "id": "m_vision",
+      "kind": "app",
+      "title": "M_Vision AI",
+      "description": "Offline ADAS research and diagnostics. Release package pending.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "status": "Preparing release package"
+    },
+    {
+      "id": "id7_cockpit_plus",
+      "kind": "app",
+      "title": "M_Cockpit Plus",
+      "description": "FullView cockpit and custom instruments. Release and renderer compatibility pending.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "status": "Preparing release package"
+    }
   ]
 }

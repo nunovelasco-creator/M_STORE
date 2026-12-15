@@ -20,5 +20,19 @@
     "idrive7-renderd",
     "mgu-python",
     "mgu-render"
+  ],
+  "pendingApps": [
+    {
+      "repo": "nunovelasco-creator/M_Vision-AI-",
+      "id": "m_vision",
+      "title": "M_Vision AI",
+      "description": "Offline ADAS research and diagnostics. Release package pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_Cockpit-Plus",
+      "id": "id7_cockpit_plus",
+      "title": "M_Cockpit Plus",
+      "description": "FullView cockpit and custom instruments. Release and renderer compatibility pending."
+    }
   ]
 }

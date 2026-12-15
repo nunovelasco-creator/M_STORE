@@ -159,6 +159,15 @@ def main():
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))
     catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']))
+    # Pending apps are visible without an installable artifact; no license or payment implied.
+    ids={c['id'] for c in catalog['components']}
+    catalog['offers']=[]
+    for app in conf.get('pendingApps',[]):
+        if app['id'] not in ids:
+            state=status.get(app['repo'],{}).get('status','pending release catalog')
+            catalog['offers'].append({'id':app['id'],'kind':'app','title':app['title'],
+                'description':app['description'],'mguHmi':['ID7'],
+                'status':'Renderer compatibility review' if state.startswith('blocked:') else 'Preparing release package'})
     if not catalog['components']:
         raise ValueError('Refusing to publish empty catalog')
     # Preserve previously published sources on an accidental disappearance.
