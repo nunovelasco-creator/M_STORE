@@ -17,6 +17,16 @@ class MergeTest(unittest.TestCase):
         catalog,status,_=m.merge_sources([('a',[c('alpha',requires={'cluster-render':'0.8.24'})]),('b',[c('beta',requires={'cluster-render':'2.9.11'})])],{'cluster-render'})
         self.assertEqual(len(catalog['components']),1)
         self.assertEqual(status['b']['runtime_conflicts'],['cluster-render'])
+    def test_explicit_minimum_exception(self):
+        left=[c('alpha',requires={'cluster-render':'0.8.24'})]
+        right=[c('cluster-render','2.9.11',kind='tool'),c('id7_cockpit_plus',requires={'cluster-render':'2.9.11'})]
+        rule={'source':'b','runtime':'cluster-render','existing':['0.8.24'],'incoming':['2.9.11']}
+        catalog,status,_=m.merge_sources([('a',left),('b',right)],{'cluster-render'},[rule])
+        self.assertEqual(len(catalog['components']),3)
+        self.assertEqual(status['b']['reviewed_minimum_version_exceptions'],['cluster-render'])
+        right[0]['version']='3.0.0'
+        catalog,status,_=m.merge_sources([('a',left),('b',right)],{'cluster-render'},[rule])
+        self.assertEqual(len(catalog['components']),1)
     def test_duplicate(self):
         catalog,status,_=m.merge_sources([('a',[c('alpha')]),('b',[c('alpha','2.0.0')])],set())
         self.assertEqual(status['b']['duplicate_ids'],['alpha'])

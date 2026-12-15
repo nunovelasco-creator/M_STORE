@@ -34,5 +34,18 @@
       "title": "M_Cockpit Plus",
       "description": "FullView cockpit and custom instruments. Release and renderer compatibility pending."
     }
+  ],
+  "reviewedMinimumVersionExceptions": [
+    {
+      "source": "nunovelasco-creator/M_Cockpit-Plus",
+      "runtime": "cluster-render",
+      "existing": [
+        "0.8.24"
+      ],
+      "incoming": [
+        "2.9.11"
+      ],
+      "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
+    }
   ]
 }

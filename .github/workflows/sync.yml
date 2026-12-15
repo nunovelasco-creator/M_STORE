@@ -33,6 +33,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/mirror_packages.py
+      - name: Publish catalog for GitHub Releases sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view catalog >/dev/null 2>&1; then
+            gh release upload catalog catalog.json --clobber
+          else
+            gh release create catalog catalog.json --target main --title "M_STORE central catalog" --notes "Verified public packages; shared renderer coexistence not validated on a vehicle." --latest=false
+          fi
       - name: Publish catalog
         run: |
           git config user.name "github-actions[bot]"

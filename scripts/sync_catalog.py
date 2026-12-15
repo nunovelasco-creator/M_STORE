@@ -130,7 +130,7 @@ def runtime_versions(components, shared):
                 versions.setdefault(k,set()).add(v)
     return versions
 
-def merge_sources(sources, shared):
+def merge_sources(sources, shared, reviewed=()):
     result={}; owners={}; statuses={}
     for repo, entries in sources:
         if entries is None:
@@ -140,6 +140,14 @@ def merge_sources(sources, shared):
         left=runtime_versions(list(result.values()),shared)
         right=runtime_versions(entries,shared)
         conflicts=[k for k in sorted(left.keys() & right.keys()) if left[k]!=right[k]]
+        allowed=[]
+        for k in conflicts:
+            if any(rule.get('source')==repo and rule.get('runtime')==k
+                   and set(rule.get('existing',[]))==left[k] and set(rule.get('incoming',[]))==right[k]
+                   and any(c['id']==k and c['kind']=='tool' and c['version']==max(right[k],key=version_tuple) for c in entries)
+                   for rule in reviewed):
+                allowed.append(k)
+        conflicts=[k for k in conflicts if k not in allowed]
         if overlap or conflicts:
             statuses[repo]={'status':'blocked: shared runtime review required','duplicate_ids':overlap,'runtime_conflicts':conflicts}
             continue
@@ -147,6 +155,12 @@ def merge_sources(sources, shared):
             result[c['id']]=c
             owners[c['id']]=repo
         statuses[repo]={'status':'included','components':len(entries)}
+        if allowed:
+            statuses[repo]['reviewed_minimum_version_exceptions']=allowed
+            statuses[repo]['warning']='Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer.'
+            for entry in entries:
+                if entry['id']=='id7_cockpit_plus':
+                    entry['description']=entry.get('description','')+' | Shared renderer 2.9.11: test parked; simultaneous M_Tube overlays unverified.'
     return {'schema':2,'components':sorted(result.values(),key=lambda c:(c['kind']!='tool',c['id']))},statuses,owners
 
 def main():
@@ -158,7 +172,7 @@ def main():
         if entries is None and src.get('required'):
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))
-    catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']))
+    catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']),conf.get('reviewedMinimumVersionExceptions',[]))
     # Pending apps are visible without an installable artifact; no license or payment implied.
     ids={c['id'] for c in catalog['components']}
     catalog['offers']=[]
