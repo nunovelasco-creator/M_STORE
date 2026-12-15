@@ -1,0 +1,23 @@
+{
+  "sources": {
+    "nunovelasco-creator/M_Tube": {
+      "status": "included",
+      "components": 7
+    },
+    "nunovelasco-creator/M_Vision-AI-": {
+      "status": "pending release catalog"
+    },
+    "nunovelasco-creator/M_Cockpit-Plus": {
+      "status": "pending release catalog"
+    }
+  },
+  "component_sources": {
+    "m_tube": "nunovelasco-creator/M_Tube",
+    "m_tube_g": "nunovelasco-creator/M_Tube",
+    "m-tube-player": "nunovelasco-creator/M_Tube",
+    "m_tube_pcm": "nunovelasco-creator/M_Tube",
+    "m-tube-sabr-player": "nunovelasco-creator/M_Tube",
+    "m_tube_v2": "nunovelasco-creator/M_Tube",
+    "m_tube_v2_g": "nunovelasco-creator/M_Tube"
+  }
+}
