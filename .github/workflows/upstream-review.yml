@@ -2,10 +2,11 @@ name: M Upstream Sync - review only
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 5 * * *'
+    - cron: '37 8 * * *'
 permissions:
   contents: read
   issues: write
+  actions: read
 concurrency:
   group: m-upstream-review
   cancel-in-progress: false
@@ -21,7 +22,7 @@ jobs:
         shell: bash
         run: |
           python3 - <<'PY'
-          import json, os, subprocess, urllib.parse
+          import base64, json, os, subprocess, urllib.parse
           from pathlib import Path
 
           STORE = os.environ["STORE_REPO"]
@@ -34,7 +35,6 @@ jobs:
               ("M_Cockpit-Plus", "Hyperionism/idrive7-cockpit-plus", "fork", None, "", "Preserve menus, skins, shortcuts, HUD/DKOMBI editors, BACK navigation and shared renderer constraints."),
               ("M_eDRIVE", MONOREPO, "snapshot", PIN, "apps/edrive", "Three-way port app changes and kit; preserve SOC/SOH display offsets, raw readings, app identity and icon."),
               ("M_FaultScanner", MONOREPO, "snapshot", PIN, "apps/dtc_scanner", "Reapply overlay against the pinned source; preserve real diagnostic data, warnings, reports and reversible display-only exclusions."),
-              ("M_Tube", MONOREPO, "monitor", None, "kit", "App Kit watch only; review changes selectively, never automatically modify TubeHaus Provider or player architecture."),
           ]
 
           def api(endpoint):
@@ -71,24 +71,23 @@ jobs:
                   branch = source["default_branch"]
                   head = api("repos/" + upstream + "/commits/" + urllib.parse.quote(branch, safe=""))["sha"]
                   local_sha = None
+                  # Read the accepted source commit recorded by each autonomous pipeline.
+                  state_file=api("repos/" + local + "/contents/upstream-sync-state.json?ref=main")
+                  accepted=json.loads(base64.b64decode(state_file["content"]))
+                  if accepted["upstream"] != upstream:
+                      raise RuntimeError("Upstream configuration changed; review required")
+                  pin=accepted["commit"]
                   if mode == "fork":
-                      local_info = api("repos/" + local)
+                      local_info=api("repos/" + local)
                       if not local_info.get("fork") or local_info.get("parent", {}).get("full_name") != upstream:
                           raise RuntimeError("Fork parent changed; manual review required")
-                      local_branch = local_info["default_branch"]
-                      local_sha = api("repos/" + local + "/commits/" + urllib.parse.quote(local_branch, safe=""))["sha"]
-                      # Immutable SHAs; cross-fork comparison is supported within the fork network.
-                      result = compare(upstream, local_sha, head)
-                  elif mode == "snapshot":
-                      result = compare(upstream, pin, head)
-                  else:
-                      result = None
+                  result=compare(upstream,pin,head)
                   link = "https://github.com/" + upstream + "/commit/" + head
                   if result is not None:
                       if result["ahead_by"] == 0:
                           summary.append(f"- **{app}**: no new upstream commits.")
                           continue
-                      if mode == "snapshot" and result["status"] != "ahead":
+                      if result["status"] != "ahead":
                           raise RuntimeError("Pinned source is not an ancestor of upstream; review history manually")
                       base = result["merge_base_commit"]["sha"]
                       compare_link = f"https://github.com/{upstream}/compare/{base}...{head}"
@@ -110,7 +109,16 @@ jobs:
                           "run original and local regression tests; verify SDK-free package and dependencies; "
                           "validate on a parked vehicle where needed; approve and publish a new version separately. "
                           "Do not merge or publish automatically. Do not advance baseline until accepted.")
-                  status = create_review(title, body)
+                  # Report pending updates; open a review issue only when the latest
+                  # autonomous job completed unsuccessfully.
+                  workflow="upstream-auto.yml" if mode=="fork" else "publish.yml"
+                  runs=api(f"repos/{local}/actions/workflows/{workflow}/runs?per_page=1").get("workflow_runs",[])
+                  latest=runs[0] if runs else {}
+                  if latest.get("status")=="completed" and latest.get("conclusion")=="failure":
+                      body+="\n\nFailed automated integration: "+latest["html_url"]
+                      status=create_review(title,body)
+                  else:
+                      status="pending automated qualification or no relevant app changes"
                   summary.append(f"- **{app}**: [{head[:12]}]({link}) — {status}.")
               except Exception as exc:
                   failed = True
