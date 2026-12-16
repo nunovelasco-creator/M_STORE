@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [05048db3](https://github.com/nunovelasco-creator/M_STORE/commit/05048db3aaed4510be4fd477fc6167649fb17516) — 2026-12-16
+- **Última alteração na main:** [b132aa3c](https://github.com/nunovelasco-creator/M_STORE/commit/b132aa3caed307a0f9cd3a1a0f74bc85ac7e4f86) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -26,7 +26,7 @@
 | M&#95;Tube V2.0G Alpha 3 | 2.0.3 | Disponível no catálogo |
 | M&#95;Redline | 2.1.26 | Disponível no catálogo |
 | Maps on cluster | 0.7.1 | Disponível no catálogo |
-| M&#95;HEALT | 2.28.9 | Disponível no catálogo |
+| M&#95;HEALT | 2.28.10 | Disponível no catálogo |
 | M&#95;FaultScanner | 2.15.15 | Disponível no catálogo |
 | mgu-deploy | 0.8.47 | Dependência |
 | mgu-python | 1.0.3 | Dependência |
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [b132aa3c](https://github.com/nunovelasco-creator/M_STORE/commit/b132aa3caed307a0f9cd3a1a0f74bc85ac7e4f86) · 2026-12-16 — Sync verified public application catalogs
 - [05048db3](https://github.com/nunovelasco-creator/M_STORE/commit/05048db3aaed4510be4fd477fc6167649fb17516) · 2026-12-16 — Include the verified M&#95;HEALT 2.28.10 icon-only package
 - [4feb271d](https://github.com/nunovelasco-creator/M_STORE/commit/4feb271d289fd60a7cc020715348e4afc6ad58f3) · 2026-12-16 — Sync M&#95;HEALT 2.28.10 in M&#95;Store
 - [dbb3ffb6](https://github.com/nunovelasco-creator/M_STORE/commit/dbb3ffb65d8c90f3cb37f653bed4542d46f275ac) · 2026-12-16 — Sync verified public application catalogs
@@ -45,7 +46,6 @@
 - [4519fe2c](https://github.com/nunovelasco-creator/M_STORE/commit/4519fe2cbb39aa5fa2b57ddc2fed5e2309e6b113) · 2026-12-16 — Sync verified public application catalogs
 - [f54d2969](https://github.com/nunovelasco-creator/M_STORE/commit/f54d2969f5188b28671cd2c190531c61a0d9f0d2) · 2026-12-16 — Sync M&#95;FaultScanner 2.15.15 in M&#95;Store
 - [604b4582](https://github.com/nunovelasco-creator/M_STORE/commit/604b458297b8089e03694523f5630907bbabf9df) · 2026-12-16 — Sync verified public application catalogs
-- [c662651b](https://github.com/nunovelasco-creator/M_STORE/commit/c662651b2c14a55fddff13558c1d9cdd1c0134c6) · 2026-12-16 — Sync verified M&#95;eDRIVE 2.11.27 into M&#95;STORE
 
 <!-- M-DOCS:END -->
 
