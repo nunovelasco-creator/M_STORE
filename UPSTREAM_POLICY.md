@@ -9,3 +9,10 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável de raiz a todos os
 - Publicar automaticamente na M_STORE quando todas as validações aplicáveis passarem. O catálogo central mantém a última versão elegível se uma atualização falhar.
 - Registar conflitos e falhas com app, SHA original, ficheiros afetados, logs e ligação para a execução/issue; alertar o proprietário no chat de acompanhamento do ChatGPT através da tarefa agendada. A deteção depende da cadência de monitorização, não é uma notificação instantânea por webhook.
 - Antes de ativar cada novo fork: configurar workflow, baseline, testes de regressão, regras de preservação, publicação e inclusão no catálogo e auditoria central; confirmar primeira execução e atualizar a monitorização do ChatGPT quando necessário.
+
+## Documentação e página principal — regra permanente
+
+- Cada aplicação, incluindo M_Tube e novos forks, deve possuir `.github/workflows/docs-sync.yml` na main desde a criação. Atualizar a secção gerida do README após alterações à main e publicações; verificar também de hora a hora para abranger commits/releases feitos com GITHUB_TOKEN.
+- Mostrar separadamente a versão do código, as releases publicadas e o catálogo efetivamente disponível. A página principal da M_STORE deve listar aplicações e dependências com as versões e estados do catálogo real, incluindo as pendentes.
+- Preservar documentação técnica, créditos, licenças, galerias e instruções. Atualizar a descrição funcional, manuais, exemplos e imagens quando a implementação muda; não inventar funcionalidades nem indicar testes físicos como concluídos. A secção automática é factual e não substitui esta revisão editorial.
+- A automação documental não pode modificar código de aplicação, pacotes, configuração de segurança ou o catálogo; commits concorrentes devem ser rejeitados sem force-push. Não copiar dados de cofres privados para documentação pública.
