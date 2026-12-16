@@ -20,10 +20,20 @@
       "distribution": "release",
       "candidateTag": "mgu-deploy@0.8.47",
       "candidateAsset": "mgu-deploy@0.8.47.tgz",
-      "qualification": "pending"
+      "sha256": "94cce696a2a5fc1971d9e420e44bc67cd91e04c36db7adc34391dbf2d53cfd82",
+      "size": 230598,
+      "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-deploy%400.8.47/mgu-deploy%400.8.47.tgz",
+      "qualification": "pending package and installer validation"
     },
     "mgu-python": {
-      "qualification": "origin verification pending"
+      "repo": "robertnisipeanu/mgu-store",
+      "distribution": "release",
+      "candidateTag": "mgu-python@1.0.3",
+      "candidateAsset": "mgu-python@1.0.3.tgz",
+      "sha256": "98ce27bcee265ba6846446ad7867193fbdc9e0447195dbf22bcfaabf7e2f2533",
+      "size": 14441404,
+      "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-python%401.0.3/mgu-python%401.0.3.tgz",
+      "qualification": "pending package and installer validation"
     }
   }
 }
