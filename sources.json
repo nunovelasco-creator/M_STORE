@@ -26,6 +26,10 @@
     {
       "repo": "nunovelasco-creator/M_FaultScanner",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Healt",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -66,6 +70,12 @@
       "id": "dtc_scanner",
       "title": "M_FaultScanner",
       "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_Healt",
+      "id": "car_vitals",
+      "title": "M_HEALT",
+      "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [
