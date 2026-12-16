@@ -89,6 +89,31 @@
         "2.9.11"
       ],
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
+    },
+    {
+      "source": "nunovelasco-creator/M_FaultScanner",
+      "runtime": "idrive7-renderd",
+      "existing": [
+        "2.1.19"
+      ],
+      "incoming": [
+        "2.1.18"
+      ],
+      "mode": "reuse-higher-minimum",
+      "note": "Candidate only: upstream changelog preserves whole-controller behavior; physical and installer compatibility pending. No runtime replacement."
+    },
+    {
+      "source": "nunovelasco-creator/M_Healt",
+      "runtime": "idrive7-renderd",
+      "existing": [
+        "2.1.18",
+        "2.1.19"
+      ],
+      "incoming": [
+        "2.1.18"
+      ],
+      "mode": "reuse-higher-minimum",
+      "note": "Candidate only: upstream changelog preserves whole-controller behavior; physical and installer compatibility pending. No runtime replacement."
     }
   ],
   "lastManualSyncRequest": {
