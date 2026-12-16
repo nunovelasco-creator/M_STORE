@@ -1,5 +1,49 @@
 # M_STORE — catálogo central BMW MGU
 
+<!-- M-DOCS:BEGIN -->
+## Estado atual / Current status
+
+> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+
+- **Última alteração na main:** [9bafdd4a](https://github.com/nunovelasco-creator/M_STORE/commit/9bafdd4a398859d49fb849b81dc01492388085ca) — 2026-12-16
+- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
+
+### Catálogo M_STORE — estado publicado
+
+| Aplicação / componente | Versão | Estado |
+|---|---|---|
+| Cluster renderer | 2.9.11 | Dependência |
+| Cockpit+ FullView Companion | 1.1.0 | Dependência |
+| M&#95;Tube Player | 1.2.0 | Dependência |
+| M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependência |
+| Maps on cluster | 2.9.8 | Dependência |
+| M&#95;edrive | 2.11.26 | Disponível no catálogo |
+| M&#95;Cockpit Plus | 1.4.3 | Disponível no catálogo |
+| M&#95;Tube V1.7.3 | 1.7.3 | Disponível no catálogo |
+| M&#95;Tube V1.7.3 G | 1.7.3 | Disponível no catálogo |
+| M&#95;Tube V1.6.11 PCM | 1.6.11 | Disponível no catálogo |
+| M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Disponível no catálogo |
+| M&#95;Tube V2.0G Alpha 3 | 2.0.3 | Disponível no catálogo |
+| M&#95;Redline | 2.1.26 | Disponível no catálogo |
+| Maps on cluster | 0.7.1 | Disponível no catálogo |
+| M&#95;Vision AI | — | Preparing release package |
+| M&#95;FaultScanner | — | Preparing release package |
+
+[Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
+
+### Histórico recente / Recent changes
+
+- [9bafdd4a](https://github.com/nunovelasco-creator/M_STORE/commit/9bafdd4a398859d49fb849b81dc01492388085ca) · 2026-12-16 — Automate README status and project homepage after changes and releases
+- [a222392a](https://github.com/nunovelasco-creator/M_STORE/commit/a222392ae36f961d7307fdc772f8e16d860c3406) · 2026-12-16 — Document mandatory upstream integration policy for all future M&#95;STORE forks
+- [4e265411](https://github.com/nunovelasco-creator/M_STORE/commit/4e26541117fad8e4d38234c323662d0971c95a50) · 2026-12-16 — Check upstream every 12 hours
+- [659b89ec](https://github.com/nunovelasco-creator/M_STORE/commit/659b89ec725a93b4bd04f5e81cf2139283bdba22) · 2026-12-16 — Audit autonomous accepted baselines; exclude M&#95;Tube and open reviews for failed integrations only
+- [a6f357d4](https://github.com/nunovelasco-creator/M_STORE/commit/a6f357d498bde7d32f4e46335e3c32946f760b6f) · 2026-12-16 — Sync verified public application catalogs
+- [1194ba37](https://github.com/nunovelasco-creator/M_STORE/commit/1194ba37971e263147c0b5dba402a6a51418b8f9) · 2026-12-16 — Connect M&#95;Redline autonomous release catalog to M&#95;STORE
+- [9867d72e](https://github.com/nunovelasco-creator/M_STORE/commit/9867d72e399ad68344234d3094b17c2bf5f30d01) · 2026-12-16 — Prefer newer independently qualified Redline releases with legacy fallback and downgrade guard
+- [fddeac3e](https://github.com/nunovelasco-creator/M_STORE/commit/fddeac3ec7b29edff9935fe5369bb5c994144ea8) · 2026-12-16 — Add daily review-only upstream synchronization for M apps
+
+<!-- M-DOCS:END -->
+
 Fonte HTTPS para a MGU Store:
 
 ```
