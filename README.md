@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [7cb5218b](https://github.com/nunovelasco-creator/M_STORE/commit/7cb5218b49348e8bc1b548675559e8041bc768f6) — 2026-12-16
+- **Última alteração na main:** [70ff8f14](https://github.com/nunovelasco-creator/M_STORE/commit/70ff8f14bf68b3502842a97f87e8674f1299aa19) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -27,7 +27,7 @@
 | M&#95;Redline | 2.1.26 | Disponível no catálogo |
 | Maps on cluster | 0.7.1 | Disponível no catálogo |
 | M&#95;HEALT | 2.28.9 | Disponível no catálogo |
-| M&#95;FaultScanner | 2.15.11 | Disponível no catálogo |
+| M&#95;FaultScanner | 2.15.13 | Disponível no catálogo |
 | mgu-deploy | 0.8.47 | Dependência |
 | mgu-python | 1.0.3 | Dependência |
 | idrive7-renderd | 2.1.19 | Dependência |
@@ -38,14 +38,14 @@
 
 ### Histórico recente / Recent changes
 
+- [70ff8f14](https://github.com/nunovelasco-creator/M_STORE/commit/70ff8f14bf68b3502842a97f87e8674f1299aa19) · 2026-12-16 — Sync verified M&#95;FaultScanner 2.15.14 to main
+- [4b9b5eb8](https://github.com/nunovelasco-creator/M_STORE/commit/4b9b5eb834eafbeacf5f72a47963812ed7f95c98) · 2026-12-16 — Sync verified public application catalogs
 - [7cb5218b](https://github.com/nunovelasco-creator/M_STORE/commit/7cb5218b49348e8bc1b548675559e8041bc768f6) · 2026-12-16 — Update experimental FaultScanner without changing renderer requirements
 - [0a14a454](https://github.com/nunovelasco-creator/M_STORE/commit/0a14a4540be81dd756b9f5e5a4f9c8a29a0398bb) · 2026-12-16 — Synchronize M&#95;STORE with verified M&#95;FaultScanner 2.15.13 release
 - [341f5087](https://github.com/nunovelasco-creator/M_STORE/commit/341f5087f3fa6b2d59cd1ec6a0c57259e462f497) · 2026-12-16 — Sync verified public application catalogs
 - [dae74ff5](https://github.com/nunovelasco-creator/M_STORE/commit/dae74ff5db84e39be4a1d67c87b4ee81b850929a) · 2026-12-16 — Expose pinned experimental apps in main catalog without replacing stable entries
 - [adcf830b](https://github.com/nunovelasco-creator/M_STORE/commit/adcf830b3591edae4a7434dd020b7e555ac261c7) · 2026-12-16 — Add pinned experimental catalog overlay for user-authorized parked testing
 - [b8a082ab](https://github.com/nunovelasco-creator/M_STORE/commit/b8a082abe8e7d2a72bc6ebdd04bddb710bd3757e) · 2026-12-16 — Sync verified public application catalogs
-- [0140e18d](https://github.com/nunovelasco-creator/M_STORE/commit/0140e18db47f6b1e1d23a955279ac672356ea35b) · 2026-12-16 — Guard catalog synchronization against concurrent documentation and report baseline build failures
-- [3194db0d](https://github.com/nunovelasco-creator/M_STORE/commit/3194db0d220e1981f81f9364e0769b8253a009e1) · 2026-12-16 — Audit accepted upstreams regardless of GitHub fork status
 
 <!-- M-DOCS:END -->
 
