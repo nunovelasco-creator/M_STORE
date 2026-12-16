@@ -91,5 +91,5 @@
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
     }
   ],
-  "lastManualSyncRequest": "M_FaultScanner 2.15.15: sync verified Settings-only exclusion indicators"
+  "lastManualSyncRequest": "M_eDRIVE 2.11.28: sync verified Charge percentage spacing"
 }
