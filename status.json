@@ -18,6 +18,10 @@
     "nunovelasco-creator/M_STORE": {
       "status": "included",
       "components": 1
+    },
+    "nunovelasco-creator/M_eDRIVE": {
+      "status": "included",
+      "components": 1
     }
   },
   "component_sources": {
@@ -33,6 +37,7 @@
     "waze-on-cluster": "nunovelasco-creator/M_Cockpit-Plus",
     "id7_cockpit_plus": "nunovelasco-creator/M_Cockpit-Plus",
     "robertn_waze_cluster": "nunovelasco-creator/M_Cockpit-Plus",
-    "redline": "nunovelasco-creator/M_STORE"
+    "redline": "nunovelasco-creator/M_STORE",
+    "edrive": "nunovelasco-creator/M_eDRIVE"
   }
 }
