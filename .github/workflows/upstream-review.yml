@@ -1,0 +1,124 @@
+name: M Upstream Sync - review only
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 5 * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: m-upstream-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      STORE_REPO: ${{ github.repository }}
+    steps:
+      - name: Compare original sources without executing their code
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, urllib.parse
+          from pathlib import Path
+
+          STORE = os.environ["STORE_REPO"]
+          OWNER = STORE.split("/")[0]
+          MONOREPO = "cauliflowermossgrape/idrive7-apps"
+          PIN = "f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80"
+          # Advance copied-source pins only after the new source is integrated and qualified.
+          apps = [
+              ("M_Redline", MONOREPO, "fork", None, "apps/redline", "Preserve HUD pacing, background operation, branding and renderer compatibility."),
+              ("M_Cockpit-Plus", "Hyperionism/idrive7-cockpit-plus", "fork", None, "", "Preserve menus, skins, shortcuts, HUD/DKOMBI editors, BACK navigation and shared renderer constraints."),
+              ("M_eDRIVE", MONOREPO, "snapshot", PIN, "apps/edrive", "Three-way port app changes and kit; preserve SOC/SOH display offsets, raw readings, app identity and icon."),
+              ("M_FaultScanner", MONOREPO, "snapshot", PIN, "apps/dtc_scanner", "Reapply overlay against the pinned source; preserve real diagnostic data, warnings, reports and reversible display-only exclusions."),
+              ("M_Tube", MONOREPO, "monitor", None, "kit", "App Kit watch only; review changes selectively, never automatically modify TubeHaus Provider or player architecture."),
+          ]
+
+          def api(endpoint):
+              return json.loads(subprocess.check_output(
+                  ["gh", "api", endpoint], text=True, timeout=90))
+
+          def compare(repo, base, head):
+              quote = lambda v: urllib.parse.quote(v, safe=":")
+              return api("repos/" + repo + "/compare/" + quote(base) + "..." + quote(head))
+
+          def create_review(title, body):
+              # Search all states so a reviewed commit does not open a new issue every day.
+              # Read pages directly rather than relying on eventual search indexing.
+              page = 1
+              while True:
+                  issues = api(f"repos/{STORE}/issues?state=all&per_page=100&page={page}")
+                  if any(i.get("title") == title for i in issues):
+                      return "already recorded"
+                  if len(issues) < 100:
+                      break
+                  page += 1
+              subprocess.run(["gh", "issue", "create", "--repo", STORE,
+                              "--title", title, "--body", body],
+                             check=True, timeout=90)
+              return "review issue created"
+
+          summary = ["# M Upstream Sync", "",
+                     "Read-only source comparison. No source merges, builds, releases or catalog writes.", ""]
+          failed = False
+          for app, upstream, mode, pin, scope, policy in apps:
+              try:
+                  local = OWNER + "/" + app
+                  source = api("repos/" + upstream)
+                  branch = source["default_branch"]
+                  head = api("repos/" + upstream + "/commits/" + urllib.parse.quote(branch, safe=""))["sha"]
+                  local_sha = None
+                  if mode == "fork":
+                      local_info = api("repos/" + local)
+                      if not local_info.get("fork") or local_info.get("parent", {}).get("full_name") != upstream:
+                          raise RuntimeError("Fork parent changed; manual review required")
+                      local_branch = local_info["default_branch"]
+                      local_sha = api("repos/" + local + "/commits/" + urllib.parse.quote(local_branch, safe=""))["sha"]
+                      # Immutable SHAs; cross-fork comparison is supported within the fork network.
+                      result = compare(upstream, local_sha, head)
+                  elif mode == "snapshot":
+                      result = compare(upstream, pin, head)
+                  else:
+                      result = None
+                  link = "https://github.com/" + upstream + "/commit/" + head
+                  if result is not None:
+                      if result["ahead_by"] == 0:
+                          summary.append(f"- **{app}**: no new upstream commits.")
+                          continue
+                      if mode == "snapshot" and result["status"] != "ahead":
+                          raise RuntimeError("Pinned source is not an ancestor of upstream; review history manually")
+                      base = result["merge_base_commit"]["sha"]
+                      compare_link = f"https://github.com/{upstream}/compare/{base}...{head}"
+                      files = result.get("files", [])
+                      focus = [f["filename"] for f in files if not scope or f["filename"].startswith(scope + "/")]
+                      details = (f"Incoming commits: {result['ahead_by']}; comparison: {compare_link}\n"
+                                 f"Local head: {local_sha or pin}; merge base: {base}\n"
+                                 f"Relevant paths in returned comparison ({len(focus)}; API may truncate):\n"
+                                 + "\n".join("- " + json.dumps(p, ensure_ascii=True) for p in focus[:30]))
+                  else:
+                      details = "No verified imported baseline: initial observation and later source heads require selective review."
+                  title = f"[M Upstream Sync] {app} @ {head[:12]}"
+                  body = (f"Local repository: https://github.com/{local}\n"
+                          f"Original immutable commit: {link}\n"
+                          f"Strategy: {mode}\n\n{details}\n\n"
+                          f"Preservation policy: {policy}\n\n"
+                          "Required before release: review full changes including shared kit and workflows; "
+                          "prepare a pinned candidate branch; resolve conflicts without blanket overwrites; "
+                          "run original and local regression tests; verify SDK-free package and dependencies; "
+                          "validate on a parked vehicle where needed; approve and publish a new version separately. "
+                          "Do not merge or publish automatically. Do not advance baseline until accepted.")
+                  status = create_review(title, body)
+                  summary.append(f"- **{app}**: [{head[:12]}]({link}) — {status}.")
+              except Exception as exc:
+                  failed = True
+                  summary.append(f"- **{app}**: ERROR ({type(exc).__name__}); source check incomplete.")
+                  print(app, repr(exc))
+          report = "\n".join(summary) + "\n"
+          Path(os.environ["GITHUB_STEP_SUMMARY"]).write_text(report)
+          print(report)
+          if failed:
+              raise SystemExit(1)
+          PY
