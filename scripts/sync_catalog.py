@@ -169,6 +169,17 @@ def main():
     for src in conf['sources']:
         repo=src['repo']
         entries=load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo)
+        # M_Redline used to be built by this repository from a fixed SHA.
+        # Keep the verified legacy package as a fallback until the independent
+        # fork publishes a newer, fully verified release catalog.
+        if src.get('preferredRepo'):
+            newer=load_source(src['preferredRepo'])
+            if newer is not None:
+                if len(newer)!=1 or newer[0]['id']!='redline' or newer[0]['kind']!='app':
+                    raise ValueError('Unexpected independent Redline catalog')
+                legacy=next((x for x in (entries or []) if x['id']=='redline'),None)
+                if legacy is None or version_tuple(newer[0]['version'])>version_tuple(legacy['version']):
+                    entries=newer
         if entries is None and src.get('required'):
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))
@@ -182,6 +193,14 @@ def main():
             catalog['offers'].append({'id':app['id'],'kind':'app','title':app['title'],
                 'description':app['description'],'mguHmi':['ID7'],
                 'status':'Renderer compatibility review' if state.startswith('blocked:') else 'Preparing release package'})
+    # Do not silently downgrade an installed app when an upstream feed disappears.
+    previous_catalog=ROOT/'catalog.json'
+    if previous_catalog.exists():
+        previous=json.loads(previous_catalog.read_text())
+        old_redline=next((x for x in previous.get('components',[]) if x['id']=='redline'),None)
+        new_redline=next((x for x in catalog['components'] if x['id']=='redline'),None)
+        if old_redline and (not new_redline or version_tuple(new_redline['version'])<version_tuple(old_redline['version'])):
+            raise ValueError('Refusing to downgrade or drop verified Redline release')
     if not catalog['components']:
         raise ValueError('Refusing to publish empty catalog')
     # Preserve previously published sources on an accidental disappearance.
