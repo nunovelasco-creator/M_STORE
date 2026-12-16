@@ -1,0 +1,44 @@
+"""Opt-in experimental entries in the main feed; never replace stable entries."""
+import json
+import hashlib
+from pathlib import Path
+from sync_catalog import read_url
+
+URL='https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json'
+SHA='b2b2abbf605e710c876cfe6de77581636e4e763f1d7d757eb21928c505463d5c'
+EXPECTED={'dtc_scanner':'2.15.11','car_vitals':'2.28.9','idrive7-renderd':'2.1.19','mgu-inputgate':'1.2.2','mgu-python':'1.0.3','mgu-deploy':'0.8.47'}
+
+def main():
+    data=read_url(URL,2*1024*1024)
+    if hashlib.sha256(data).hexdigest()!=SHA:
+        raise ValueError('Experimental catalog digest mismatch')
+    candidate=json.loads(data)
+    p=Path('catalog.json')
+    catalog=json.loads(p.read_text())
+    existing={c['id']:c for c in catalog['components']}
+    selected={c['id']:c for c in candidate['components'] if c['id'] in EXPECTED}
+    if set(selected)!=set(EXPECTED):
+        raise ValueError('Missing experimental components')
+    for cid,c in selected.items():
+        if c['version']!=EXPECTED[cid]:
+            raise ValueError('Unexpected experimental version '+cid)
+        if cid not in existing:
+            c['description']=c.get('description','')+' | Experimental: parked MGU validation pending.'
+            catalog['components'].append(c)
+    catalog['offers']=[c for c in catalog.get('offers',[]) if c['id'] not in selected]
+    # Check all declared minimum dependencies without replacing stable packages.
+    from sync_catalog import version_tuple
+    index={c['id']:c for c in catalog['components']}
+    def check(cid,trail):
+        if cid in trail: raise ValueError('Dependency cycle '+cid)
+        for dep,v in index[cid].get('requires',{}).items():
+            if dep not in index or version_tuple(index[dep]['version'])<version_tuple(v):
+                raise ValueError('Unresolved dependency '+dep)
+            check(dep,trail+[cid])
+    for cid in index: check(cid,[])
+    p.write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
+    p=Path('status.json'); status=json.loads(p.read_text())
+    status['experimental_channel']={'release':URL,'components':EXPECTED,'physical_validation':'pending'}
+    p.write_text(json.dumps(status,indent=2,ensure_ascii=False)+'\n')
+
+if __name__=='__main__': main()
