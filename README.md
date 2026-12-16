@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [3931879a](https://github.com/nunovelasco-creator/M_STORE/commit/3931879a163ecaa2be470b057ce65f01f23d8f8a) — 2026-12-16
+- **Última alteração na main:** [7e61f3cd](https://github.com/nunovelasco-creator/M_STORE/commit/7e61f3cd053dfe4dc21d4109b1315cd349593415) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -33,6 +33,7 @@
 
 ### Histórico recente / Recent changes
 
+- [7e61f3cd](https://github.com/nunovelasco-creator/M_STORE/commit/7e61f3cd053dfe4dc21d4109b1315cd349593415) · 2026-12-16 — Require original documentation and media mirroring in every fork
 - [3931879a](https://github.com/nunovelasco-creator/M_STORE/commit/3931879a163ecaa2be470b057ce65f01f23d8f8a) · 2026-12-16 — Require automatic README and homepage updates for current and future apps
 - [9bafdd4a](https://github.com/nunovelasco-creator/M_STORE/commit/9bafdd4a398859d49fb849b81dc01492388085ca) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [a222392a](https://github.com/nunovelasco-creator/M_STORE/commit/a222392ae36f961d7307fdc772f8e16d860c3406) · 2026-12-16 — Document mandatory upstream integration policy for all future M&#95;STORE forks
@@ -40,7 +41,6 @@
 - [659b89ec](https://github.com/nunovelasco-creator/M_STORE/commit/659b89ec725a93b4bd04f5e81cf2139283bdba22) · 2026-12-16 — Audit autonomous accepted baselines; exclude M&#95;Tube and open reviews for failed integrations only
 - [a6f357d4](https://github.com/nunovelasco-creator/M_STORE/commit/a6f357d498bde7d32f4e46335e3c32946f760b6f) · 2026-12-16 — Sync verified public application catalogs
 - [1194ba37](https://github.com/nunovelasco-creator/M_STORE/commit/1194ba37971e263147c0b5dba402a6a51418b8f9) · 2026-12-16 — Connect M&#95;Redline autonomous release catalog to M&#95;STORE
-- [9867d72e](https://github.com/nunovelasco-creator/M_STORE/commit/9867d72e399ad68344234d3094b17c2bf5f30d01) · 2026-12-16 — Prefer newer independently qualified Redline releases with legacy fallback and downgrade guard
 
 <!-- M-DOCS:END -->
 
