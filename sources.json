@@ -21,6 +21,10 @@
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_FaultScanner",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -55,6 +59,12 @@
       "id": "edrive",
       "title": "M_edrive",
       "description": "eDrive 2.11.24 base with independent HV SOC/SOH display calibration. Verified package pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_FaultScanner",
+      "id": "dtc_scanner",
+      "title": "M_FaultScanner",
+      "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [
