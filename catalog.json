@@ -779,8 +779,8 @@
       "id": "car_vitals",
       "kind": "app",
       "title": "M_HEALT",
-      "version": "2.28.9",
-      "description": "Live engine, thermal, intake / fuel / ignition, tyre and chassis gauges | M_HEALT branding. Experimental; test parked. | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending.",
+      "version": "2.28.10",
+      "description": "Live engine, thermal, intake / fuel / ignition, tyre and chassis gauges | M_HEALT branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_HEALT adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -798,13 +798,13 @@
         }
       },
       "artifact": {
-        "name": "car_vitals@2.28.9.tgz",
-        "size": 1323623,
-        "sha256": "275a7305041b71b2fa76aabfde271bbbbdd27272656d8de65ba4ddc32b00e807",
-        "url": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.9/car_vitals%402.28.9.tgz"
+        "name": "car_vitals@2.28.10.tgz",
+        "size": 1330726,
+        "sha256": "2763ac68b8c9137dc1b2bc204aa8af0e1bf7d4010d3c858c3ee340d14934d3c5",
+        "url": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.10/car_vitals%402.28.10.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.9/car_vitals.png",
-      "iconSha256": "2157a83c0f5e7868ab4f29e4d8d0d715428af906e8e0ace39e1d6b43844780bc"
+      "icon": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.10/car_vitals.png",
+      "iconSha256": "a4f09a23ce594e1210772e4c18007e0320ed4132fdebafd32c3019969c7beccc"
     },
     {
       "id": "dtc_scanner",
