@@ -1,0 +1,52 @@
+name: Catalog qualification
+on:
+  pull_request:
+    paths: ['sources.json', 'scripts/**', 'tests/**', '.github/workflows/catalog-qualification.yml', '.github/workflows/sync.yml']
+  push:
+    branches: ['fix/catalog-runtime-consistency']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -v
+      - name: Resolve live catalogs without publishing
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+        run: |
+          cp catalog.json "$M_STORE_PREVIOUS_CATALOG"
+          python scripts/sync_catalog.py
+          python scripts/include_experimental.py
+          python - <<'PY'
+          import json,hashlib,sys
+          sys.path.insert(0,'scripts')
+          from sync_catalog import read_url
+          c=json.load(open('catalog.json'))
+          s=json.load(open('status.json'))
+          idx={x['id']:x for x in c['components']}
+          assert 'id7_cockpit_plus' not in idx
+          assert s['sources']['nunovelasco-creator/M_Healt']['status']=='included_experimental'
+          assert s['sources']['nunovelasco-creator/M_FaultScanner']['status']=='included_experimental'
+          for x in c['components']:
+              a=x['artifact']
+              b=read_url(a['url'],200*1024*1024)
+              assert len(b)==a['size'] and hashlib.sha256(b).hexdigest()==a['sha256'],x['id']
+              if x.get('icon') and x.get('iconSha256'):
+                  assert hashlib.sha256(read_url(x['icon'],128*1024)).hexdigest()==x['iconSha256']
+          print('Verified versions:',{k:v['version'] for k,v in idx.items()})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qualified-catalog
+          path: |
+            catalog.json
+            status.json

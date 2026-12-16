@@ -62,15 +62,18 @@ jobs:
       - name: Read and verify upstream catalogs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/sync_catalog.py
-      - name: Mirror verified packages into M_STORE releases
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python scripts/mirror_packages.py
+        run: |
+          cp catalog.json "$RUNNER_TEMP/m-store-previous.json"
+          python scripts/sync_catalog.py
       - name: Include verified experimental test entries
         env:
           GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
         run: python scripts/include_experimental.py
+      - name: Mirror all verified packages into M_STORE releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/mirror_packages.py
       - name: Publish catalog
         run: |
           git config user.name "github-actions[bot]"

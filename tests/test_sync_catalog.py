@@ -39,5 +39,36 @@ class MergeTest(unittest.TestCase):
     def test_external_url(self):
         with self.assertRaises(ValueError):
             m.resolve_asset('nunovelasco-creator/M_Tube','https://example.com/a.tgz','a.tgz',{})
+# Import the experimental resolver using the same module path as production.
+import sys
+sys.path.insert(0,str(p.parent))
+import include_experimental as e
+class ExperimentalTest(unittest.TestCase):
+    def app(self,version='2.28.10',requires=None,sha='a'*64):
+        x=c('car_vitals',version,requires or {'idrive7-renderd':'2.1.18','mgu-inputgate':'1.1.0'})
+        x.update(mguHmi=['ID7','ID8'],artifact={'sha256':sha})
+        return x
+    def test_minimum_versions(self):
+        e.validate_dependencies([self.app(),c('idrive7-renderd','2.1.19',kind='tool'),c('mgu-inputgate','1.2.2',kind='tool')])
+        with self.assertRaises(ValueError):
+            e.validate_dependencies([self.app(),c('idrive7-renderd','2.1.17',kind='tool'),c('mgu-inputgate','1.2.2',kind='tool')])
+    def test_app_only_update_and_fallback(self):
+        old=self.app()
+        newer=self.app('2.28.16',sha='b'*64)
+        self.assertEqual(e.select_app(old,[newer],old,verify=lambda x:x)['version'],'2.28.16')
+        self.assertEqual(e.select_app(old,[],newer,verify=lambda x:x)['version'],'2.28.16')
+        incompatible=self.app('2.28.17',{'idrive7-renderd':'3.0.0'},'c'*64)
+        self.assertEqual(e.select_app(old,[incompatible],newer,verify=lambda x:x)['version'],'2.28.16')
+        with self.assertRaises(ValueError):
+            e.select_app(old,[self.app(sha='d'*64)],old,verify=lambda x:x)
+    def test_no_downgrade_and_explicit_withdrawal(self):
+        old=self.app()
+        cockpit=c('id7_cockpit_plus')
+        cockpit['artifact']={'sha256':'e'*64}
+        e.validate_no_downgrade([old],[old,cockpit],{'id7_cockpit_plus'})
+        with self.assertRaises(ValueError):
+            e.validate_no_downgrade([old,cockpit],[old,cockpit],{'id7_cockpit_plus'})
+        with self.assertRaises(ValueError):
+            e.validate_no_downgrade([self.app('2.28.9')],[old],set())
 if __name__=='__main__':
     unittest.main()
