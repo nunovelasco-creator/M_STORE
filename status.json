@@ -57,7 +57,7 @@
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
-      "dtc_scanner": "2.15.14",
+      "dtc_scanner": "2.15.15",
       "car_vitals": "2.28.9",
       "idrive7-renderd": "2.1.19",
       "mgu-inputgate": "1.2.2",

@@ -810,7 +810,7 @@
       "id": "dtc_scanner",
       "kind": "app",
       "title": "M_FaultScanner",
-      "version": "2.15.14",
+      "version": "2.15.15",
       "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Results and counters show active or pending faults and respect local exclusions. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_FaultScanner adaptation by nunovelasco-creator",
       "requires": {
@@ -829,12 +829,12 @@
         }
       },
       "artifact": {
-        "name": "dtc_scanner@2.15.14.tgz",
-        "size": 4755763,
-        "sha256": "6c5d96712b9bb2737a33eebd5e099017e3a656ed6e1b75ba655d04832ad760e5",
-        "url": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.14/dtc_scanner%402.15.14.tgz"
+        "name": "dtc_scanner@2.15.15.tgz",
+        "size": 4755639,
+        "sha256": "946f260bbc95775f1197533615d609c2bcd824dc8346577e1d12fc7a6fc716eb",
+        "url": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.15/dtc_scanner%402.15.15.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.14/dtc_scanner.png",
+      "icon": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.15/dtc_scanner.png",
       "iconSha256": "952ea2c070eb7b2c83c608ef526d771a861183cad4efce3df2a1b562deacda72"
     },
     {
