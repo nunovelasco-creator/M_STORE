@@ -18,3 +18,10 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável a todas as aplica�
 - A automação documental não pode modificar código de aplicação, pacotes, configuração de segurança ou o catálogo; commits concorrentes devem ser rejeitados sem force-push. Não copiar dados de cofres privados para documentação pública.
 
 - Cada fork/adaptação deve ainda ter `upstream-docs.yml`: copiar automaticamente a documentação original (descrições, instruções, imagens e licença), com origem e SHA explícitos, e identificar as nossas alterações específicas no topo do README. A documentação da base aceite deve ficar distinguida das novidades upstream ainda não integradas. Preservar créditos, avisos e as instruções próprias de instalação pela M_STORE. A M_Tube mantém documentação própria.
+
+## Gestão permanente de runtimes partilhados
+
+- Requisitos mínimos diferentes não constituem por si só incompatibilidade. Distinguir mínimos declarados de versões exatas e de artefactos de runtime concorrentes.
+- Reutilizar a versão superior compatível mediante regra explícita e evidência de compatibilidade; nunca substituir por uma versão inferior. Preservar os requisitos originais dos pacotes e bloquear versões não qualificadas, conflitos reais de ABI/protocolo e artefactos concorrentes não revistos.
+- Aplicar esta arquitetura a todas as aplicações atuais e futuras. A M_Tube permanece excluída da integração automática externa.
+- Validar regressões, resolução de dependências e instalação sem downgrade; distinguir aprovação do catálogo de validação física no MGU parado. Não publicar runtimes não qualificados.
