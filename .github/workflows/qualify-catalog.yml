@@ -34,3 +34,18 @@ jobs:
         with:
           name: official-tool-candidates
           path: official-candidates/
+      - name: Validate complete candidate dependency graph
+        run: |
+          python - <<'PY'
+          import json, sys
+          sys.path.insert(0,'scripts')
+          from sync_catalog import dependency_audit
+          catalog=json.load(open('catalog.json'))
+          records=json.load(open('official-candidates/provenance.json'))
+          for record in records:
+              assert not any(c['id']==record['id'] for c in catalog['components']), record
+              catalog['components'].append(dict(record,kind='tool'))
+          issues=dependency_audit(catalog['components'])
+          print(json.dumps(issues,indent=2))
+          assert not issues, issues
+          PY
