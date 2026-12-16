@@ -163,12 +163,40 @@ def merge_sources(sources, shared, reviewed=()):
                     entry['description']=entry.get('description','')+' | Shared renderer 2.9.11: test parked; simultaneous M_Tube overlays unverified.'
     return {'schema':2,'components':sorted(result.values(),key=lambda c:(c['kind']!='tool',c['id']))},statuses,owners
 
+def verify_retained_entry(c):
+    # Reuse an already verified release asset; recheck current GitHub metadata.
+    art=c['artifact']
+    url=urllib.parse.urlparse(art['url'])
+    parts=url.path.split('/')
+    repo='/'.join(parts[1:3])
+    if repo not in (OWNER+'/M_STORE', OWNER+'/M_Healt', OWNER+'/M_FaultScanner'):
+        raise ValueError('Unapproved retained package source: '+repo)
+    indices={}
+    asset=resolve_asset(repo,art['url'],art['name'],indices)
+    verify_asset(asset,art['sha256'],art['size'])
+    if c.get('icon') and c.get('iconSha256'):
+        name=urllib.parse.unquote(urllib.parse.urlparse(c['icon']).path.split('/')[-1])
+        ia=resolve_asset(repo,c['icon'],name,indices)
+        verify_asset(ia,c['iconSha256'])
+    return copy.deepcopy(c)
+
+def retained_components(src):
+    result=[]
+    for rule in src['retainedComponents']:
+        c=rule['entry']
+        if (c['id'],c['version'],c['artifact']['sha256']) != (rule['id'],rule['version'],rule['sha256']):
+            raise ValueError('Retained component pin mismatch')
+        if c['id'] in src.get('withdrawnIds',[]):
+            raise ValueError('Cannot retain a withdrawn application')
+        result.append(verify_retained_entry(c))
+    return result
+
 def main():
     conf=json.loads((ROOT/'sources.json').read_text())
     loaded=[]
     for src in conf['sources']:
         repo=src['repo']
-        entries=load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo)
+        entries=retained_components(src) if 'retainedComponents' in src else (load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo))
         # M_Redline used to be built by this repository from a fixed SHA.
         # Keep the verified legacy package as a fallback until the independent
         # fork publishes a newer, fully verified release catalog.
@@ -184,6 +212,10 @@ def main():
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))
     catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']),conf.get('reviewedMinimumVersionExceptions',[]))
+    for src in conf['sources']:
+        if src.get('withdrawnIds'):
+            status[src['repo']]['withdrawn_ids']=src['withdrawnIds']
+            status[src['repo']]['retained_components_only']=True
     # Pending apps are visible without an installable artifact; no license or payment implied.
     ids={c['id'] for c in catalog['components']}
     catalog['offers']=[]
@@ -192,7 +224,7 @@ def main():
             state=status.get(app['repo'],{}).get('status','pending release catalog')
             catalog['offers'].append({'id':app['id'],'kind':'app','title':app['title'],
                 'description':app['description'],'mguHmi':['ID7'],
-                'status':'Renderer compatibility review' if state.startswith('blocked:') else 'Preparing release package'})
+                'status':app.get('status') or ('Renderer compatibility review' if state.startswith('blocked:') else 'Preparing release package')})
     # Do not silently downgrade an installed app when an upstream feed disappears.
     previous_catalog=ROOT/'catalog.json'
     if previous_catalog.exists():
@@ -208,7 +240,7 @@ def main():
     if prev.exists():
         old=json.loads(prev.read_text())
         for repo,st in old.get('sources',{}).items():
-            if st.get('status')=='included' and status.get(repo,{}).get('status')!='included':
+            if st.get('status')=='included' and repo not in conf.get('experimentalAppSources',{}).values() and status.get(repo,{}).get('status')!='included':
                 raise ValueError('Previously included source no longer eligible: '+repo)
     for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
         p=ROOT/name; tmp=p.with_suffix('.tmp')
