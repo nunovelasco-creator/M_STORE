@@ -5,7 +5,7 @@ on:
   pull_request:
     branches: [main]
 permissions:
-  contents: read
+  contents: write
 jobs:
   qualify:
     runs-on: ubuntu-latest
@@ -49,3 +49,23 @@ jobs:
           print(json.dumps(issues,indent=2))
           assert not issues, issues
           PY
+      - name: Publish explicitly experimental test channel
+        if: github.event_name == 'push' && github.ref == 'refs/heads/review/renderd-minimum-compatibility'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="experimental-${GITHUB_SHA:0:12}"
+          export TAG
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          c=json.load(open('catalog.json'))
+          for r in json.load(open('official-candidates/provenance.json')):
+              name=r['id']+'@'+r['version']+'.tgz'
+              c['components'].append({'id':r['id'],'kind':'tool','version':r['version'],'title':r['id'],'requires':r['requires'],'mguHmi':['ID7'],'artifact':{'name':name,'sha256':r['sha256'],'size':r['size'],'url':'https://github.com/nunovelasco-creator/M_STORE/releases/download/'+os.environ['TAG']+'/'+name}})
+          for x in c['components']:
+              x['description']=x.get('description','')+' | Experimental: physical MGU validation pending; parked testing only.'
+          Path('official-candidates/catalog.json').write_text(json.dumps(c,indent=2))
+          PY
+          gh release create "$TAG" official-candidates/*.tgz official-candidates/catalog.json official-candidates/provenance.json --target "$GITHUB_SHA" --prerelease --title "M_STORE experimental test channel" --notes "Automated dependency qualification passed. Physical validation pending. Parked testing only. Stable catalog unchanged."
