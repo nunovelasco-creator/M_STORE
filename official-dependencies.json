@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "dependencies": {
+    "idrive7-renderd": {
+      "repo": "cauliflowermossgrape/idrive7-apps",
+      "manifest": "mgu-repo.json",
+      "path": "kit/renderd/prebuilt",
+      "distribution": "source-tree",
+      "qualification": "pending"
+    },
+    "mgu-inputgate": {
+      "repo": "cauliflowermossgrape/idrive7-apps",
+      "manifest": "mgu-repo.json",
+      "path": "kit/renderd/inputgate/tool",
+      "distribution": "source-tree",
+      "qualification": "pending"
+    },
+    "mgu-deploy": {
+      "repo": "robertnisipeanu/mgu-store",
+      "distribution": "release",
+      "candidateTag": "mgu-deploy@0.8.47",
+      "candidateAsset": "mgu-deploy@0.8.47.tgz",
+      "qualification": "pending"
+    },
+    "mgu-python": {
+      "qualification": "origin verification pending"
+    }
+  }
+}
