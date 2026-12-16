@@ -29,7 +29,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nunovelasco-creator/M_Redline
-          ref: adec2128e163221a6e121443d51294b987f4cf35
+          ref: 5472b791f2b18d9bc9c38fc104301a12f31db47e
           path: .redline-build
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -47,11 +47,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=m-redline-2.1.25
+          tag=m-redline-2.1.26
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target main --title "M_Redline 2.1.25 experimental" --notes "Source: https://github.com/nunovelasco-creator/M_Redline/tree/adec2128e163221a6e121443d51294b987f4cf35. SDK-free package; on-car validation pending." --latest=false
+            gh release create "$tag" --target main --title "M_Redline 2.1.26 experimental" --notes "Source: https://github.com/nunovelasco-creator/M_Redline/tree/5472b791f2b18d9bc9c38fc104301a12f31db47e. SDK-free package; on-car validation pending." --latest=false
           fi
-          for file in .redline-build/dist/redline@2.1.25.tgz .redline-build/dist/redline.png .redline-build/dist/catalog.json; do
+          for file in .redline-build/dist/redline@2.1.26.tgz .redline-build/dist/redline.png .redline-build/dist/catalog.json; do
             name="$(basename "$file")"
             if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
               gh release upload "$tag" "$file"
