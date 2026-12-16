@@ -2,7 +2,7 @@ name: M Upstream Sync - review only
 on:
   workflow_dispatch:
   schedule:
-    - cron: '37 8 * * *'
+    - cron: '37 8,20 * * *'
 permissions:
   contents: read
   issues: write
