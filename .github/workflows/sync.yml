@@ -68,6 +68,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/mirror_packages.py
       - name: Include verified experimental test entries
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/include_experimental.py
       - name: Publish catalog
         run: |
