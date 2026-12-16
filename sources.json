@@ -9,10 +9,6 @@
       "required": false
     },
     {
-      "repo": "nunovelasco-creator/M_Cockpit-Plus",
-      "required": false
-    },
-    {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
       "catalogTag": "m-redline-2.1.26",
@@ -51,7 +47,7 @@
       "repo": "nunovelasco-creator/M_Cockpit-Plus",
       "id": "id7_cockpit_plus",
       "title": "M_Cockpit Plus",
-      "description": "FullView cockpit and custom instruments. Release and renderer compatibility pending."
+      "description": "Withdrawn by owner after physical MGU testing: nonfunctional controls and fullscreen. V2.0 redesign pending private validation; do not distribute."
     },
     {
       "repo": "nunovelasco-creator/M_STORE",
@@ -91,5 +87,5 @@
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
     }
   ],
-  "lastManualSyncRequest": "M_Redline 2.1.27: sync approved launcher icon"
+  "lastManualSyncRequest": "Withdraw M_Cockpit Plus from distribution pending owner approval of V2.0"
 }
