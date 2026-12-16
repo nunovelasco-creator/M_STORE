@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [4feb271d](https://github.com/nunovelasco-creator/M_STORE/commit/4feb271d289fd60a7cc020715348e4afc6ad58f3) — 2026-12-16
+- **Última alteração na main:** [05048db3](https://github.com/nunovelasco-creator/M_STORE/commit/05048db3aaed4510be4fd477fc6167649fb17516) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [05048db3](https://github.com/nunovelasco-creator/M_STORE/commit/05048db3aaed4510be4fd477fc6167649fb17516) · 2026-12-16 — Include the verified M&#95;HEALT 2.28.10 icon-only package
 - [4feb271d](https://github.com/nunovelasco-creator/M_STORE/commit/4feb271d289fd60a7cc020715348e4afc6ad58f3) · 2026-12-16 — Sync M&#95;HEALT 2.28.10 in M&#95;Store
 - [dbb3ffb6](https://github.com/nunovelasco-creator/M_STORE/commit/dbb3ffb65d8c90f3cb37f653bed4542d46f275ac) · 2026-12-16 — Sync verified public application catalogs
 - [df1d6403](https://github.com/nunovelasco-creator/M_STORE/commit/df1d6403f2adaa10b0c8e717b5b8290625efed1f) · 2026-12-16 — Sync M&#95;eDRIVE 2.11.28 in M&#95;Store
@@ -45,7 +46,6 @@
 - [f54d2969](https://github.com/nunovelasco-creator/M_STORE/commit/f54d2969f5188b28671cd2c190531c61a0d9f0d2) · 2026-12-16 — Sync M&#95;FaultScanner 2.15.15 in M&#95;Store
 - [604b4582](https://github.com/nunovelasco-creator/M_STORE/commit/604b458297b8089e03694523f5630907bbabf9df) · 2026-12-16 — Sync verified public application catalogs
 - [c662651b](https://github.com/nunovelasco-creator/M_STORE/commit/c662651b2c14a55fddff13558c1d9cdd1c0134c6) · 2026-12-16 — Sync verified M&#95;eDRIVE 2.11.27 into M&#95;STORE
-- [7afe7db3](https://github.com/nunovelasco-creator/M_STORE/commit/7afe7db360eb8098bd4e7fe79e040697b0c849d7) · 2026-12-16 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
