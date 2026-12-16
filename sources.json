@@ -592,7 +592,7 @@
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
     }
   ],
-  "lastManualSyncRequest": "Withdraw M_Cockpit Plus from distribution pending owner approval of V2.0",
+  "lastManualSyncRequest": "Owner-requested refresh: include verified M_Redline 2.1.28; preserve explicit M_Cockpit Plus withdrawal and approved runtime contracts",
   "experimentalAppSources": {
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
