@@ -795,7 +795,17 @@
       "mguHmi": [
         "ID7"
       ],
-      "status": "Preparing release package"
+      "status": "Renderer compatibility review"
+    },
+    {
+      "id": "car_vitals",
+      "kind": "app",
+      "title": "M_HEALT",
+      "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "status": "Renderer compatibility review"
     }
   ]
 }
