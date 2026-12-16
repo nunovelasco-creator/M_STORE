@@ -17,6 +17,10 @@
       "required": false,
       "catalogTag": "m-redline-2.1.25",
       "sourceCommit": "adec2128e163221a6e121443d51294b987f4cf35"
+    },
+    {
+      "repo": "nunovelasco-creator/M_eDRIVE",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -45,6 +49,12 @@
       "id": "redline",
       "title": "M_Redline",
       "description": "Redline 2.1.25 experimental: original UI, adaptive HUD pacing and background diagnostics; package pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_eDRIVE",
+      "id": "edrive",
+      "title": "M_edrive",
+      "description": "eDrive 2.11.24 base with independent HV SOC/SOH display calibration. Verified package pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [
