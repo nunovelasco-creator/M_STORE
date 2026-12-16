@@ -810,8 +810,8 @@
       "id": "dtc_scanner",
       "kind": "app",
       "title": "M_FaultScanner",
-      "version": "2.15.11",
-      "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Reversible local fault list exclusions. Experimental; test parked. | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending.",
+      "version": "2.15.13",
+      "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Results and counters show active or pending faults and respect local exclusions. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_FaultScanner adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -829,12 +829,12 @@
         }
       },
       "artifact": {
-        "name": "dtc_scanner@2.15.11.tgz",
-        "size": 4755355,
-        "sha256": "51e41e25f7c9c429f8928ac09479b993c9b8e1a8d087931dc52933c522884660",
-        "url": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.11/dtc_scanner%402.15.11.tgz"
+        "name": "dtc_scanner@2.15.13.tgz",
+        "size": 4755552,
+        "sha256": "7ff000573f9f8b3f2a2d7b0a9cf3fbf44a3c9e10f4e487db98d6f1fc93aae3f3",
+        "url": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.13/dtc_scanner%402.15.13.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.11/dtc_scanner.png",
+      "icon": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.13/dtc_scanner.png",
       "iconSha256": "952ea2c070eb7b2c83c608ef526d771a861183cad4efce3df2a1b562deacda72"
     },
     {
