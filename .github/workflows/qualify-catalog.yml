@@ -28,3 +28,9 @@ jobs:
           for n in ('M_FaultScanner','M_Healt'):
               assert s['nunovelasco-creator/'+n]['status']=='included', (n,s['nunovelasco-creator/'+n])
           PY
+      - name: Build official source-tree tools
+        run: python scripts/build_official_tools.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: official-tool-candidates
+          path: official-candidates/
