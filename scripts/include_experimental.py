@@ -2,7 +2,7 @@
 import json
 import hashlib
 from pathlib import Path
-from sync_catalog import read_url
+from sync_catalog import read_url, load_source, version_tuple
 
 URL='https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json'
 SHA='b2b2abbf605e710c876cfe6de77581636e4e763f1d7d757eb21928c505463d5c'
@@ -19,15 +19,27 @@ def main():
     selected={c['id']:c for c in candidate['components'] if c['id'] in EXPECTED}
     if set(selected)!=set(EXPECTED):
         raise ValueError('Missing experimental components')
+    # This app already ships from the experimental channel. Permit an app-only
+    # update with exactly its existing dependency and platform contract; do not
+    # take runtime packages from its feed or relax the general conflict gate.
+    previous = selected['dtc_scanner']
+    upgrades = load_source('nunovelasco-creator/M_FaultScanner') or []
+    eligible = [c for c in upgrades if c['id'] == 'dtc_scanner'
+                and c['kind'] == 'app' and c.get('requires') == previous.get('requires')
+                and set(c.get('mguHmi', [])) == set(previous.get('mguHmi', []))
+                and version_tuple(c['version']) > version_tuple(previous['version'])]
+    expected = dict(EXPECTED)
+    if eligible:
+        selected['dtc_scanner'] = max(eligible, key=lambda c: version_tuple(c['version']))
+        expected['dtc_scanner'] = selected['dtc_scanner']['version']
     for cid,c in selected.items():
-        if c['version']!=EXPECTED[cid]:
+        if c['version']!=expected[cid]:
             raise ValueError('Unexpected experimental version '+cid)
         if cid not in existing:
             c['description']=c.get('description','')+' | Experimental: parked MGU validation pending.'
             catalog['components'].append(c)
     catalog['offers']=[c for c in catalog.get('offers',[]) if c['id'] not in selected]
     # Check all declared minimum dependencies without replacing stable packages.
-    from sync_catalog import version_tuple
     index={c['id']:c for c in catalog['components']}
     def check(cid,trail):
         if cid in trail: raise ValueError('Dependency cycle '+cid)
@@ -38,7 +50,7 @@ def main():
     for cid in index: check(cid,[])
     p.write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
     p=Path('status.json'); status=json.loads(p.read_text())
-    status['experimental_channel']={'release':URL,'components':EXPECTED,'physical_validation':'pending'}
+    status['experimental_channel']={'release':URL,'components':expected,'physical_validation':'pending'}
     p.write_text(json.dumps(status,indent=2,ensure_ascii=False)+'\n')
 
 if __name__=='__main__': main()
