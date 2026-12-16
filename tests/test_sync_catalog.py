@@ -27,6 +27,19 @@ class MergeTest(unittest.TestCase):
         right[0]['version']='3.0.0'
         catalog,status,_=m.merge_sources([('a',left),('b',right)],{'cluster-render'},[rule])
         self.assertEqual(len(catalog['components']),1)
+    def test_reviewed_lower_minimum(self):
+        left=[c('alpha',requires={'idrive7-renderd':'2.1.19'})]
+        right=[c('beta',requires={'idrive7-renderd':'2.1.18'})]
+        rule={'source':'b','runtime':'idrive7-renderd','existing':['2.1.19'],'incoming':['2.1.18'],'mode':'reuse-higher-minimum'}
+        catalog,status,_=m.merge_sources([('a',left),('b',right)],{'idrive7-renderd'},[rule])
+        self.assertEqual(len(catalog['components']),2)
+        self.assertEqual(status['b']['reviewed_minimum_version_exceptions'],['idrive7-renderd'])
+        right.append(c('idrive7-renderd','2.1.18',kind='tool'))
+        catalog,status,_=m.merge_sources([('a',left),('b',right)],{'idrive7-renderd'},[rule])
+        self.assertEqual(len(catalog['components']),1)
+        right=[c('beta',requires={'idrive7-renderd':'2.1.20'})]
+        catalog,status,_=m.merge_sources([('a',left),('b',right)],{'idrive7-renderd'},[rule])
+        self.assertEqual(len(catalog['components']),1)
     def test_duplicate(self):
         catalog,status,_=m.merge_sources([('a',[c('alpha')]),('b',[c('alpha','2.0.0')])],set())
         self.assertEqual(status['b']['duplicate_ids'],['alpha'])
