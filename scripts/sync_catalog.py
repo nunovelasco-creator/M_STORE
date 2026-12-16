@@ -177,6 +177,28 @@ def merge_sources(sources, shared, reviewed=()):
                     entry['description']=entry.get('description','')+' | Shared renderer 2.9.11: test parked; simultaneous M_Tube overlays unverified.'
     return {'schema':2,'components':sorted(result.values(),key=lambda c:(c['kind']!='tool',c['id']))},statuses,owners
 
+def dependency_audit(components):
+    """Report unresolved transitive requirements and cycles without assuming installed tools."""
+    index={c['id']:c for c in components}
+    issues={}
+    def visit(cid, trail, found):
+        if cid in trail:
+            found.add('cycle: '+' -> '.join(trail+[cid]))
+            return
+        for dep,minimum in index[cid].get('requires',{}).items():
+            if dep not in index:
+                found.add(dep+' >= '+minimum+' (missing)')
+            elif version_tuple(index[dep]['version']) < version_tuple(minimum):
+                found.add(dep+' >= '+minimum+' (insufficient version)')
+            else:
+                visit(dep,trail+[cid],found)
+    for cid in sorted(index):
+        found=set()
+        visit(cid,[],found)
+        if found:
+            issues[cid]=sorted(found)
+    return issues
+
 def main():
     conf=json.loads((ROOT/'sources.json').read_text())
     loaded=[]
@@ -224,7 +246,7 @@ def main():
         for repo,st in old.get('sources',{}).items():
             if st.get('status')=='included' and status.get(repo,{}).get('status')!='included':
                 raise ValueError('Previously included source no longer eligible: '+repo)
-    for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
+    for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners,'dependency_audit':dependency_audit(catalog['components'])})]:
         p=ROOT/name; tmp=p.with_suffix('.tmp')
         tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
         tmp.replace(p)
