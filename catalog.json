@@ -774,6 +774,136 @@
       },
       "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-aa3805a9b329d630f320/icon-d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087.png",
       "iconSha256": "d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087"
+    },
+    {
+      "id": "car_vitals",
+      "kind": "app",
+      "title": "M_HEALT",
+      "version": "2.28.9",
+      "description": "Live engine, thermal, intake / fuel / ignition, tyre and chassis gauges | M_HEALT branding. Experimental; test parked. | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending.",
+      "author": "cauliflowermossgrape and contributors; M_HEALT adaptation by nunovelasco-creator",
+      "requires": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "uninstallable": true,
+      "texts": {
+        "zh-CN": {
+          "title": "M_HEALT",
+          "description": "实时显示发动机、温度、进气、燃油、点火、轮胎和底盘数据。"
+        }
+      },
+      "artifact": {
+        "name": "car_vitals@2.28.9.tgz",
+        "size": 1323623,
+        "sha256": "275a7305041b71b2fa76aabfde271bbbbdd27272656d8de65ba4ddc32b00e807",
+        "url": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.9/car_vitals%402.28.9.tgz"
+      },
+      "icon": "https://github.com/nunovelasco-creator/M_Healt/releases/download/v2.28.9/car_vitals.png",
+      "iconSha256": "2157a83c0f5e7868ab4f29e4d8d0d715428af906e8e0ace39e1d6b43844780bc"
+    },
+    {
+      "id": "dtc_scanner",
+      "kind": "app",
+      "title": "M_FaultScanner",
+      "version": "2.15.11",
+      "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Reversible local fault list exclusions. Experimental; test parked. | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending.",
+      "author": "cauliflowermossgrape and contributors; M_FaultScanner adaptation by nunovelasco-creator",
+      "requires": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "mguHmi": [
+        "ID7",
+        "ID8"
+      ],
+      "uninstallable": true,
+      "texts": {
+        "zh-CN": {
+          "title": "M_FaultScanner",
+          "description": "读取和清除各控制单元的故障码，查看故障记录和响应速度，同时显示当前的 Check Control 提示以及不一致或延迟的数据。"
+        }
+      },
+      "artifact": {
+        "name": "dtc_scanner@2.15.11.tgz",
+        "size": 4755355,
+        "sha256": "51e41e25f7c9c429f8928ac09479b993c9b8e1a8d087931dc52933c522884660",
+        "url": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.11/dtc_scanner%402.15.11.tgz"
+      },
+      "icon": "https://github.com/nunovelasco-creator/M_FaultScanner/releases/download/v2.15.11/dtc_scanner.png",
+      "iconSha256": "952ea2c070eb7b2c83c608ef526d771a861183cad4efce3df2a1b562deacda72"
+    },
+    {
+      "id": "mgu-deploy",
+      "kind": "tool",
+      "version": "0.8.47",
+      "title": "mgu-deploy",
+      "artifact": {
+        "name": "mgu-deploy@0.8.47.tgz",
+        "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-deploy%400.8.47/mgu-deploy%400.8.47.tgz",
+        "sha256": "94cce696a2a5fc1971d9e420e44bc67cd91e04c36db7adc34391dbf2d53cfd82",
+        "size": 230598
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "description": "Official dependency; candidate qualification only | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
+    },
+    {
+      "id": "mgu-python",
+      "kind": "tool",
+      "version": "1.0.3",
+      "title": "mgu-python",
+      "artifact": {
+        "name": "mgu-python@1.0.3.tgz",
+        "url": "https://github.com/robertnisipeanu/mgu-store/releases/download/mgu-python%401.0.3/mgu-python%401.0.3.tgz",
+        "sha256": "98ce27bcee265ba6846446ad7867193fbdc9e0447195dbf22bcfaabf7e2f2533",
+        "size": 14441404
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "description": "Official dependency; candidate qualification only | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
+    },
+    {
+      "id": "idrive7-renderd",
+      "kind": "tool",
+      "version": "2.1.19",
+      "title": "idrive7-renderd",
+      "requires": {
+        "mgu-deploy": "0.6.1"
+      },
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "idrive7-renderd@2.1.19.tgz",
+        "sha256": "df45c615bd171bb11c6645219da8ab4d279f0a325f1b97f271dc31a59cd80aa6",
+        "size": 94253,
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/idrive7-renderd@2.1.19.tgz"
+      },
+      "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
+    },
+    {
+      "id": "mgu-inputgate",
+      "kind": "tool",
+      "version": "1.2.2",
+      "title": "mgu-inputgate",
+      "requires": {},
+      "mguHmi": [
+        "ID7"
+      ],
+      "artifact": {
+        "name": "mgu-inputgate@1.2.2.tgz",
+        "sha256": "9a0d04a90740ee5b57a8082920c26c6a3be99b2f593db5fd8b391f4d192dcc89",
+        "size": 8667,
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/mgu-inputgate@1.2.2.tgz"
+      },
+      "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
     }
   ],
   "offers": [
@@ -786,26 +916,6 @@
         "ID7"
       ],
       "status": "Preparing release package"
-    },
-    {
-      "id": "dtc_scanner",
-      "kind": "app",
-      "title": "M_FaultScanner",
-      "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "status": "Renderer compatibility review"
-    },
-    {
-      "id": "car_vitals",
-      "kind": "app",
-      "title": "M_HEALT",
-      "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending.",
-      "mguHmi": [
-        "ID7"
-      ],
-      "status": "Renderer compatibility review"
     }
   ]
 }
