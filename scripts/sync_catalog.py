@@ -147,6 +147,19 @@ def merge_sources(sources, shared, reviewed=()):
                    and any(c['id']==k and c['kind']=='tool' and c['version']==max(right[k],key=version_tuple) for c in entries)
                    for rule in reviewed):
                 allowed.append(k)
+        # Explicitly reviewed lower minima may reuse an already selected runtime.
+        # Never accept a second runtime artifact or an incoming higher minimum here.
+        for k in conflicts:
+            if k in allowed:
+                continue
+            if any(rule.get('source')==repo and rule.get('runtime')==k
+                   and rule.get('mode')=='reuse-higher-minimum'
+                   and set(rule.get('existing',[]))==left[k]
+                   and set(rule.get('incoming',[]))==right[k]
+                   and max(right[k],key=version_tuple) < max(left[k],key=version_tuple)
+                   and not any(c['id']==k for c in entries)
+                   for rule in reviewed):
+                allowed.append(k)
         conflicts=[k for k in conflicts if k not in allowed]
         if overlap or conflicts:
             statuses[repo]={'status':'blocked: shared runtime review required','duplicate_ids':overlap,'runtime_conflicts':conflicts}
