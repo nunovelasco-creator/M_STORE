@@ -19,7 +19,7 @@ jobs:
       - name: Verify published catalogs without publishing
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/sync_catalog.py
+        run: M_STORE_OFFICIAL_CANDIDATE=1 python scripts/sync_catalog.py
       - name: Verify candidate inclusion
         run: |
           python - <<'PY'
