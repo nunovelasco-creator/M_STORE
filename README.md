@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [0a14a454](https://github.com/nunovelasco-creator/M_STORE/commit/0a14a4540be81dd756b9f5e5a4f9c8a29a0398bb) — 2026-12-16
+- **Última alteração na main:** [7cb5218b](https://github.com/nunovelasco-creator/M_STORE/commit/7cb5218b49348e8bc1b548675559e8041bc768f6) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [7cb5218b](https://github.com/nunovelasco-creator/M_STORE/commit/7cb5218b49348e8bc1b548675559e8041bc768f6) · 2026-12-16 — Update experimental FaultScanner without changing renderer requirements
 - [0a14a454](https://github.com/nunovelasco-creator/M_STORE/commit/0a14a4540be81dd756b9f5e5a4f9c8a29a0398bb) · 2026-12-16 — Synchronize M&#95;STORE with verified M&#95;FaultScanner 2.15.13 release
 - [341f5087](https://github.com/nunovelasco-creator/M_STORE/commit/341f5087f3fa6b2d59cd1ec6a0c57259e462f497) · 2026-12-16 — Sync verified public application catalogs
 - [dae74ff5](https://github.com/nunovelasco-creator/M_STORE/commit/dae74ff5db84e39be4a1d67c87b4ee81b850929a) · 2026-12-16 — Expose pinned experimental apps in main catalog without replacing stable entries
@@ -45,7 +46,6 @@
 - [b8a082ab](https://github.com/nunovelasco-creator/M_STORE/commit/b8a082abe8e7d2a72bc6ebdd04bddb710bd3757e) · 2026-12-16 — Sync verified public application catalogs
 - [0140e18d](https://github.com/nunovelasco-creator/M_STORE/commit/0140e18db47f6b1e1d23a955279ac672356ea35b) · 2026-12-16 — Guard catalog synchronization against concurrent documentation and report baseline build failures
 - [3194db0d](https://github.com/nunovelasco-creator/M_STORE/commit/3194db0d220e1981f81f9364e0769b8253a009e1) · 2026-12-16 — Audit accepted upstreams regardless of GitHub fork status
-- [871d5f25](https://github.com/nunovelasco-creator/M_STORE/commit/871d5f258b49cf959eff1873aa3af25b880e10d8) · 2026-12-16 — Register M&#95;HEALT as optional pending catalog source
 
 <!-- M-DOCS:END -->
 
