@@ -32,6 +32,19 @@ def main():
     if eligible:
         selected['dtc_scanner'] = max(eligible, key=lambda c: version_tuple(c['version']))
         expected['dtc_scanner'] = selected['dtc_scanner']['version']
+    # M_HEALT is already in this channel. Import only the reviewed icon-only
+    # package, without accepting any provider runtime or platform change.
+    previous = selected['car_vitals']
+    upgrades = load_source('nunovelasco-creator/M_Healt') or []
+    eligible = [c for c in upgrades if c['id'] == 'car_vitals'
+                and c['kind'] == 'app' and c['version'] == '2.28.10'
+                and c.get('requires') == previous.get('requires')
+                and set(c.get('mguHmi', [])) == set(previous.get('mguHmi', []))
+                and c.get('artifact', {}).get('sha256') == '2763ac68b8c9137dc1b2bc204aa8af0e1bf7d4010d3c858c3ee340d14934d3c5'
+                and c.get('iconSha256') == 'a4f09a23ce594e1210772e4c18007e0320ed4132fdebafd32c3019969c7beccc']
+    if eligible:
+        selected['car_vitals'] = eligible[0]
+        expected['car_vitals'] = eligible[0]['version']
     for cid,c in selected.items():
         if c['version']!=expected[cid]:
             raise ValueError('Unexpected experimental version '+cid)
