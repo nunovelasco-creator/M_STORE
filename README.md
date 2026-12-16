@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [f31a3b3a](https://github.com/nunovelasco-creator/M_STORE/commit/f31a3b3a11f8daaf10b6fa207e1ebef371b070f2) — 2026-12-16
+- **Última alteração na main:** [6c75824b](https://github.com/nunovelasco-creator/M_STORE/commit/6c75824b68421cc45de4dfe8025984fd0babc3e4) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [6c75824b](https://github.com/nunovelasco-creator/M_STORE/commit/6c75824b68421cc45de4dfe8025984fd0babc3e4) · 2026-12-16 — Fix verified catalog consistency and explicit app withdrawal
 - [f31a3b3a](https://github.com/nunovelasco-creator/M_STORE/commit/f31a3b3a11f8daaf10b6fa207e1ebef371b070f2) · 2026-12-16 — Withdraw M&#95;Cockpit Plus from catalog sources pending V2.0 validation
 - [c60ae7fb](https://github.com/nunovelasco-creator/M_STORE/commit/c60ae7fb4c2db6f708e5a8daecabdd43dd5e275c) · 2026-12-16 — Sync verified public application catalogs
 - [75f3ca11](https://github.com/nunovelasco-creator/M_STORE/commit/75f3ca113827c047bbb465f3d8ecfa38e8c0201a) · 2026-12-16 — Use CI authentication for experimental catalog verification
@@ -45,7 +46,6 @@
 - [b132aa3c](https://github.com/nunovelasco-creator/M_STORE/commit/b132aa3caed307a0f9cd3a1a0f74bc85ac7e4f86) · 2026-12-16 — Sync verified public application catalogs
 - [05048db3](https://github.com/nunovelasco-creator/M_STORE/commit/05048db3aaed4510be4fd477fc6167649fb17516) · 2026-12-16 — Include the verified M&#95;HEALT 2.28.10 icon-only package
 - [4feb271d](https://github.com/nunovelasco-creator/M_STORE/commit/4feb271d289fd60a7cc020715348e4afc6ad58f3) · 2026-12-16 — Sync M&#95;HEALT 2.28.10 in M&#95;Store
-- [dbb3ffb6](https://github.com/nunovelasco-creator/M_STORE/commit/dbb3ffb65d8c90f3cb37f653bed4542d46f275ac) · 2026-12-16 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
