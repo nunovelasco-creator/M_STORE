@@ -65,16 +65,16 @@ def verify_asset(asset, sha, size=None):
     if size is not None and (type(size) is not int or size<=0 or size!=asset.get('size')):
         raise ValueError('Size differs: '+asset['name'])
 
-def load_source(repo):
+def load_source(repo, tag='catalog'):
     if not repo.startswith(OWNER+'/') or repo.count('/')!=1:
         raise ValueError('Source not in owner allowlist')
     try:
-        release=api(repo+'/releases/tags/catalog')
+        release=api(repo+'/releases/tags/'+urllib.parse.quote(tag,safe=''))
     except urllib.error.HTTPError as e:
         if e.code==404:
             return None
         raise
-    indices={'catalog':artifact_index(repo,'catalog',release)}
+    indices={'catalog':artifact_index(repo,tag,release),tag:artifact_index(repo,tag,release)}
     a=indices['catalog'].get('catalog.json')
     if not a:
         raise ValueError('Catalog release exists but catalog.json missing: '+repo)
@@ -168,7 +168,7 @@ def main():
     loaded=[]
     for src in conf['sources']:
         repo=src['repo']
-        entries=load_source(repo)
+        entries=load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo)
         if entries is None and src.get('required'):
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))

@@ -11,6 +11,12 @@
     {
       "repo": "nunovelasco-creator/M_Cockpit-Plus",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_STORE",
+      "required": false,
+      "catalogTag": "m-redline-2.1.25",
+      "sourceCommit": "adec2128e163221a6e121443d51294b987f4cf35"
     }
   ],
   "sharedRuntimeIds": [
@@ -33,6 +39,12 @@
       "id": "id7_cockpit_plus",
       "title": "M_Cockpit Plus",
       "description": "FullView cockpit and custom instruments. Release and renderer compatibility pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_STORE",
+      "id": "redline",
+      "title": "M_Redline",
+      "description": "Redline 2.1.25 experimental: original UI, adaptive HUD pacing and background diagnostics; package pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [

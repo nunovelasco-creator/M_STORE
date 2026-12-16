@@ -25,6 +25,38 @@ jobs:
           python-version: '3.12'
       - name: Test catalog rules
         run: python -m unittest discover -s tests
+      - name: Checkout pinned M_Redline source
+        uses: actions/checkout@v4
+        with:
+          repository: nunovelasco-creator/M_Redline
+          ref: adec2128e163221a6e121443d51294b987f4cf35
+          path: .redline-build
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify M_Redline package
+        run: |
+          cd .redline-build
+          node kit/tools/test_m_redline_pacing.js
+          node --check apps/redline/main.js
+          node --check apps/redline/hud.js
+          python3 kit/tools/build.py --store-no-sdk redline
+          python3 ../scripts/package_redline.py
+      - name: Publish M_Redline package catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=m-redline-2.1.25
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target main --title "M_Redline 2.1.25 experimental" --notes "Source: https://github.com/nunovelasco-creator/M_Redline/tree/adec2128e163221a6e121443d51294b987f4cf35. SDK-free package; on-car validation pending." --latest=false
+          fi
+          for file in .redline-build/dist/redline@2.1.25.tgz .redline-build/dist/redline.png .redline-build/dist/catalog.json; do
+            name="$(basename "$file")"
+            if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
+              gh release upload "$tag" "$file"
+            fi
+          done
       - name: Read and verify upstream catalogs
         env:
           GITHUB_TOKEN: ${{ github.token }}

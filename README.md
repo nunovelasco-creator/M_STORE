@@ -24,3 +24,7 @@ Formato: [MGU Store — Publishing](https://github.com/robertnisipeanu/mgu-store
 ## GitHub Releases channel and Cockpit+
 
 The Releases source `nunovelasco-creator/M_STORE` now receives a floating `catalog` release after successful verified mirroring. The HTTPS catalog remains supported. The exact M_Tube minimum `cluster-render 0.8.24` and M_Cockpit Plus minimum `2.9.11` are allowed to be listed together only when the verified 2.9.11 tool is present. This is a catalog exception, not evidence of runtime compatibility. Installing Cockpit+ may upgrade the shared renderer and affect other applications. Test parked and do not run both custom overlays at once until validated. Other version conflicts remain blocked.
+
+## M_Redline
+
+The sync workflow builds the SDK-free M_Redline 2.1.25 package from pinned [source](https://github.com/nunovelasco-creator/M_Redline/tree/adec2128e163221a6e121443d51294b987f4cf35), publishes a dedicated package release, verifies asset hashes and mirrors it into the central catalog. It retains the original `redline` identity; do not install both Redline sources together. The catalog matches the existing `idrive7-renderd` minimum 2.1.19; no renderer is bundled or modified. Physical HUD behavior is experimental and must be tested parked.
