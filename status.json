@@ -22,6 +22,9 @@
     "nunovelasco-creator/M_eDRIVE": {
       "status": "included",
       "components": 1
+    },
+    "nunovelasco-creator/M_FaultScanner": {
+      "status": "pending release catalog"
     }
   },
   "component_sources": {

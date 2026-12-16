@@ -786,6 +786,16 @@
         "ID7"
       ],
       "status": "Preparing release package"
+    },
+    {
+      "id": "dtc_scanner",
+      "kind": "app",
+      "title": "M_FaultScanner",
+      "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "status": "Preparing release package"
     }
   ]
 }
