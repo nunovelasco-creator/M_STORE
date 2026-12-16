@@ -143,6 +143,7 @@ def merge_sources(sources, shared, reviewed=()):
         allowed=[]
         for k in conflicts:
             if any(rule.get('source')==repo and rule.get('runtime')==k
+                   and rule.get('mode') in (None, 'upgrade-runtime')
                    and set(rule.get('existing',[]))==left[k] and set(rule.get('incoming',[]))==right[k]
                    and any(c['id']==k and c['kind']=='tool' and c['version']==max(right[k],key=version_tuple) for c in entries)
                    for rule in reviewed):
