@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [3194db0d](https://github.com/nunovelasco-creator/M_STORE/commit/3194db0d220e1981f81f9364e0769b8253a009e1) — 2026-12-16
+- **Última alteração na main:** [0140e18d](https://github.com/nunovelasco-creator/M_STORE/commit/0140e18db47f6b1e1d23a955279ac672356ea35b) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -33,6 +33,7 @@
 
 ### Histórico recente / Recent changes
 
+- [0140e18d](https://github.com/nunovelasco-creator/M_STORE/commit/0140e18db47f6b1e1d23a955279ac672356ea35b) · 2026-12-16 — Guard catalog synchronization against concurrent documentation and report baseline build failures
 - [3194db0d](https://github.com/nunovelasco-creator/M_STORE/commit/3194db0d220e1981f81f9364e0769b8253a009e1) · 2026-12-16 — Audit accepted upstreams regardless of GitHub fork status
 - [871d5f25](https://github.com/nunovelasco-creator/M_STORE/commit/871d5f258b49cf959eff1873aa3af25b880e10d8) · 2026-12-16 — Register M&#95;HEALT as optional pending catalog source
 - [fc81b067](https://github.com/nunovelasco-creator/M_STORE/commit/fc81b0679cbd38aeab2a19b4012d3184e8961f03) · 2026-12-16 — Standardize independent per-app repositories with tracked upstream
@@ -40,7 +41,6 @@
 - [3931879a](https://github.com/nunovelasco-creator/M_STORE/commit/3931879a163ecaa2be470b057ce65f01f23d8f8a) · 2026-12-16 — Require automatic README and homepage updates for current and future apps
 - [9bafdd4a](https://github.com/nunovelasco-creator/M_STORE/commit/9bafdd4a398859d49fb849b81dc01492388085ca) · 2026-12-16 — Automate README status and project homepage after changes and releases
 - [a222392a](https://github.com/nunovelasco-creator/M_STORE/commit/a222392ae36f961d7307fdc772f8e16d860c3406) · 2026-12-16 — Document mandatory upstream integration policy for all future M&#95;STORE forks
-- [4e265411](https://github.com/nunovelasco-creator/M_STORE/commit/4e26541117fad8e4d38234c323662d0971c95a50) · 2026-12-16 — Check upstream every 12 hours
 
 <!-- M-DOCS:END -->
 
