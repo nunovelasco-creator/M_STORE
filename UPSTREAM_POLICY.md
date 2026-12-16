@@ -25,3 +25,10 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável a todas as aplica�
 - Reutilizar a versão superior compatível mediante regra explícita e evidência de compatibilidade; nunca substituir por uma versão inferior. Preservar os requisitos originais dos pacotes e bloquear versões não qualificadas, conflitos reais de ABI/protocolo e artefactos concorrentes não revistos.
 - Aplicar esta arquitetura a todas as aplicações atuais e futuras. A M_Tube permanece excluída da integração automática externa.
 - Validar regressões, resolução de dependências e instalação sem downgrade; distinguir aprovação do catálogo de validação física no MGU parado. Não publicar runtimes não qualificados.
+
+## Origem oficial e distribuição de dependências
+
+- Identificar recursivamente as dependências declaradas de cada aplicação, incluindo aplicações auxiliares, ferramentas e runtimes. Registar o repositório oficial aprovado, versão, identificador, licença e proveniência de cada artefacto.
+- Disponibilizar na M_STORE as dependências necessárias a partir dos releases oficiais verificados, preservando IDs, requisitos e hashes; espelhar apenas quando a licença permitir. Não substituir dependências oficiais por builds de terceiros não aprovados.
+- Resolver a árvore completa antes de disponibilizar uma aplicação, detetar ciclos, requisitos incompatíveis, duplicados e downgrades; conservar a última versão elegível quando faltar uma dependência. O utilizador não deve precisar de adicionar fontes manualmente quando a distribuição oficial o permitir.
+- Validar a resolução e a instalação das dependências pelo instalador MGU, respeitar a política de qualificação e manter as dependências partilhadas sem duplicação. A exclusão da M_Tube da integração automática externa mantém-se.
