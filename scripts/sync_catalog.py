@@ -199,6 +199,31 @@ def dependency_audit(components):
             issues[cid]=sorted(found)
     return issues
 
+def official_release_candidates():
+    """Verify pinned official release bytes; candidate catalog only."""
+    registry=json.loads((ROOT/'official-dependencies.json').read_text())
+    entries=[]
+    for cid, spec in registry['dependencies'].items():
+        if spec.get('distribution')!='release':
+            continue
+        repo=spec['repo']
+        if repo!='robertnisipeanu/mgu-store' or cid not in ('mgu-python','mgu-deploy'):
+            raise ValueError('Unapproved official dependency: '+cid)
+        tag=spec['candidateTag']
+        version=tag.removeprefix(cid+'@')
+        if not VER.fullmatch(version) or spec['candidateAsset']!=tag+'.tgz':
+            raise ValueError('Invalid official identity: '+cid)
+        asset=resolve_asset(repo,spec['url'],spec['candidateAsset'],{})
+        verify_asset(asset,spec['sha256'],spec['size'])
+        data=read_url(asset['browser_download_url'],spec['size'])
+        if len(data)!=spec['size'] or hashlib.sha256(data).hexdigest()!=spec['sha256']:
+            raise ValueError('Official package bytes differ: '+cid)
+        entries.append({'id':cid,'kind':'tool','version':version,'title':cid,
+            'artifact':{'name':asset['name'],'url':asset['browser_download_url'],
+                        'sha256':spec['sha256'],'size':spec['size']},
+            'mguHmi':['ID7'],'description':'Official dependency; candidate qualification only'})
+    return entries
+
 def main():
     conf=json.loads((ROOT/'sources.json').read_text())
     loaded=[]
@@ -220,6 +245,12 @@ def main():
             raise ValueError('Required catalog missing: '+repo)
         loaded.append((repo,entries))
     catalog,status,owners=merge_sources(loaded,set(conf['sharedRuntimeIds']),conf.get('reviewedMinimumVersionExceptions',[]))
+    if os.environ.get('M_STORE_OFFICIAL_CANDIDATE')=='1':
+        for entry in official_release_candidates():
+            if any(c['id']==entry['id'] for c in catalog['components']):
+                raise ValueError('Duplicate official dependency: '+entry['id'])
+            catalog['components'].append(entry)
+            owners[entry['id']]='robertnisipeanu/mgu-store'
     # Pending apps are visible without an installable artifact; no license or payment implied.
     ids={c['id'] for c in catalog['components']}
     catalog['offers']=[]
