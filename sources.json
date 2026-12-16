@@ -16,7 +16,8 @@
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
       "catalogTag": "m-redline-2.1.26",
-      "sourceCommit": "5472b791f2b18d9bc9c38fc104301a12f31db47e"
+      "sourceCommit": "5472b791f2b18d9bc9c38fc104301a12f31db47e",
+      "preferredRepo": "nunovelasco-creator/M_Redline"
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
