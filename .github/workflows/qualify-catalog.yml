@@ -1,0 +1,30 @@
+name: Qualify catalog candidate
+on:
+  push:
+    branches: ['review/**']
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Verify published catalogs without publishing
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/sync_catalog.py
+      - name: Verify candidate inclusion
+        run: |
+          python - <<'PY'
+          import json
+          s=json.load(open('status.json'))['sources']
+          for n in ('M_FaultScanner','M_Healt'):
+              assert s['nunovelasco-creator/'+n]['status']=='included', (n,s['nunovelasco-creator/'+n])
+          PY
