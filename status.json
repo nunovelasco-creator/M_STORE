@@ -9,11 +9,15 @@
     },
     "nunovelasco-creator/M_Cockpit-Plus": {
       "status": "included",
-      "components": 5,
+      "components": 4,
       "reviewed_minimum_version_exceptions": [
         "cluster-render"
       ],
-      "warning": "Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer."
+      "warning": "Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer.",
+      "withdrawn_ids": [
+        "id7_cockpit_plus"
+      ],
+      "retained_components_only": true
     },
     "nunovelasco-creator/M_STORE": {
       "status": "included",
@@ -23,19 +27,23 @@
       "status": "included",
       "components": 1
     },
-    "nunovelasco-creator/M_FaultScanner": {
-      "status": "blocked: shared runtime review required",
-      "duplicate_ids": [],
-      "runtime_conflicts": [
-        "idrive7-renderd"
-      ]
-    },
     "nunovelasco-creator/M_Healt": {
-      "status": "blocked: shared runtime review required",
-      "duplicate_ids": [],
-      "runtime_conflicts": [
-        "idrive7-renderd"
-      ]
+      "status": "included_experimental",
+      "components": 1,
+      "runtime_contract": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "physical_validation": "pending"
+    },
+    "nunovelasco-creator/M_FaultScanner": {
+      "status": "included_experimental",
+      "components": 1,
+      "runtime_contract": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "physical_validation": "pending"
     }
   },
   "component_sources": {
@@ -49,21 +57,206 @@
     "cluster-render": "nunovelasco-creator/M_Cockpit-Plus",
     "cockpit-fullview": "nunovelasco-creator/M_Cockpit-Plus",
     "waze-on-cluster": "nunovelasco-creator/M_Cockpit-Plus",
-    "id7_cockpit_plus": "nunovelasco-creator/M_Cockpit-Plus",
     "robertn_waze_cluster": "nunovelasco-creator/M_Cockpit-Plus",
     "redline": "nunovelasco-creator/M_STORE",
-    "edrive": "nunovelasco-creator/M_eDRIVE"
+    "edrive": "nunovelasco-creator/M_eDRIVE",
+    "car_vitals": "nunovelasco-creator/M_Healt",
+    "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
+    "mgu-deploy": "pinned experimental channel",
+    "mgu-python": "pinned experimental channel",
+    "idrive7-renderd": "pinned experimental channel",
+    "mgu-inputgate": "pinned experimental channel"
   },
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
+      "car_vitals": "2.28.16",
       "dtc_scanner": "2.15.15",
-      "car_vitals": "2.28.10",
-      "idrive7-renderd": "2.1.19",
-      "mgu-inputgate": "1.2.2",
+      "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
-      "mgu-deploy": "0.8.47"
+      "idrive7-renderd": "2.1.19",
+      "mgu-inputgate": "1.2.2"
     },
     "physical_validation": "pending"
+  },
+  "resolved_dependencies": {
+    "cluster-render": {
+      "mgu-deploy": {
+        "minimum": "0.4.0",
+        "selected": "0.8.47"
+      }
+    },
+    "m-tube-player": {
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      }
+    },
+    "m-tube-sabr-player": {
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      }
+    },
+    "waze-on-cluster": {
+      "mgu-deploy": {
+        "minimum": "0.8.35",
+        "selected": "0.8.47"
+      },
+      "cluster-render": {
+        "minimum": "2.9.11",
+        "selected": "2.9.11"
+      }
+    },
+    "edrive": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      }
+    },
+    "m_tube": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      },
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      },
+      "cluster-render": {
+        "minimum": "0.8.24",
+        "selected": "2.9.11"
+      },
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      },
+      "m-tube-sabr-player": {
+        "minimum": "1.0.0",
+        "selected": "1.0.0"
+      }
+    },
+    "m_tube_g": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      },
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      },
+      "cluster-render": {
+        "minimum": "0.8.24",
+        "selected": "2.9.11"
+      },
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      },
+      "m-tube-sabr-player": {
+        "minimum": "1.0.0",
+        "selected": "1.0.0"
+      }
+    },
+    "m_tube_pcm": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      },
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      },
+      "cluster-render": {
+        "minimum": "0.8.24",
+        "selected": "2.9.11"
+      },
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      }
+    },
+    "m_tube_v2": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      },
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      },
+      "cluster-render": {
+        "minimum": "0.8.24",
+        "selected": "2.9.11"
+      },
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      },
+      "m-tube-sabr-player": {
+        "minimum": "1.0.0",
+        "selected": "1.0.0"
+      }
+    },
+    "m_tube_v2_g": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      },
+      "mgu-python": {
+        "minimum": "1.0.3",
+        "selected": "1.0.3"
+      },
+      "cluster-render": {
+        "minimum": "0.8.24",
+        "selected": "2.9.11"
+      },
+      "m-tube-player": {
+        "minimum": "1.2.0",
+        "selected": "1.2.0"
+      },
+      "m-tube-sabr-player": {
+        "minimum": "1.0.0",
+        "selected": "1.0.0"
+      }
+    },
+    "redline": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
+      }
+    },
+    "robertn_waze_cluster": {
+      "waze-on-cluster": {
+        "minimum": "2.9.8",
+        "selected": "2.9.8"
+      }
+    },
+    "car_vitals": {
+      "idrive7-renderd": {
+        "minimum": "2.1.18",
+        "selected": "2.1.19"
+      },
+      "mgu-inputgate": {
+        "minimum": "1.1.0",
+        "selected": "1.2.2"
+      }
+    },
+    "dtc_scanner": {
+      "idrive7-renderd": {
+        "minimum": "2.1.18",
+        "selected": "2.1.19"
+      },
+      "mgu-inputgate": {
+        "minimum": "1.1.0",
+        "selected": "1.2.2"
+      }
+    },
+    "idrive7-renderd": {
+      "mgu-deploy": {
+        "minimum": "0.6.1",
+        "selected": "0.8.47"
+      }
+    }
   }
 }
