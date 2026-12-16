@@ -1,0 +1,11 @@
+# M_STORE — Política obrigatória de integração upstream
+
+Decisão do proprietário, 16 de dezembro de 2026. Aplicável de raiz a todos os novos forks de aplicações MGU da M_STORE. A M_Tube é expressamente excluída da integração automática externa.
+
+- Registar origem oficial, branch e SHA aceite; manter histórico e atribuições/licenças. Preferir fork nativo quando disponível; quando várias apps partilham a mesma origem, manter repositórios por app com sincronização equivalente por snapshot/overlay sem apagar históricos existentes.
+- Verificar a origem a cada 12 horas (cron UTC com dois horários separados por 12 horas). Integrar automaticamente apenas alterações compatíveis, mediante comparação de três vias, ou overlay reaplicado com âncoras verificadas. Nunca forçar merges nem substituir personalizações locais.
+- Preservar nome, ícone, design, funcionalidades próprias, IDs, configurações, avisos e segurança de diagnóstico. Bloquear alterações sobrepostas, dependências ou runtimes não qualificados. Não importar workflows externos automaticamente.
+- Executar testes originais e locais, validar compilação, pacote sem SDK proprietário, versão nova, hashes, dependências e compatibilidade. Separar execução de código externo de credenciais de publicação. Manter releases anteriores e impedir downgrade. Testes automatizados não substituem validação física com veículo parado.
+- Publicar automaticamente na M_STORE quando todas as validações aplicáveis passarem. O catálogo central mantém a última versão elegível se uma atualização falhar.
+- Registar conflitos e falhas com app, SHA original, ficheiros afetados, logs e ligação para a execução/issue; alertar o proprietário no chat de acompanhamento do ChatGPT através da tarefa agendada. A deteção depende da cadência de monitorização, não é uma notificação instantânea por webhook.
+- Antes de ativar cada novo fork: configurar workflow, baseline, testes de regressão, regras de preservação, publicação e inclusão no catálogo e auditoria central; confirmar primeira execução e atualizar a monitorização do ChatGPT quando necessário.
