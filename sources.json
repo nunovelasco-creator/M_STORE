@@ -720,8 +720,8 @@
       "repo": "nunovelasco-creator/M_Cluster",
       "id": "cluster_themes",
       "title": "M_Cluster",
-      "description": "M_Cluster: original Cluster Themes 0.19.11 (MIT), with approved M_STORE branding. DKOMBI themes, per-drive-mode selection, telemetry and supported Waze layouts. Qualification and package verification pending.",
-      "status": "Pending — upstream qualification and package verification"
+      "description": "M_Cluster 0.19.12: original Cluster Themes 0.19.11 with approved branding; SDK-free package validated and published. Central mirror pending. Physical G31 and simultaneous overlay validation pending.",
+      "status": "Pending — verified M_Cluster 0.19.12 release, central renderer reuse review"
     },
     {
       "repo": "nunovelasco-creator/M_signals",
@@ -742,6 +742,19 @@
         "2.9.11"
       ],
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
+    },
+    {
+      "source": "nunovelasco-creator/M_Cluster",
+      "runtime": "cluster-render",
+      "existing": [
+        "0.8.24",
+        "2.9.11"
+      ],
+      "incoming": [
+        "2.9.11"
+      ],
+      "reuseExistingTool": true,
+      "note": "Exact existing verified cluster-render 2.9.11 is reused; no new renderer asset or changes to M_Tube 2.0.3. Catalog eligibility only, physical coexistence pending; restore BMW cluster with Off and test parked."
     }
   ],
   "lastManualSyncRequest": "Owner-approved stable reference: M_Tube V2.0 Alpha 3 (2.0.3) standard only; freeze verified binaries and withdraw other variants",
