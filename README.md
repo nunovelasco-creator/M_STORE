@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [16c5e91b](https://github.com/nunovelasco-creator/M_STORE/commit/16c5e91beaf674b106e795a83fa559dc1f539adc) — 2026-12-17
+- **Última alteração na main:** [253a8f3e](https://github.com/nunovelasco-creator/M_STORE/commit/253a8f3eba4c8f76a101b7216ae9bedf3a4a2ff9) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -39,6 +39,7 @@
 
 ### Histórico recente / Recent changes
 
+- [253a8f3e](https://github.com/nunovelasco-creator/M_STORE/commit/253a8f3eba4c8f76a101b7216ae9bedf3a4a2ff9) · 2026-12-17 — Document definitive M&#95;Cluster repository and approved branding
 - [16c5e91b](https://github.com/nunovelasco-creator/M_STORE/commit/16c5e91beaf674b106e795a83fa559dc1f539adc) · 2026-12-17 — Register M&#95;Cluster independent repository as verified-catalog source
 - [7a0b0fce](https://github.com/nunovelasco-creator/M_STORE/commit/7a0b0fce116ee0983f734ee196cc5d33e89d9e73) · 2026-12-17 — Sync verified public application catalogs
 - [8a6e12ef](https://github.com/nunovelasco-creator/M_STORE/commit/8a6e12ef29bf34fb501c83d66b8f3722f82acb57) · 2026-12-17 — Register M&#95;signals source, pending catalog entry and upstream audit
@@ -46,7 +47,6 @@
 - [b6ac456e](https://github.com/nunovelasco-creator/M_STORE/commit/b6ac456e260f1314efb83110ea504e047cd2e0f5) · 2026-12-17 — Sync verified public application catalogs
 - [09257018](https://github.com/nunovelasco-creator/M_STORE/commit/09257018a88df108d376ef4ca03cf6f4b21ec73d) · 2026-12-17 — Synchronize published M&#95;Service 1.7.10 verified release
 - [74767a5c](https://github.com/nunovelasco-creator/M_STORE/commit/74767a5c9b4db507b1c212cb73d58e959469204a) · 2026-12-17 — Document imported M&#95;Service baseline and qualified release pipeline
-- [63d3f5ee](https://github.com/nunovelasco-creator/M_STORE/commit/63d3f5ee1e0349dda0f490e2a34a0cd8285562b4) · 2026-12-17 — Add M&#95;Service independent catalog source; retain pending status until verified release
 
 <!-- M-DOCS:END -->
 
