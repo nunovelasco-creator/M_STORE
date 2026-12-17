@@ -640,6 +640,10 @@
     {
       "repo": "nunovelasco-creator/M_Service",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_signals",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -714,6 +718,13 @@
       "title": "M_Cluster Themes",
       "description": "Cluster Themes 0.19.11 (MIT), bimmer-lab/apps: customizable DKOMBI themes, drive-mode selection, telemetry and supported Waze layouts. Independent adaptation and verified package pending.",
       "status": "Pending — independent repository and validated package"
+    },
+    {
+      "repo": "nunovelasco-creator/M_signals",
+      "id": "live_data",
+      "title": "M_signals",
+      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Verified source release and central mirror pending.",
+      "status": "Pending — automated qualification and verified store mirror"
     }
   ],
   "reviewedMinimumVersionExceptions": [
