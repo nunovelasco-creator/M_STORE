@@ -58,14 +58,14 @@
         },
         {
           "id": "m_tube_v2",
-          "version": "2.0.3",
-          "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
+          "version": "2.0.4",
+          "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
           "entry": {
             "id": "m_tube_v2",
             "kind": "app",
             "title": "M_Tube V2.0 Alpha 3",
             "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
-            "version": "2.0.3",
+            "version": "2.0.4",
             "mguHmi": [
               "ID7"
             ],
@@ -78,13 +78,13 @@
               "m-tube-sabr-player": "1.0.0"
             },
             "artifact": {
-              "name": "m_tube_v2@2.0.3.tgz",
-              "size": 1723834,
-              "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
-              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/m_tube_v2%402.0.3.tgz"
+              "name": "m_tube_v2@2.0.4.tgz",
+              "size": 1803619,
+              "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2%402.0.4.tgz"
             },
-            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/icon-3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6.png",
-            "iconSha256": "3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6",
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2.png",
+            "iconSha256": "42f669ff13d24de6ddfa685e431c5442c6c212e98697245d1213d7a816e42142",
             "optional": true,
             "texts": {
               "pt": {
@@ -625,9 +625,48 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
-      "catalogTag": "m-redline-2.1.33",
       "sourceCommit": "d33efee81bffa992eb12c994ad2feb9313ce7e73",
-      "preferredRepo": "nunovelasco-creator/M_Redline"
+      "preferredRepo": "nunovelasco-creator/M_Redline",
+      "retainedComponents": [
+        {
+          "id": "redline",
+          "version": "2.1.34",
+          "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+          "entry": {
+            "id": "redline",
+            "kind": "app",
+            "title": "M_Redline",
+            "version": "2.1.34",
+            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental: lossless HUD delta transport, selectable Classic mode; physical MGU validation pending. Test parked.",
+            "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
+            "requires": {
+              "idrive7-renderd": "2.1.19"
+            },
+            "mguHmi": [
+              "ID7",
+              "ID8"
+            ],
+            "uninstallable": true,
+            "texts": {
+              "zh-CN": {
+                "title": "M_Redline",
+                "description": "全屏转速表，提供换挡提示灯、挡位、换挡评分和冷机转速保护。记录换挡时间、各挡位的加速表现和强制降挡。HUD 由 @biscotit 提供。"
+              }
+            },
+            "artifact": {
+              "name": "redline@2.1.34.tgz",
+              "size": 1643325,
+              "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline%402.1.34.tgz"
+            },
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline.png",
+            "iconSha256": "cf0941103f1d3c613159c0ec95a961267917e2759e8596eb321b8f5c6e1c095d"
+          }
+        }
+      ],
+      "previousCatalogTag": "m-redline-2.1.33",
+      "hdQualificationRun": 50180146963,
+      "hdQualificationCommit": "9017cc83c5d3762e2d04c9b8ed4413da6aab136a"
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
