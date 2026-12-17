@@ -14,6 +14,36 @@ function readJson(file) {
 function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function str(v) { return typeof v === 'string' ? v : null; }
 function clean(v) { return typeof v === 'string' ? v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,100) : null; }
+function privateValue(e) {
+    if (!Object.prototype.hasOwnProperty.call(e,'private')) return 'absent';
+    if (e.private===null) return 'null';
+    if (e.private===true) return 'true';
+    if (e.private===false) return 'false';
+    return 'unsupported';
+}
+function planLaptimer(app, selected) {
+    // No OEM mutation: this plan exists solely in memory and in the local report.
+    if(app.id!=='mlaptimer' || app.origin!=='unverified' || app.issues.length ||
+       !selected || selected.app.entryPoints.length!==1) return {state:'blocked',reason:'identity-or-descriptor'};
+    const ep=obj(selected.app.entryPoints[0]);
+    const uuid=str(ep.uuid);
+    if(!uuid || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(uuid))
+        return {state:'blocked',reason:'invalid-entry-uuid'};
+    const before=privateValue(ep);
+    if(before!=='false' && before!=='null' && before!=='absent')
+        return {state:'blocked',reason:'private-'+before,privateBefore:before};
+    const original=selected.rhmi.value;
+    const candidate=JSON.parse(JSON.stringify(original));
+    candidate.application.entryPoints[0].private=true;
+    const check=JSON.parse(JSON.stringify(candidate));
+    if(before==='absent') delete check.application.entryPoints[0].private;
+    else check.application.entryPoints[0].private=ep.private;
+    if(JSON.stringify(check)!==JSON.stringify(original))
+        return {state:'blocked',reason:'unexpected-diff'};
+    return {state:'dry-run',privateBefore:before,privateAfter:true,entryUuid:uuid,
+        descriptorSha256:selected.rhmi.sha256,descriptorLocation:selected.relative,
+        reversibleInMemory:true,visibilityVerified:false};
+}
 function code(e) { return e.code || 'invalid-metadata'; }
 function title(base, textId) {
     if (!textId || typeof textId !== 'string') return null;
@@ -67,11 +97,12 @@ function inventory(root, mainUid) {
         out.applicationUuid=str(selected.app.uuid);
         out.entryPoints=selected.app.entryPoints.map(v=>{
             const e=obj(v);
-            return {name:clean(e.name),uuid:str(e.uuid),textId:clean(e.textId),icon:clean(e.icon),title:title(selected.base,e.textId)};
+            return {name:clean(e.name),uuid:str(e.uuid),textId:clean(e.textId),icon:clean(e.icon),title:title(selected.base,e.textId),privateFlag:privateValue(e),appearance:clean(e.appearance)};
         });
+        if(id==='mlaptimer') out.visibilityPlan=planLaptimer(out,selected);
         return out;
     });
-    return {schema:2,mode:'read-only',complete:apps.length>0&&apps.every(a=>!a.error&&!a.issues.length),apps};
+    return {schema:3,mode:'read-only',complete:apps.length>0&&apps.every(a=>!a.error&&!a.issues.length),apps};
 }
 if(require.main===module) {
     try {
