@@ -80,7 +80,28 @@ def include_pinned_test_apps(catalog, status, previous, conf, loader=load_source
         'sha256':'eeed4a896e3bf495a78ec5c6abe53ec574612b69f875794eaac678c9f3604f0a',
         'qualificationRun':50071426312,
         'qualificationCommit':'c0284cb4a9c8f26a053094ce0e9287a0700f994b'}}
-    if upgrades not in ({}, approved_upgrade, approved_foreground_upgrade):
+    # Exact approved icon packages, host regressions and archive validation: run 50078947779.
+    approved_premium_icons = {
+        "dyno": {
+            "version": "1.7.4",
+            "sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4",
+            "qualificationRun": 50078947779,
+            "qualificationCommit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8"
+        },
+        "ambient_config": {
+            "version": "2.8.18",
+            "sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85",
+            "qualificationRun": 50078947779,
+            "qualificationCommit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8"
+        },
+        "live_data": {
+            "version": "1.2.22",
+            "sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a",
+            "qualificationRun": 50078947779,
+            "qualificationCommit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8"
+        }
+    }
+    if upgrades not in ({}, approved_upgrade, approved_foreground_upgrade, approved_premium_icons):
         raise ValueError('Experimental upgrade approval does not match exact tested package')
     candidates=dict(CANDIDATES)
     for cid,upgrade in upgrades.items():
