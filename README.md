@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [02b57491](https://github.com/nunovelasco-creator/M_STORE/commit/02b57491cfed9bba9df7bc973e55a8f823dcd699) — 2026-12-17
+- **Última alteração na main:** [f98820e8](https://github.com/nunovelasco-creator/M_STORE/commit/f98820e8612202b9b0d7382a935eae6d97b5c6d0) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -39,6 +39,7 @@
 
 ### Histórico recente / Recent changes
 
+- [f98820e8](https://github.com/nunovelasco-creator/M_STORE/commit/f98820e8612202b9b0d7382a935eae6d97b5c6d0) · 2026-12-17 — Test exact renderer reuse, ownership preservation and rejection of unrelated conflicts
 - [02b57491](https://github.com/nunovelasco-creator/M_STORE/commit/02b57491cfed9bba9df7bc973e55a8f823dcd699) · 2026-12-17 — Permit explicitly reviewed reuse of an already included renderer without replacing it
 - [d5490072](https://github.com/nunovelasco-creator/M_STORE/commit/d54900727c44af877af2450e9a1a50bc3daa8071) · 2026-12-17 — Sync verified public application catalogs
 - [253a8f3e](https://github.com/nunovelasco-creator/M_STORE/commit/253a8f3eba4c8f76a101b7216ae9bedf3a4a2ff9) · 2026-12-17 — Document definitive M&#95;Cluster repository and approved branding
@@ -46,7 +47,6 @@
 - [7a0b0fce](https://github.com/nunovelasco-creator/M_STORE/commit/7a0b0fce116ee0983f734ee196cc5d33e89d9e73) · 2026-12-17 — Sync verified public application catalogs
 - [8a6e12ef](https://github.com/nunovelasco-creator/M_STORE/commit/8a6e12ef29bf34fb501c83d66b8f3722f82acb57) · 2026-12-17 — Register M&#95;signals source, pending catalog entry and upstream audit
 - [e8e38533](https://github.com/nunovelasco-creator/M_STORE/commit/e8e3853306d00d41ae71dc0e7b7446aa94c90327) · 2026-12-17 — Policy: require continuous qualified dependency updates
-- [b6ac456e](https://github.com/nunovelasco-creator/M_STORE/commit/b6ac456e260f1314efb83110ea504e047cd2e0f5) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
