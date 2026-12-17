@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) — 2026-12-17
+- **Latest change on main:** [2b86418a](https://github.com/nunovelasco-creator/M_STORE/commit/2b86418a2dc0777719981115d1f13a222177b3ae) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -20,7 +20,7 @@
 | M&#95;Cluster | 0.19.12 | Available in catalog |
 | M&#95;edrive | 2.11.28 | Available in catalog |
 | M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Available in catalog |
-| M&#95;Redline | 2.1.30 | Available in catalog |
+| M&#95;Redline | 2.1.31 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
 | M&#95;Service | 1.7.11 | Available in catalog |
 | M&#95;WarmUp | 1.12.14 | Available in catalog |
@@ -30,7 +30,7 @@
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
 | mgu-inputgate | 1.2.2 | Dependency |
-| M&#95;Dyno | 1.7.1 | Available in catalog |
+| M&#95;Dyno | 1.7.2 | Available in catalog |
 | M&#95;LED | 2.8.17 | Available in catalog |
 | M&#95;signals | 1.2.21 | Available in catalog |
 | M&#95;Vision AI | — | Preparing release package |
@@ -43,14 +43,14 @@
 
 ### Recent changes
 
+- [2b86418a](https://github.com/nunovelasco-creator/M_STORE/commit/2b86418a2dc0777719981115d1f13a222177b3ae) · 2026-12-17 — Integrate qualified foreground-only Dyno 1.7.3 and synchronize all corrected launcher icons
+- [f44eb979](https://github.com/nunovelasco-creator/M_STORE/commit/f44eb9798aa82df32038ccb497bfc1ce9376ad5e) · 2026-12-17 — Sync verified public application catalogs
 - [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) · 2026-12-17 — Approve only the exact qualified M&#95;Dyno 1.7.2 icon update for the existing experimental Store slot
 - [6d985917](https://github.com/nunovelasco-creator/M_STORE/commit/6d985917d525924f0564de6aab2220eaad87d018) · 2026-12-17 — Sync verified public application catalogs
 - [ff488418](https://github.com/nunovelasco-creator/M_STORE/commit/ff488418bdc31ff7afa8c04d542ab49c6302e025) · 2026-12-17 — Sync verified public application catalogs
 - [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) · 2026-12-17 — Record verified M&#95;System candidate regression and packaging results
 - [a395bee1](https://github.com/nunovelasco-creator/M_STORE/commit/a395bee1a77d387089e0f2ec5899f1af723dc839) · 2026-12-17 — Register M&#95;Transmition as pending qualified source and upstream audit target
 - [c7ebebb8](https://github.com/nunovelasco-creator/M_STORE/commit/c7ebebb853021c5b87f989fc8d20ac9fc8b64e7a) · 2026-12-17 — Record successful M&#95;Engine source qualification; retain runtime publication gate
-- [3cbf82f5](https://github.com/nunovelasco-creator/M_STORE/commit/3cbf82f5ee848d64e4b015721d1d6e5eaa0b33d1) · 2026-12-17 — Include M&#95;System in 12-hour central upstream review
-- [e71bd682](https://github.com/nunovelasco-creator/M_STORE/commit/e71bd68260c4219ec04f22bc1e4cf46989191cc3) · 2026-12-17 — Include M&#95;Engine in central upstream review
 
 <!-- M-DOCS:END -->
 
