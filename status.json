@@ -51,6 +51,7 @@
       },
       "physical_validation": "pending",
       "qualification_run": 50040659406,
+      "qualification_commit": "95378d888b93b63bfbf3fbb03ada357ce546a314",
       "pinned_sha256": "f4f39c291dca55715dd4c149c5b012d96d564450061c3f3cf799d2023a0b4d97"
     },
     "nunovelasco-creator/M_Cluster": {
@@ -68,8 +69,9 @@
         "idrive7-renderd": "2.1.15"
       },
       "physical_validation": "pending",
-      "qualification_run": 50040659406,
-      "pinned_sha256": "d3550d7e57819a820d2a7ad4baba62a36388aee813fd0b25e588aaa0eaf3d498"
+      "qualification_run": 50068022257,
+      "qualification_commit": "9d254a3fb51d5c3db36b5da8439801d75be7e2a0",
+      "pinned_sha256": "840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494"
     },
     "nunovelasco-creator/M_Led": {
       "status": "included_experimental",
@@ -80,6 +82,7 @@
       },
       "physical_validation": "pending",
       "qualification_run": 50040659406,
+      "qualification_commit": "95378d888b93b63bfbf3fbb03ada357ce546a314",
       "pinned_sha256": "f325d4d7378a5a5d17ee0c7a47d3eeaa37651ab8ea75e35879f02d4d88f31b2f"
     },
     "nunovelasco-creator/M_System": {
