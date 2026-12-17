@@ -127,6 +127,7 @@
     "warmup": "nunovelasco-creator/M_WarmUp",
     "service": "nunovelasco-creator/M_Service",
     "cluster_themes": "nunovelasco-creator/M_Cluster",
+    "m-oem-probe": "nunovelasco-creator/M_STORE",
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
     "mgu-deploy": "pinned experimental channel",
@@ -136,6 +137,15 @@
     "dyno": "nunovelasco-creator/M_Dyno",
     "ambient_config": "nunovelasco-creator/M_Led",
     "live_data": "nunovelasco-creator/M_signals"
+  },
+  "oem_probe": {
+    "version": "0.1.0",
+    "source_commit": "5bdaaebbbe623f35bc36877a5bfc93ce858cc411",
+    "sha256": "ecd55fa9fd04f34274672d46a7ef7f6f22eea13956818de66ea11cb4b136dd8f",
+    "qualification_run": "50074418446",
+    "fixture_tests": "passed",
+    "physical_validation": "pending",
+    "mode": "read-only"
   },
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
@@ -234,6 +244,12 @@
       "idrive7-renderd": {
         "minimum": "2.1.19",
         "selected": "2.1.19"
+      }
+    },
+    "m-oem-probe": {
+      "mgu-deploy": {
+        "minimum": "0.7.0",
+        "selected": "0.8.47"
       }
     },
     "car_vitals": {
