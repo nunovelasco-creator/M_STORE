@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [1fe4778f](https://github.com/nunovelasco-creator/M_STORE/commit/1fe4778fc5763310ca846ac29d2e43d3e2bf1df9) — 2026-12-17
+- **Latest change on main:** [e38679ca](https://github.com/nunovelasco-creator/M_STORE/commit/e38679ca40d6f8068f34067e2d8857a0eb62c21e) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -25,8 +25,8 @@
 | M&#95;Service | 1.7.12 | Available in catalog |
 | M&#95;WarmUp | 1.12.15 | Available in catalog |
 | M&#95;OEM Probe | 0.3.0 | Dependency |
-| M&#95;OEM Visibility Lab | 0.4.1 | Available in catalog |
-| M&#95;HEALT | 2.28.19 | Available in catalog |
+| M&#95;OEM Visibility Lab | 0.4.2 | Available in catalog |
+| M&#95;HEALT | 2.28.20 | Experimental — physical validation pending |
 | M&#95;Scanner | 2.15.18 | Available in catalog |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
@@ -45,14 +45,14 @@
 
 ### Recent changes
 
+- [e38679ca](https://github.com/nunovelasco-creator/M_STORE/commit/e38679ca40d6f8068f34067e2d8857a0eb62c21e) · 2026-12-17 — Test HD M&#95;HEALT release selection and synchronize verified store packages
+- [b4cf2ca8](https://github.com/nunovelasco-creator/M_STORE/commit/b4cf2ca8c6965ffa191bf57568fb75e68039851c) · 2026-12-17 — Sync verified public application catalogs
 - [1fe4778f](https://github.com/nunovelasco-creator/M_STORE/commit/1fe4778fc5763310ca846ac29d2e43d3e2bf1df9) · 2026-12-17 — Merge pull request &#35;16 from nunovelasco-creator/candidate/oem-lab-042-pack-fix
 - [f113048d](https://github.com/nunovelasco-creator/M_STORE/commit/f113048d17dfcb466c847fca09fda7a21fa00106) · 2026-12-17 — Regression-test M&#95;HEALT G31 app-only upgrade and synchronize verified catalog
 - [2e775424](https://github.com/nunovelasco-creator/M_STORE/commit/2e77542470159fcc771af3e37da2857166e6c407) · 2026-12-17 — Sync verified public application catalogs
 - [a98e1a4d](https://github.com/nunovelasco-creator/M_STORE/commit/a98e1a4d041abb5555409ed519870885c445ca19) · 2026-12-17 — Check deferred qualified app sources at final catalog stage without weakening no-downgrade guard
 - [c969d099](https://github.com/nunovelasco-creator/M_STORE/commit/c969d09995cedd36f3d77c1c09444c20b58e8c6f) · 2026-12-17 — Apply user-approved M&#95;OEM launcher icon to both lab entries &#40;0.4.1&#41;
 - [a3db006f](https://github.com/nunovelasco-creator/M_STORE/commit/a3db006fc8957438431b064b8302bc8ba3038e7d) · 2026-12-17 — Sync verified public application catalogs
-- [019ba6f1](https://github.com/nunovelasco-creator/M_STORE/commit/019ba6f11ff079833422f530523f25cc4b2673dc) · 2026-12-17 — Promote only exact owner-tested app binaries during catalog synchronization
-- [8ff42230](https://github.com/nunovelasco-creator/M_STORE/commit/8ff422306f3d312ab2314179a0e123b28b13f9c8) · 2026-12-17 — Record owner-confirmed physical qualification for eight exact app packages
 
 <!-- M-DOCS:END -->
 
