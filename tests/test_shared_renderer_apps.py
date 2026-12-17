@@ -39,3 +39,30 @@ class SharedRendererTests(unittest.TestCase):
     def test_missing_source_blocks(self):
         del self.sources['nunovelasco-creator/M_Dyno']
         with self.assertRaises(ValueError): self.run_stage()
+
+    def approval(self):
+        return {'experimentalPinnedAppSources':{cid:'nunovelasco-creator/'+record[0] for cid,record in CANDIDATES.items()},
+                'experimentalPinnedAppApproval':{'qualificationRun':50040659406,'qualificationCommit':'95378d888b93b63bfbf3fbb03ada357ce546a314'}}
+    def test_owner_experimental_distribution_and_pinned_fallback(self):
+        from include_experimental import include_pinned_test_apps
+        status={'sources':{},'component_sources':{}}
+        staged=include_pinned_test_apps(self.base,status,{},self.approval(),self.sources.get,lambda _:123)
+        self.assertEqual(len(staged['components']),len(self.base['components'])+3)
+        self.assertEqual(staged['offers'],[])
+        self.assertEqual(status['sources']['nunovelasco-creator/M_Led']['physical_validation'],'pending')
+        previous={c['id']:c for c in staged['components']}
+        again=include_pinned_test_apps(self.base,status,previous,self.approval(),lambda _:None,lambda _:123)
+        self.assertEqual(staged,again)
+    def test_no_owner_approval_leaves_baseline_unchanged(self):
+        from include_experimental import include_pinned_test_apps
+        self.assertEqual(include_pinned_test_apps(self.base,{}, {}, {}),self.base)
+    def test_unmatched_approval_and_withdrawal_block(self):
+        from include_experimental import include_pinned_test_apps
+        conf=self.approval()
+        conf['experimentalPinnedAppApproval']['qualificationRun']=1
+        with self.assertRaises(ValueError):
+            include_pinned_test_apps(self.base,{}, {},conf,self.sources.get,lambda _:123)
+        conf=self.approval()
+        conf['withdrawnIds']=['dyno']
+        with self.assertRaises(ValueError):
+            include_pinned_test_apps(self.base,{}, {},conf,self.sources.get,lambda _:123)
