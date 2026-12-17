@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [74767a5c](https://github.com/nunovelasco-creator/M_STORE/commit/74767a5c9b4db507b1c212cb73d58e959469204a) — 2026-12-17
+- **Última alteração na main:** [09257018](https://github.com/nunovelasco-creator/M_STORE/commit/09257018a88df108d376ef4ca03cf6f4b21ec73d) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [09257018](https://github.com/nunovelasco-creator/M_STORE/commit/09257018a88df108d376ef4ca03cf6f4b21ec73d) · 2026-12-17 — Synchronize published M&#95;Service 1.7.10 verified release
 - [74767a5c](https://github.com/nunovelasco-creator/M_STORE/commit/74767a5c9b4db507b1c212cb73d58e959469204a) · 2026-12-17 — Document imported M&#95;Service baseline and qualified release pipeline
 - [63d3f5ee](https://github.com/nunovelasco-creator/M_STORE/commit/63d3f5ee1e0349dda0f490e2a34a0cd8285562b4) · 2026-12-17 — Add M&#95;Service independent catalog source; retain pending status until verified release
 - [6871af6c](https://github.com/nunovelasco-creator/M_STORE/commit/6871af6c3af0b96f842cea8e75cedc738600ff19) · 2026-12-17 — Sync verified public application catalogs
@@ -45,7 +46,6 @@
 - [b3539fa5](https://github.com/nunovelasco-creator/M_STORE/commit/b3539fa57247a0a565e9f16bb19b75d6043b94f4) · 2026-12-17 — Register M&#95;Cluster Themes as pending independent app
 - [f5a7e800](https://github.com/nunovelasco-creator/M_STORE/commit/f5a7e800c84fa69831e8bdf1febdb59ed6a7f8c9) · 2026-12-17 — Register M&#95;WarmUp verified release source in central catalog
 - [41f23d20](https://github.com/nunovelasco-creator/M_STORE/commit/41f23d20a04769c23b3ee4e798e36023a370870d) · 2026-12-17 — Sync verified public application catalogs
-- [6a434be2](https://github.com/nunovelasco-creator/M_STORE/commit/6a434be2ba4378547d78abffac2c0dd105f1b3ee) · 2026-12-17 — Document M&#95;Dyno upstream baseline and pending integration
 
 <!-- M-DOCS:END -->
 
