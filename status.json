@@ -50,9 +50,9 @@
         "mgu-inputgate": "1.1.0"
       },
       "physical_validation": "pending",
-      "qualification_run": 50040659406,
-      "qualification_commit": "95378d888b93b63bfbf3fbb03ada357ce546a314",
-      "pinned_sha256": "f4f39c291dca55715dd4c149c5b012d96d564450061c3f3cf799d2023a0b4d97"
+      "qualification_run": 50078947779,
+      "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
+      "pinned_sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a"
     },
     "nunovelasco-creator/M_Cluster": {
       "status": "included",
@@ -69,9 +69,9 @@
         "idrive7-renderd": "2.1.15"
       },
       "physical_validation": "pending",
-      "qualification_run": 50071426312,
-      "qualification_commit": "c0284cb4a9c8f26a053094ce0e9287a0700f994b",
-      "pinned_sha256": "eeed4a896e3bf495a78ec5c6abe53ec574612b69f875794eaac678c9f3604f0a"
+      "qualification_run": 50078947779,
+      "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
+      "pinned_sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4"
     },
     "nunovelasco-creator/M_Led": {
       "status": "included_experimental",
@@ -81,14 +81,21 @@
         "mgu-inputgate": "1.1.0"
       },
       "physical_validation": "pending",
-      "qualification_run": 50040659406,
-      "qualification_commit": "95378d888b93b63bfbf3fbb03ada357ce546a314",
-      "pinned_sha256": "f325d4d7378a5a5d17ee0c7a47d3eeaa37651ab8ea75e35879f02d4d88f31b2f"
+      "qualification_run": 50078947779,
+      "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
+      "pinned_sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85"
     },
     "nunovelasco-creator/M_System": {
       "status": "pending release catalog"
     },
     "nunovelasco-creator/M_Transmition": {
+      "status": "blocked: shared runtime review required",
+      "duplicate_ids": [],
+      "runtime_conflicts": [
+        "idrive7-renderd"
+      ]
+    },
+    "nunovelasco-creator/M_Engine": {
       "status": "blocked: shared runtime review required",
       "duplicate_ids": [],
       "runtime_conflicts": [
@@ -128,6 +135,7 @@
     "service": "nunovelasco-creator/M_Service",
     "cluster_themes": "nunovelasco-creator/M_Cluster",
     "m-oem-probe": "nunovelasco-creator/M_STORE",
+    "m_oem_visibility_lab": "nunovelasco-creator/M_STORE",
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
     "mgu-deploy": "pinned experimental channel",
@@ -140,18 +148,26 @@
   },
   "oem_probe": {
     "version": "0.3.0",
-    "source_commit": "f51828cc006bc85b861d8783558e9769fce9ce9a",
+    "source_commit": "6ba5d7206296f19b568313c68b000855e66643f1",
     "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-    "qualification_run": "50077917032",
+    "qualification_run": "50079615469",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
+  },
+  "oem_visibility_lab": {
+    "version": "0.4.0",
+    "source_commit": "6ba5d7206296f19b568313c68b000855e66643f1",
+    "sha256": "28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053",
+    "qualification_run": "50079615469",
+    "host_tests": "passed",
+    "physical_validation": "pending"
   },
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
       "car_vitals": "2.28.19",
-      "dtc_scanner": "2.15.17",
+      "dtc_scanner": "2.15.18",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
       "idrive7-renderd": "2.1.19",
@@ -249,6 +265,12 @@
     "m-oem-probe": {
       "mgu-deploy": {
         "minimum": "0.7.0",
+        "selected": "0.8.47"
+      }
+    },
+    "m_oem_visibility_lab": {
+      "mgu-deploy": {
+        "minimum": "0.8.47",
         "selected": "0.8.47"
       }
     },
