@@ -16,7 +16,7 @@ from sync_catalog import api, verify_asset, read_url
 ROOT=Path(__file__).resolve().parents[1]
 REPO='nunovelasco-creator/M_STORE'
 CID='m_oem_visibility_lab'
-VERSION='0.4.1'
+VERSION='0.4.2'
 TAG='m-oem-visibility-lab-'+VERSION
 NAME=CID+'@'+VERSION+'.tgz'
 SRC=ROOT/'tools/oem_visibility_lab'
@@ -44,7 +44,7 @@ def files():
           'appearance':'DEFAULT','isGroupHeader':False,'insertionGroup':0})
     # Two distinct identities, with identical placement and lifecycle settings.
     desc={'schemaVersion':'1.3.0','application':{'uuid':uid('app'),'type':'OnlineApp','name':CID,'vendor':'M_STORE','version':VERSION,'defaultLanguage':'en_GB','uiDescriptions':[{'applicationFilePath':'./uiDescriptions/ID7/application.xml','uiDescriptionFilePath':'./uiDescriptions/ID7/uiDescription.json','hmi':['ID7']}],'stringBundleUuid':uid('strings'),'resourceBundleUuid':uid('resources'),'variantGroups':[{'stringsPath':'./variantGroups/Common/texts','resourcesPath':'./variantGroups/Common/images','hmi':['ID7'],'brands':['BMW']}],'entryPoints':ep}}
-    pkg={'name':CID,'version':VERSION,'description':'Disposable ID7 public/private tile experiment','private':True,'main':'javascript/runner.js','mguHmi':['ID7'],'mguLocalOnly':True,'engines':{'node':'>=8.7.0'},'oapAppSettings':{'maxDiskUsage':20971520,'cpuLimit':10,'memoryThresholdKB':131072,'priority':'PRIO_LOW','visibility':'FOREGROUND','latencyClass':'FOREGROUND','loggingId':'MOEM','userLoginRequired':False,'backgroundPriority':150,'someipManifest':'manifest.json'},'dependencies':{'oap-sdk':'24.10.2'},'author':'M_STORE','license':'UNLICENSED'}
+    pkg={'name':CID,'version':VERSION,'description':'Disposable ID7 public/private tile experiment','private':True,'main':'javascript/runner.js','mguHmi':['ID7'],'mguLocalOnly':True,'engines':{'node':'>=8.7.0'},'oapAppSettings':{'maxDiskUsage':20971520,'cpuLimit':10,'memoryThresholdKB':131072,'priority':'PRIO_LOW','visibility':'FOREGROUND','latencyClass':'FOREGROUND','loggingId':'MOEM','userLoginRequired':False,'backgroundPriority':150,'someipManifest':'manifest.json'},'dependencies':{'oap-sdk':'24.10.2'},'files':['package.json','npm-shrinkwrap.json','permissions.json','manifest.json','rhmiData','javascript'],'author':'M_STORE','license':'UNLICENSED'}
     proxies={k:'*' for k in ('de.bmw.infotainment.telematic.oapcontroller.OAPController','de.bmw.infotainment.hmi.remote.RemoteHmi','de.bmw.infotainment.hmi.remote.RemoteHmiApplication','de.bmw.infotainment.hmi.entrypoint.EntryPoint','de.bmw.infotainment.hmi.entrypoint.EntryPointManager','de.bmw.infotainment.hmi.resourcemanagement.ResourceManager','de.bmw.infotainment.hmi.resourcemanagement.ResourceBundle','de.bmw.infotainment.hmi.resourcemanagement.StringBundle','de.bmw.infotainment.certification.Certification')}
     proxies['de.bmw.infotainment.telematic.oap.PrivateEntryPoint']={'instances':['${userId}'],'methods':['registerEntryPoint','unregisterEntryPoint','setSelected','setAvailability']}
     manifest={'proxies':proxies,'services':{'de.bmw.infotainment.telematic.oap.AppStatus':{'instances':['${userId}']}}}
@@ -81,6 +81,26 @@ def pack():
     assert all(digest(data['package/rhmiData/variantGroups/Common/images/'+k+'.png'])==ICON_SHA for k in ('public','private'))
     assert not any('node_modules' in n for n in data)
     return result
+def verify_target_build(blob):
+    # Execute the real 0.8.47 linker and packer with upstream's synthetic donor.
+    # No proprietary SDK is distributed or implied by this host regression.
+    upstream=Path(os.environ['M_OEM_DEPLOY_TEST_ROOT']).resolve()
+    with tempfile.TemporaryDirectory() as td:
+        root=Path(td)
+        source=root/'source';source.mkdir()
+        with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz') as archive:
+            for member in archive:
+                if not member.isfile() or Path(member.name).is_absolute() or '..' in Path(member.name).parts:
+                    raise ValueError('Unsafe source package member')
+                p=source/member.name;p.parent.mkdir(parents=True,exist_ok=True)
+                p.write_bytes(archive.extractfile(member).read())
+        subprocess.run(['node',str(SRC/'test_target_build.js'),str(upstream),str(source),str(root)],check=True)
+        with tarfile.open(root/'built.tgz','r:gz') as archive:
+            names=set(archive.getnames())
+            assert {'package.json','javascript/app.js','javascript/runner.js','javascript/build.json','manifest.json','permissions.json','npm-shrinkwrap.json','rhmiData/application.json'}<=names
+            desc=json.load(archive.extractfile('rhmiData/application.json'))
+            assert [e['private'] for e in desc['application']['entryPoints']]==[False,True]
+
 def gh(*args):
     return subprocess.check_output(['gh',*args,'--repo',REPO],text=True).strip()
 def main():
@@ -89,6 +109,7 @@ def main():
     subprocess.run(['node','--check',str(SRC/'main.js')],check=True)
     subprocess.run(['node',str(SRC/'test.js')],check=True)
     blob=pack(); assert pack()==blob
+    verify_target_build(blob)
     sha=digest(blob)
     path=ROOT/'catalog.json';status_path=ROOT/'status.json'
     data=json.loads(path.read_text());status=json.loads(status_path.read_text())
@@ -99,6 +120,8 @@ def main():
         # Permit only the exact previously distributed immutable 0.4.0 -> 0.4.1 transition.
         if old['version']=='0.4.0':
             assert old['artifact']['sha256']=='28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053'
+        elif old['version']=='0.4.1':
+            assert old['artifact']['sha256']=='3c476e11b87e628874fc876be5a1b20505898aa78b3e1749fcd4bfa3270747c1'
         elif old['version']!=VERSION or old['artifact']['sha256']!=sha:
             raise ValueError('Immutable release mismatch')
         if old['version']==VERSION:
