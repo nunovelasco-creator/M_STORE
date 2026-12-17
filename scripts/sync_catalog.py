@@ -197,6 +197,17 @@ def retained_components(src):
         result.append(verify_retained_entry(c))
     return result
 
+def check_previous_sources(old, status, conf):
+    # Stage one intentionally defers exact-pinned app sources. Their packages are
+    # verified and added by include_experimental, which enforces final dependency
+    # validation and validate_no_downgrade against the complete previous catalog.
+    deferred=set(conf.get('experimentalAppSources',{}).values())
+    deferred.update(conf.get('experimentalPinnedAppSources',{}).values())
+    deferred.update(r['repo'] for r in conf.get('experimentalAdditionalAppPins',{}).values())
+    for repo,st in old.get('sources',{}).items():
+        if st.get('status')=='included' and repo not in deferred and status.get(repo,{}).get('status')!='included':
+            raise ValueError('Previously included source no longer eligible: '+repo)
+
 def main():
     conf=json.loads((ROOT/'sources.json').read_text())
     loaded=[]
@@ -250,9 +261,7 @@ def main():
     prev=ROOT/'status.json'
     if prev.exists():
         old=json.loads(prev.read_text())
-        for repo,st in old.get('sources',{}).items():
-            if st.get('status')=='included' and repo not in conf.get('experimentalAppSources',{}).values() and status.get(repo,{}).get('status')!='included':
-                raise ValueError('Previously included source no longer eligible: '+repo)
+        check_previous_sources(old, status, conf)
     for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
         p=ROOT/name; tmp=p.with_suffix('.tmp')
         tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

@@ -31,6 +31,13 @@ class MergeTest(unittest.TestCase):
         catalog,status,_=m.merge_sources([('a',[c('alpha')]),('b',[c('alpha','2.0.0')])],set())
         self.assertEqual(status['b']['duplicate_ids'],['alpha'])
         self.assertEqual(catalog['components'][0]['version'],'1.0.0')
+    def test_previous_sources_deferred_until_final_qualification(self):
+        old={'sources':{r:{'status':'included'} for r in ('signal','engine','stable')}}
+        conf={'experimentalPinnedAppSources':{'live_data':'signal'},
+              'experimentalAdditionalAppPins':{'live_adjustments':{'repo':'engine'}}}
+        m.check_previous_sources(old,{'stable':{'status':'included'}},conf)
+        with self.assertRaisesRegex(ValueError,'stable'):
+            m.check_previous_sources(old,{},conf)
     def test_digest(self):
         sha='a'*64
         m.verify_asset({'name':'test','size':10,'digest':'sha256:'+sha},sha,10)
