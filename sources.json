@@ -777,6 +777,16 @@
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
   },
+  "experimentalPinnedAppSources": {
+    "dyno": "nunovelasco-creator/M_Dyno",
+    "ambient_config": "nunovelasco-creator/M_Led",
+    "live_data": "nunovelasco-creator/M_signals"
+  },
+  "experimentalPinnedAppApproval": {
+    "scope": "Owner-authorized experimental installation for parked MGU testing; no physical validation claimed",
+    "qualificationRun": 50040659406,
+    "qualificationCommit": "95378d888b93b63bfbf3fbb03ada357ce546a314"
+  },
   "withdrawnIds": [
     "id7_cockpit_plus",
     "m_tube",
