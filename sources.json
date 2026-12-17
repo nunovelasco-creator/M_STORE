@@ -656,6 +656,10 @@
     {
       "repo": "nunovelasco-creator/M_Led",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_System",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -749,8 +753,8 @@
       "repo": "nunovelasco-creator/M_System",
       "id": "sys_monitor",
       "title": "M_System",
-      "description": "System Monitor 1.0.9 (GPL-3.0-or-later), upstream hexlay/idrive7-system-monitor at 145ca1f72b1e3e13ea9b2fb33ab3300700378077. Read-only MGU CPU, memory, process and temperature monitoring. Independent repository, branding, upstream workflow and package qualification pending.",
-      "status": "Pending — repository creation and qualification required"
+      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later), upstream hexlay/idrive7-system-monitor at 145ca1f72b1e3e13ea9b2fb33ab3300700378077. Original logic and ID retained; approved icon and name integrated. Original regression tests, SDK-free package and shared runtime qualification pending.",
+      "status": "Pending — source and branding integrated; qualification and verified package required"
     }
   ],
   "reviewedMinimumVersionExceptions": [
