@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) — 2026-12-17
+- **Última alteração na main:** [92f57d01](https://github.com/nunovelasco-creator/M_STORE/commit/92f57d019205d5fe0c71586758df43caf00c4233) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -30,12 +30,12 @@
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 | M&#95;WarmUp | — | Pending — independent repository and validated package |
-| M&#95;Service | — | Pending — independent repository and validated package |
 
 [Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Histórico recente / Recent changes
 
+- [92f57d01](https://github.com/nunovelasco-creator/M_STORE/commit/92f57d019205d5fe0c71586758df43caf00c4233) · 2026-12-17 — Document M&#95;Service upstream baseline and pending integration
 - [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) · 2026-12-17 — Register M&#95;Service pending independent repository and verified package
 - [a1f6c2ee](https://github.com/nunovelasco-creator/M_STORE/commit/a1f6c2eea0fde73736c34370e08ee332ed172d11) · 2026-12-17 — Sync verified public application catalogs
 - [4ee8b212](https://github.com/nunovelasco-creator/M_STORE/commit/4ee8b21283533220f77dd1c8b1bec1001bb1ed8c) · 2026-12-17 — Register M&#95;WarmUp as pending independent app without installable artifact
@@ -43,7 +43,6 @@
 - [3444f68e](https://github.com/nunovelasco-creator/M_STORE/commit/3444f68e589aa19f93f43eb52b14035b5e435de7) · 2026-12-17 — Sync verified public application catalogs
 - [626f6f44](https://github.com/nunovelasco-creator/M_STORE/commit/626f6f447b2ef3e7a05bed416ce900900d871418) · 2026-12-17 — Pin M&#95;Tube Alpha 3 as sole approved catalog edition and withdraw other variants
 - [2cf8d715](https://github.com/nunovelasco-creator/M_STORE/commit/2cf8d7158d0612050da353e72f273591ad348bdc) · 2026-12-17 — Sync verified public application catalogs
-- [ea003336](https://github.com/nunovelasco-creator/M_STORE/commit/ea003336c282269ec0609fe0d7c0c8d4cb958b2b) · 2026-12-17 — Sync M&#95;Redline 2.1.30 hybrid readout fix
 
 <!-- M-DOCS:END -->
 
