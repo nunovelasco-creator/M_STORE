@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [aa4212f4](https://github.com/nunovelasco-creator/M_STORE/commit/aa4212f4ed2112fa7d4f59d8144b58e34107901a) — 2026-12-17
+- **Última alteração na main:** [6a434be2](https://github.com/nunovelasco-creator/M_STORE/commit/6a434be2ba4378547d78abffac2c0dd105f1b3ee) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -35,6 +35,7 @@
 
 ### Histórico recente / Recent changes
 
+- [6a434be2](https://github.com/nunovelasco-creator/M_STORE/commit/6a434be2ba4378547d78abffac2c0dd105f1b3ee) · 2026-12-17 — Document M&#95;Dyno upstream baseline and pending integration
 - [aa4212f4](https://github.com/nunovelasco-creator/M_STORE/commit/aa4212f4ed2112fa7d4f59d8144b58e34107901a) · 2026-12-17 — Register M&#95;Dyno pending independent repository and verified package
 - [92f57d01](https://github.com/nunovelasco-creator/M_STORE/commit/92f57d019205d5fe0c71586758df43caf00c4233) · 2026-12-17 — Document M&#95;Service upstream baseline and pending integration
 - [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) · 2026-12-17 — Register M&#95;Service pending independent repository and verified package
@@ -42,7 +43,6 @@
 - [4ee8b212](https://github.com/nunovelasco-creator/M_STORE/commit/4ee8b21283533220f77dd1c8b1bec1001bb1ed8c) · 2026-12-17 — Register M&#95;WarmUp as pending independent app without installable artifact
 - [771d07f2](https://github.com/nunovelasco-creator/M_STORE/commit/771d07f22778ff10138b57af74e91ff36e0435cd) · 2026-12-17 — docs: document sole approved M&#95;Tube Alpha 3 baseline and current store catalog
 - [3444f68e](https://github.com/nunovelasco-creator/M_STORE/commit/3444f68e589aa19f93f43eb52b14035b5e435de7) · 2026-12-17 — Sync verified public application catalogs
-- [626f6f44](https://github.com/nunovelasco-creator/M_STORE/commit/626f6f447b2ef3e7a05bed416ce900900d871418) · 2026-12-17 — Pin M&#95;Tube Alpha 3 as sole approved catalog edition and withdraw other variants
 
 <!-- M-DOCS:END -->
 
