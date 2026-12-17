@@ -39,6 +39,10 @@
       "components": 1
     },
     "nunovelasco-creator/M_Service": {
+      "status": "included",
+      "components": 1
+    },
+    "nunovelasco-creator/M_signals": {
       "status": "blocked: shared runtime review required",
       "duplicate_ids": [],
       "runtime_conflicts": [
@@ -75,6 +79,7 @@
     "redline": "nunovelasco-creator/M_STORE",
     "edrive": "nunovelasco-creator/M_eDRIVE",
     "warmup": "nunovelasco-creator/M_WarmUp",
+    "service": "nunovelasco-creator/M_Service",
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
     "mgu-deploy": "pinned experimental channel",
@@ -161,6 +166,12 @@
       "waze-on-cluster": {
         "minimum": "2.9.8",
         "selected": "2.9.8"
+      }
+    },
+    "service": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
       }
     },
     "warmup": {
