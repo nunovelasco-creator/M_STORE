@@ -31,6 +31,7 @@ jobs:
           PIN = "f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80"
           # Advance copied-source pins only after the new source is integrated and qualified.
           apps = [
+              ("M_Dyno", MONOREPO, "snapshot", PIN, "apps/dyno", "Preserve original physics, read-only telemetry, app identity and approved icon; qualify runtime and block overlapping or shared infrastructure changes."),
               ("M_Redline", MONOREPO, "upstream-auto", None, "apps/redline", "Preserve HUD pacing, background operation, branding and renderer compatibility."),
               ("M_Cockpit-Plus", "Hyperionism/idrive7-cockpit-plus", "upstream-auto", None, "", "Preserve menus, skins, shortcuts, HUD/DKOMBI editors, BACK navigation and shared renderer constraints."),
               ("M_eDRIVE", MONOREPO, "snapshot", PIN, "apps/edrive", "Three-way port app changes and kit; preserve SOC/SOH display offsets, raw readings, app identity and icon."),
