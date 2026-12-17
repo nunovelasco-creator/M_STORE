@@ -68,6 +68,17 @@ class ExperimentalTest(unittest.TestCase):
         self.assertEqual(e.select_app(old,[incompatible],newer,verify=lambda x:x)['version'],'2.28.16')
         with self.assertRaises(ValueError):
             e.select_app(old,[self.app(sha='d'*64)],old,verify=lambda x:x)
+    def test_g31_upgrade_preserves_runtime_contract(self):
+        # The G31 artwork release is an app-only update; a rejected candidate
+        # must retain the previously distributed M_HEALT release.
+        old=self.app('2.28.19',sha='a'*64)
+        candidate=self.app('2.28.20',sha='b'*64)
+        selected=e.select_app(old,[candidate],old,verify=lambda x:x)
+        self.assertEqual(selected,candidate)
+        e.validate_no_downgrade([selected],[old],set())
+        e.validate_dependencies([selected,c('idrive7-renderd','2.1.19',kind='tool'),c('mgu-inputgate','1.2.2',kind='tool')])
+        incompatible=self.app('2.28.20',{'idrive7-renderd':'3.0.0'},'c'*64)
+        self.assertEqual(e.select_app(old,[incompatible],old,verify=lambda x:x),old)
     def test_no_downgrade_and_explicit_withdrawal(self):
         old=self.app()
         cockpit=c('id7_cockpit_plus')
