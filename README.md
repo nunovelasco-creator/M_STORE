@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [626f6f44](https://github.com/nunovelasco-creator/M_STORE/commit/626f6f447b2ef3e7a05bed416ce900900d871418) — 2026-12-17
+- **Última alteração na main:** [771d07f2](https://github.com/nunovelasco-creator/M_STORE/commit/771d07f22778ff10138b57af74e91ff36e0435cd) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -34,14 +34,14 @@
 
 ### Histórico recente / Recent changes
 
+- [771d07f2](https://github.com/nunovelasco-creator/M_STORE/commit/771d07f22778ff10138b57af74e91ff36e0435cd) · 2026-12-17 — docs: document sole approved M&#95;Tube Alpha 3 baseline and current store catalog
+- [3444f68e](https://github.com/nunovelasco-creator/M_STORE/commit/3444f68e589aa19f93f43eb52b14035b5e435de7) · 2026-12-17 — Sync verified public application catalogs
 - [626f6f44](https://github.com/nunovelasco-creator/M_STORE/commit/626f6f447b2ef3e7a05bed416ce900900d871418) · 2026-12-17 — Pin M&#95;Tube Alpha 3 as sole approved catalog edition and withdraw other variants
 - [2cf8d715](https://github.com/nunovelasco-creator/M_STORE/commit/2cf8d7158d0612050da353e72f273591ad348bdc) · 2026-12-17 — Sync verified public application catalogs
 - [ea003336](https://github.com/nunovelasco-creator/M_STORE/commit/ea003336c282269ec0609fe0d7c0c8d4cb958b2b) · 2026-12-17 — Sync M&#95;Redline 2.1.30 hybrid readout fix
 - [ec9b3b9c](https://github.com/nunovelasco-creator/M_STORE/commit/ec9b3b9ce0db80aea70c04787709eee04bb4ca65) · 2026-12-17 — Sync verified public application catalogs
 - [ceb0371a](https://github.com/nunovelasco-creator/M_STORE/commit/ceb0371a00cf994f63c8b3a4e5cbfe6741573f8a) · 2026-12-17 — Sync M&#95;Redline 2.1.29 ID7 compatibility fix
 - [efe22d76](https://github.com/nunovelasco-creator/M_STORE/commit/efe22d76063685d5c0de43e5388b2d729008f789) · 2026-12-17 — Sync verified public application catalogs
-- [129af762](https://github.com/nunovelasco-creator/M_STORE/commit/129af762ff79ecc4ba44516204d30945fdc3f1b8) · 2026-12-16 — Sync verified public application catalogs
-- [98cb2cca](https://github.com/nunovelasco-creator/M_STORE/commit/98cb2cca43d8883fabaaab40452fe3065a3b43e1) · 2026-12-16 — Request central catalog synchronization for M&#95;Redline 2.1.28
 
 <!-- M-DOCS:END -->
 
