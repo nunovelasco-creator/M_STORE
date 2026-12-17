@@ -79,6 +79,13 @@ class ExperimentalTest(unittest.TestCase):
         e.validate_dependencies([selected,c('idrive7-renderd','2.1.19',kind='tool'),c('mgu-inputgate','1.2.2',kind='tool')])
         incompatible=self.app('2.28.20',{'idrive7-renderd':'3.0.0'},'c'*64)
         self.assertEqual(e.select_app(old,[incompatible],old,verify=lambda x:x),old)
+    def test_g31_hd_supersedes_low_resolution_release(self):
+        # Published package identities; this tests catalog selection, not vehicle rendering.
+        old=self.app('2.28.20',sha='a2a8eef8fe9e4740acd6238441e0c2ae33c4bb9a9f1d9f4ccef3776059ce322d')
+        hd=self.app('2.28.21',sha='68ee3c323aa1852c316dc4601dd7f1165a0125911c61ed979d5e5b8dc8ccce6c')
+        self.assertEqual(e.select_app(old,[old,hd],old,verify=lambda x:x),hd)
+        self.assertEqual(e.select_app(old,[old],hd,verify=lambda x:x),hd)
+        e.validate_no_downgrade([hd],[old],set())
     def test_no_downgrade_and_explicit_withdrawal(self):
         old=self.app()
         cockpit=c('id7_cockpit_plus')
