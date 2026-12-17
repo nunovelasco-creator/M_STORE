@@ -43,16 +43,17 @@
       "components": 1
     },
     "nunovelasco-creator/M_signals": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50078947779,
       "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
-      "pinned_sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a"
+      "pinned_sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_Cluster": {
       "status": "included",
@@ -63,81 +64,88 @@
       "warning": "Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer."
     },
     "nunovelasco-creator/M_Dyno": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.15"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50078947779,
       "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
-      "pinned_sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4"
+      "pinned_sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_Led": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50078947779,
       "qualification_commit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8",
-      "pinned_sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85"
+      "pinned_sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_System": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.7",
         "mgu-inputgate": "1.0.0"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50083414973,
       "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
-      "pinned_sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426"
+      "pinned_sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_Transmition": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50083414973,
       "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
-      "pinned_sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a"
+      "pinned_sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_Engine": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending",
+      "physical_validation": "owner_confirmed",
       "qualification_run": 50083414973,
       "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
-      "pinned_sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0"
+      "pinned_sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_Healt": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending"
+      "physical_validation": "owner_confirmed",
+      "physical_validation_date": "2026-12-17"
     },
     "nunovelasco-creator/M_FaultScanner": {
-      "status": "included_experimental",
+      "status": "included",
       "components": 1,
       "runtime_contract": {
         "idrive7-renderd": "2.1.18",
         "mgu-inputgate": "1.1.0"
       },
-      "physical_validation": "pending"
+      "physical_validation": "owner_confirmed",
+      "physical_validation_date": "2026-12-17"
     }
   },
   "component_sources": {
@@ -170,26 +178,24 @@
   },
   "oem_probe": {
     "version": "0.3.0",
-    "source_commit": "37502bcfa63a52b37a4f7021c296e54b80c30bac",
+    "source_commit": "019ba6f11ff079833422f530523f25cc4b2673dc",
     "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-    "qualification_run": "50083821805",
+    "qualification_run": "50111124383",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
   },
   "oem_visibility_lab": {
     "version": "0.4.0",
-    "source_commit": "37502bcfa63a52b37a4f7021c296e54b80c30bac",
+    "source_commit": "019ba6f11ff079833422f530523f25cc4b2673dc",
     "sha256": "28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053",
-    "qualification_run": "50083821805",
+    "qualification_run": "50111124383",
     "host_tests": "passed",
     "physical_validation": "pending"
   },
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
-      "car_vitals": "2.28.19",
-      "dtc_scanner": "2.15.18",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
       "idrive7-renderd": "2.1.19",
