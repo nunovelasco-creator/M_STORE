@@ -686,6 +686,13 @@
       "title": "M_WarmUp",
       "description": "Engine oil and coolant warm-up, gearbox oil temperature, estimated time to ready, cold RPM guidance, turbo cool-down and drive summaries. Independent M_STORE adaptation pending.",
       "status": "Pending — independent repository and validated package"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Service",
+      "id": "service",
+      "title": "M_Service",
+      "description": "BMW CBS maintenance, custom intervals, wheels, 12 V battery, refuels, parts and milestones. Independent M_STORE adaptation pending; upstream Service 1.7.9 (MIT).",
+      "status": "Pending — independent repository and validated package"
     }
   ],
   "reviewedMinimumVersionExceptions": [
