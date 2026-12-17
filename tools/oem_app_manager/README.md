@@ -1,6 +1,6 @@
 # OEM App Manager — ID7 investigation
 
-Status: read-only discovery candidate. No visibility mutation, UI integration or vehicle validation yet.
+Status: read-only discovery. Version 0.1.0 was installed on the owner's ID7 G31 and reported 29/36 descriptors; the screen summary was truncated. Version 0.2.0 is a targeted diagnostic upgrade, not a visibility mutation or a standalone GUI.
 
 M_STORE is a catalog source; the on-unit Store UI is maintained in [mgu-store](https://github.com/robertnisipeanu/mgu-store). A catalog change alone cannot alter the BMW launcher.
 
@@ -9,6 +9,12 @@ M_STORE is a catalog source; the on-unit Store UI is maintained in [mgu-store](h
 The upstream [installed registry reader](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/native/mgu-updater/go/installed.go) and [configuration](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/native/mgu-updater/updater.conf) describe the OAP registry, user directories, RHMI descriptors and local-package marker. They do not establish a supported OEM tile-only visibility setter.
 
 Run inventory.js using the head unit's Node executable via SSH with the vehicle stationary. Default root: /var/opt/public/oap; MainApp UID: 12201. Pass verified alternate values as positional arguments if needed. The output is a bounded metadata report (IDs, versions, RHMI entry points and descriptor hashes, selected provisioning flags); no VIN, credentials or full registry records are exported. An absent local marker does not establish OEM origin; visibility is always unknown until independently verified. An incomplete report exits with status 2. OEM applications outside this registry may be missing.
+
+## Version 0.2.0
+
+Install or update through M_STORE with the vehicle stationary. Open the installed tool details and photograph the compact RO summary with the M Laptimer result and unresolved IDs. The full local report remains at /var/opt/m-oem-probe/inventory.json (root only), with independently collected package errors, alternate descriptor locations, conflicts and localized title candidates. No network upload, background service or launcher change.
+
+The upstream [Store code](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/apps/robertn_store/src/store.js) calls setAvailability on its own manager-provided entry point. Its [manifest](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/apps/robertn_store/package/manifest.json) scopes PrivateEntryPoint methods to its own user ID. This is not evidence that arbitrary OEM tile changes are supported or presentation-only.
 
 ## Implementation gates
 
