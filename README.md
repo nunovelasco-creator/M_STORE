@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [9017cc83](https://github.com/nunovelasco-creator/M_STORE/commit/9017cc83c5d3762e2d04c9b8ed4413da6aab136a) — 2026-12-17
+- **Latest change on main:** [c620fbb8](https://github.com/nunovelasco-creator/M_STORE/commit/c620fbb8f5a484e5584805306d1e5f80928a75a5) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [c620fbb8](https://github.com/nunovelasco-creator/M_STORE/commit/c620fbb8f5a484e5584805306d1e5f80928a75a5) · 2026-12-17 — Admit six exact source-qualified HD launcher upgrades without changing runtime pins
 - [9017cc83](https://github.com/nunovelasco-creator/M_STORE/commit/9017cc83c5d3762e2d04c9b8ed4413da6aab136a) · 2026-12-17 — Build immutable HD upgrades of exact installed Alpha 3 and Redline packages
 - [60f4af99](https://github.com/nunovelasco-creator/M_STORE/commit/60f4af99f315047166473d94db55b6372acea219) · 2026-12-17 — Integrate approved HD branding and record main application integration
 - [143d0e95](https://github.com/nunovelasco-creator/M_STORE/commit/143d0e9588169427252f1cb7575549f75e980932) · 2026-12-17 — Sync verified public application catalogs
@@ -52,7 +53,6 @@
 - [ff97da44](https://github.com/nunovelasco-creator/M_STORE/commit/ff97da440c64aa29a7990496978894dfa9351b8c) · 2026-12-17 — Distribute owner-approved M&#95;Redline 2.1.33 lossless HUD experiment via verified catalog
 - [7f258a16](https://github.com/nunovelasco-creator/M_STORE/commit/7f258a16a88a586657e70cd32c8e9e352df5db66) · 2026-12-17 — Sync verified public application catalogs
 - [f4eb3e70](https://github.com/nunovelasco-creator/M_STORE/commit/f4eb3e70cd9f83136be4002e484045c16fd41095) · 2026-12-17 — Sync verified public application catalogs
-- [e38679ca](https://github.com/nunovelasco-creator/M_STORE/commit/e38679ca40d6f8068f34067e2d8857a0eb62c21e) · 2026-12-17 — Test HD M&#95;HEALT release selection and synchronize verified store packages
 
 <!-- M-DOCS:END -->
 
