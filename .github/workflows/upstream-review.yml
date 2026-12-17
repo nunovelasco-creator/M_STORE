@@ -40,6 +40,7 @@ jobs:
               ("M_Healt", MONOREPO, "snapshot", PIN, "apps/car_vitals", "Preserve original telemetry, warnings, settings, app identity and M_HEALT branding."),
               ("M_signals", MONOREPO, "snapshot", PIN, "apps/live_data", "Preserve read-only diagnostic boundary, original logic and data, widget, local name and icon; block shared infrastructure changes."),
               ("M_Led", MONOREPO, "snapshot", PIN, "apps/ambient_config", "Preserve original ambient functions, safeguards, local name and icon; block shared infrastructure and dependency conflicts."),
+              ("M_Transmition", MONOREPO, "snapshot", "9a04014fa14f5d160dc7649cf026c658d76ae140", "apps/zf8hp", "Preserve original read-only EGS logic, controller safeguards, app ID and approved icon; block shared infrastructure and dependency conflicts."),
               ("M_Engine", MONOREPO, "snapshot", PIN, "apps/live_adjustments", "Preserve original engine controls, interlocks, technical identity and approved icon; qualify runtime and block overlapping or shared infrastructure changes."),
           ]
 

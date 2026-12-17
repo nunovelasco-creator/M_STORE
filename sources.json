@@ -660,6 +660,10 @@
     {
       "repo": "nunovelasco-creator/M_System",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Transmition",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -762,6 +766,12 @@
       "title": "M_Engine",
       "description": "M_Engine 0.9.28 based on Engine Config 0.9.27; approved icon, original regression tests and SDK-free package validation passed; source publication workflow succeeded. Central mirror and exact runtime compatibility review pending; physical MGU compatibility unverified.",
       "status": "Pending — published source awaiting exact runtime qualification"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Transmition",
+      "id": "zf8hp",
+      "title": "M_Transmition",
+      "description": "Transmission Config 1.5.21 baseline; M_Transmition 1.5.22 with approved branding and original read-only ZF 8HP diagnostics. Source qualification and shared runtime compatibility review required; physical MGU validation pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [
