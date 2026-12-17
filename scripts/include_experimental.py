@@ -101,7 +101,31 @@ def include_pinned_test_apps(catalog, status, previous, conf, loader=load_source
             "qualificationCommit": "34fb06a25a3283d3125ff63cfbcd557f401e5be8"
         }
     }
-    if upgrades not in ({}, approved_upgrade, approved_foreground_upgrade, approved_premium_icons):
+    # Exact HD upgrades: successful source qualification and immutable package digests.
+    approved_hd_icons = {
+        "dyno": {
+            "version": "1.7.5",
+            "sha256": "4c2a7826e8d862983446fe5640434a6f008743d55baf73a689020d2494a40184",
+            "iconSha256": "21275bf1f34472038d741ff97e88865c2b124ed4e1dcf7eaa0879d47b9763401",
+            "qualificationRun": 50178094122,
+            "qualificationCommit": "f4e68a0bbd4eb679c9b2d491bc9502ec85042bf2"
+        },
+        "ambient_config": {
+            "version": "2.8.19",
+            "sha256": "1b7301474fe8fdb786b11271b3b22e8c979d180d77de29d9c8150cf613b75cd5",
+            "iconSha256": "33cb24b50e09a69393c58f7c9433af982dc33765d8e621962088678a35cf9b62",
+            "qualificationRun": 50178178700,
+            "qualificationCommit": "7340c759bfa8554d55a9fea9d5d5b8f37c3a9346"
+        },
+        "live_data": {
+            "version": "1.2.23",
+            "sha256": "29c1137211851646739f7e4b58d8b9078a4cd5297788c5e6261a11642164d5d8",
+            "iconSha256": "a3e1a93a161053b905cea1ba980a6ae5eca87168c118e7052f52bf79a6d72177",
+            "qualificationRun": 50178260959,
+            "qualificationCommit": "b078abe61dff4459ccca7a72bc11a4b130954c01"
+        }
+    }
+    if upgrades not in ({}, approved_upgrade, approved_foreground_upgrade, approved_premium_icons, approved_hd_icons):
         raise ValueError('Experimental upgrade approval does not match exact tested package')
     candidates=dict(CANDIDATES)
     for cid,upgrade in upgrades.items():
@@ -122,6 +146,9 @@ def include_pinned_test_apps(catalog, status, previous, conf, loader=load_source
         cid=entry['id']
         if cid not in pins:
             continue
+        if cid in upgrades and 'iconSha256' in upgrades[cid]:
+            from include_qualified_apps import verify_icon
+            verify_icon(entry,upgrades[cid]['iconSha256'])
         entry['description']=entry.get('description','').replace(' | Candidate only: functional MGU runtime validation pending.','')
         warning='Experimental: parked MGU validation pending.'
         if warning not in entry['description']:

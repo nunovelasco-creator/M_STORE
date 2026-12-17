@@ -41,6 +41,46 @@ APPROVED = {
     }
 }
 
+# Exact new HD packages, qualified in their source workflows.
+APPROVED_HD = {
+    "zf8hp": {
+        "repo": "nunovelasco-creator/M_Transmition",
+        "version": "1.5.24",
+        "sha256": "6d64022187de29c29db497721078d8904fd825f3851f04f6ec83084f5208a643",
+        "iconSha256": "8adf758388c4e24447e350bc3cb0deae9a1d6725a3c6b028db092ad8795b6d44",
+        "requires": {
+            "idrive7-renderd": "2.1.18",
+            "mgu-inputgate": "1.1.0"
+        },
+        "qualificationRun": 50178190112,
+        "qualificationCommit": "395fd0ab8bc171d55abbc4bed8d41b554a03d708"
+    },
+    "live_adjustments": {
+        "repo": "nunovelasco-creator/M_Engine",
+        "version": "0.9.30",
+        "sha256": "017f943e6fe1b7ada5bf46677601c12ea3a72527d66bbe47b24e6336422e99d9",
+        "iconSha256": "7f1e3cb440d50bac1a6021ac392d19a5703da264606b6439cc812b1570a94df5",
+        "requires": {
+            "idrive7-renderd": "2.1.18",
+            "mgu-inputgate": "1.1.0"
+        },
+        "qualificationRun": 50178100338,
+        "qualificationCommit": "0ac6d06aec3bcc6da25333828468b26dc963cd85"
+    },
+    "sys_monitor": {
+        "repo": "nunovelasco-creator/M_System",
+        "version": "1.0.12",
+        "sha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
+        "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd",
+        "requires": {
+            "idrive7-renderd": "2.1.7",
+            "mgu-inputgate": "1.0.0"
+        },
+        "qualificationRun": 50178274960,
+        "qualificationCommit": "bb90c1e21be9af48632f40275b2c754ca026ae62"
+    }
+}
+
 def verify_icon(entry, digest):
     if entry.get('iconSha256')!=digest or hashlib.sha256(read_url(entry['icon'],128*1024)).hexdigest()!=digest:
         raise ValueError('Approved icon bytes mismatch: '+entry['id'])
@@ -51,7 +91,7 @@ def include_additional_apps(catalog,status,previous,conf,loader=load_source,veri
     records=conf.get('experimentalAdditionalAppPins',{})
     if not records:
         return catalog
-    if records!=APPROVED:
+    if records not in (APPROVED,APPROVED_HD):
         raise ValueError('Additional app pins do not match exact successful qualification')
     if set(records)&set(conf.get('withdrawnIds',[])):
         raise ValueError('Cannot publish withdrawn additional app')
