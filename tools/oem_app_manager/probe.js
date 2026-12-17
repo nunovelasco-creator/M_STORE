@@ -6,16 +6,14 @@ const inventory = require('./inventory').inventory;
 const DEST = '/var/opt/m-oem-probe';
 function summarize(report) {
     if (report.error) return 'READ ONLY: registry unavailable. No OEM changes.';
-    const ok = report.apps.filter(a => !a.error);
-    const ids = ok.filter(a => a.origin === 'unverified').map(a => a.id);
-    const prefix = 'READ ONLY: ' + ok.length + '/' + report.apps.length + ' descriptors; unverified IDs: ';
-    let body = '';
-    for (let i = 0; i < ids.length; i++) {
-        const next = body + (body ? ', ' : '') + ids[i];
-        if (prefix.length + next.length > 145) { body += ' ...'; break; }
-        body = next;
-    }
-    return prefix + (body || 'none') + '. No OEM changes.';
+    const ok=report.apps.filter(a=>!a.error);
+    const bad=report.apps.filter(a=>a.error);
+    const lap=report.apps.find(a=>a.id==='mlaptimer');
+    const lapState=!lap?'not found':lap.error?'descriptor missing':
+        lap.entryPoints.length+' entry point(s), '+(lap.issues.length?'metadata issue':'descriptor read');
+    const prefix='RO '+ok.length+'/'+report.apps.length+' | M Laptimer: '+lapState;
+    const tail=' | Missing: '+(bad.map(a=>a.id).join(', ')||'none');
+    return (prefix+tail).slice(0,180);
 }
 function atomicJson(dir, name, data, mode) {
     const target = path.join(dir, name);
@@ -28,7 +26,7 @@ function run(root, uid, dir) {
     if (!st.isDirectory() || (st.mode & 0o022) !== 0 || st.uid !== process.getuid()) throw new Error('unsafe report directory');
     let report;
     try { report = inventory(root, uid); }
-    catch (e) { report = {schema: 1, mode: 'read-only', complete: false, error: 'registry-unavailable', apps: []}; }
+    catch (e) { report = {schema: 2, mode: 'read-only', complete: false, error: 'registry-unavailable', apps: []}; }
     atomicJson(dir, 'inventory.json', report, 0o600);
     atomicJson(dir, 'status.json', {problem: summarize(report)}, 0o644);
     return report;

@@ -13,50 +13,71 @@ function readJson(file) {
 }
 function obj(v) { return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
 function str(v) { return typeof v === 'string' ? v : null; }
-
+function clean(v) { return typeof v === 'string' ? v.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,100) : null; }
+function code(e) { return e.code || 'invalid-metadata'; }
+function title(base, textId) {
+    if (!textId || typeof textId !== 'string') return null;
+    for (const locale of ['pt_PT','en_GB','en_US']) {
+        for (const folder of ['strings','variantGroups/Common/texts']) {
+            try {
+                const v = obj(readJson(path.join(base,folder,locale+'.json')).value)[textId];
+                if (typeof v === 'string') return clean(v);
+            } catch (_) {}
+        }
+    }
+    return null;
+}
 function inventory(root, mainUid) {
     if (!path.isAbsolute(root) || !/^[1-9][0-9]{0,9}$/.test(mainUid)) throw new Error('invalid OAP root or MainApp UID');
     const registry = path.join(root, 'oap_' + mainUid, 'data', 'apps');
     const files = fs.readdirSync(registry).filter(n => /^[A-Za-z0-9_.-]+\.json$/.test(n)).sort();
     const apps = files.map(file => {
         const id = file.slice(0, -5);
-        const out = { id, origin: 'unverified', visibility: 'unknown', entryPoints: [] };
+        const out = {id, origin:'unverified', visibility:'unknown', entryPoints:[], issues:[]};
+        let reg, home;
         try {
-            const reg = obj(readJson(path.join(registry, file)).value);
-            const uid = String(reg.userId);
+            reg = obj(readJson(path.join(registry,file)).value);
+            const uid=String(reg.userId);
             if (!/^[1-9][0-9]{0,9}$/.test(uid)) throw new Error('invalid registry UID');
-            const home = path.join(root, 'oap_' + uid);
-            const pkg = obj(readJson(path.join(home, 'source', 'package.json')).value);
-            if (pkg.name !== id) throw new Error('registry/package identity mismatch');
-            out.version = str(pkg.version);
-            out.origin = pkg.mguLocalOnly === true ? 'local-marker-present' : 'unverified';
-            const rhmi = readJson(path.join(home, 'rhmiData', 'application.json'));
-            const app = obj(obj(rhmi.value).application);
-            if (!Array.isArray(app.entryPoints)) throw new Error('missing RHMI entry points');
-            out.descriptorSha256 = rhmi.sha256;
-            out.applicationUuid = str(app.uuid);
-            out.entryPoints = app.entryPoints.map(v => {
-                const e = obj(v);
-                return { name: str(e.name), uuid: str(e.uuid), textId: str(e.textId), icon: str(e.icon) };
-            });
-            // These flags do not establish that a tile is actually visible.
-            const cache = obj(reg.provisioningCache);
-            out.provisioningFlags = { enabled: str(cache['-enabled']), allowed: str(cache['-allowed']) };
-        } catch (e) {
-            out.error = e.code || 'unreadable-or-unrecognized-metadata';
+            home=path.join(root,'oap_'+uid);
+        } catch(e) { out.error='registry:'+code(e); return out; }
+        const cache=obj(reg.provisioningCache);
+        out.provisioningFlags={enabled:str(cache['-enabled']),allowed:str(cache['-allowed'])};
+        try {
+            const pkg=obj(readJson(path.join(home,'source','package.json')).value);
+            if(pkg.name!==id) throw new Error('registry/package identity mismatch');
+            out.version=str(pkg.version);
+            out.origin=pkg.mguLocalOnly===true?'local-marker-present':'unverified';
+        } catch(e) { out.issues.push('package:'+code(e)); }
+        let selected=null;
+        const failures=[];
+        for (const relative of ['rhmiData','source/rhmiData']) {
+            const base=path.join(home,relative);
+            try {
+                const rhmi=readJson(path.join(base,'application.json'));
+                const app=obj(obj(rhmi.value).application);
+                if(!Array.isArray(app.entryPoints)) throw new Error('missing RHMI entry points');
+                if(selected && selected.rhmi.sha256!==rhmi.sha256) out.issues.push('descriptor-conflict');
+                if(!selected) selected={rhmi,app,base,relative};
+            } catch(e) { failures.push(relative+':'+code(e)); }
         }
+        if(!selected) { out.error='descriptor:'+failures.join(','); return out; }
+        out.descriptorSha256=selected.rhmi.sha256;
+        out.descriptorLocation=selected.relative;
+        out.applicationUuid=str(selected.app.uuid);
+        out.entryPoints=selected.app.entryPoints.map(v=>{
+            const e=obj(v);
+            return {name:clean(e.name),uuid:str(e.uuid),textId:clean(e.textId),icon:clean(e.icon),title:title(selected.base,e.textId)};
+        });
         return out;
     });
-    return { schema: 1, mode: 'read-only', complete: apps.length > 0 && apps.every(a => !a.error), apps };
+    return {schema:2,mode:'read-only',complete:apps.length>0&&apps.every(a=>!a.error&&!a.issues.length),apps};
 }
-if (require.main === module) {
+if(require.main===module) {
     try {
-        const result = inventory(process.argv[2] || '/var/opt/public/oap', process.argv[3] || '12201');
-        process.stdout.write(JSON.stringify(result, null, 2) + '\n');
-        if (!result.complete) process.exitCode = 2;
-    } catch (e) {
-        process.stderr.write('Inventory unavailable: ' + (e.code || e.message) + '\n');
-        process.exitCode = 2;
-    }
+        const report=inventory(process.argv[2]||'/var/opt/public/oap',process.argv[3]||'12201');
+        process.stdout.write(JSON.stringify(report,null,2)+'\n');
+        if(!report.complete) process.exitCode=2;
+    } catch(e) { process.stderr.write('Inventory unavailable: '+code(e)+'\n');process.exitCode=2; }
 }
-module.exports = { inventory };
+module.exports={inventory};

@@ -1,9 +1,9 @@
 {
   "id": "m-oem-probe",
   "kind": "tool",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "title": "M_OEM Probe",
-  "description": "Experimental read-only ID7 registry inventory. Open the installed tool details for the result. No OEM visibility changes.",
+  "description": "Read-only ID7 diagnostic. Open tool details for M Laptimer and missing descriptor status. No OEM visibility changes.",
   "mguHmi": [
     "ID7"
   ],
