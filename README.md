@@ -1,43 +1,44 @@
-# M_STORE — catálogo central BMW MGU
+# M_STORE — Central BMW MGU application catalog
 
 <!-- M-DOCS:BEGIN -->
-## Estado atual / Current status
+## Current status
 
-> Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
+> Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Última alteração na main:** [ae97d0c6](https://github.com/nunovelasco-creator/M_STORE/commit/ae97d0c653ffc644e9cb825747595eb12fb4ae05) — 2026-12-17
-- **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
+- **Latest change on main:** [ae97d0c6](https://github.com/nunovelasco-creator/M_STORE/commit/ae97d0c653ffc644e9cb825747595eb12fb4ae05) — 2026-12-17
+- **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
-### Catálogo M_STORE — estado publicado
+### M_STORE catalog — published status
 
-| Aplicação / componente | Versão | Estado |
+| Application / component | Version | Status |
 |---|---|---|
-| Cluster renderer | 2.9.11 | Dependência |
-| Cockpit+ FullView Companion | 1.1.0 | Dependência |
-| M&#95;Tube Player | 1.2.0 | Dependência |
-| M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependência |
-| Maps on cluster | 2.9.8 | Dependência |
-| M&#95;Cluster | 0.19.12 | Disponível no catálogo |
-| M&#95;edrive | 2.11.28 | Disponível no catálogo |
-| M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Disponível no catálogo |
-| M&#95;Redline | 2.1.30 | Disponível no catálogo |
-| Maps on cluster | 0.7.1 | Disponível no catálogo |
-| M&#95;Service | 1.7.11 | Disponível no catálogo |
-| M&#95;WarmUp | 1.12.14 | Disponível no catálogo |
-| M&#95;HEALT | 2.28.16 | Disponível no catálogo |
-| M&#95;FaultScanner | 2.15.15 | Disponível no catálogo |
-| mgu-deploy | 0.8.47 | Dependência |
-| mgu-python | 1.0.3 | Dependência |
-| idrive7-renderd | 2.1.19 | Dependência |
-| mgu-inputgate | 1.2.2 | Dependência |
+| Cluster renderer | 2.9.11 | Dependency |
+| Cockpit+ FullView Companion | 1.1.0 | Dependency |
+| M&#95;Tube Player | 1.2.0 | Dependency |
+| M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependency |
+| Maps on cluster | 2.9.8 | Dependency |
+| M&#95;Cluster | 0.19.12 | Available in catalog |
+| M&#95;edrive | 2.11.28 | Available in catalog |
+| M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Available in catalog |
+| M&#95;Redline | 2.1.30 | Available in catalog |
+| Maps on cluster | 0.7.1 | Available in catalog |
+| M&#95;Service | 1.7.11 | Available in catalog |
+| M&#95;WarmUp | 1.12.14 | Available in catalog |
+| M&#95;HEALT | 2.28.16 | Experimental — physical validation pending |
+| M&#95;FaultScanner | 2.15.15 | Experimental — physical validation pending |
+| mgu-deploy | 0.8.47 | Dependency |
+| mgu-python | 1.0.3 | Dependency |
+| idrive7-renderd | 2.1.19 | Dependency |
+| mgu-inputgate | 1.2.2 | Dependency |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;Dyno | — | Pending — independent repository and validated package |
-| M&#95;signals | — | Pending — automated qualification and verified store mirror |
+| M&#95;Dyno | — | Pending — package qualification |
+| M&#95;signals | — | Blocked — shared runtime review required |
+| M&#95;LED | — | Registered source — package not yet in catalog |
 
-[Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
+[JSON catalog](catalog.json) · [Sync status](status.json) · [Upstream policy](UPSTREAM_POLICY.md) · [Installation channel](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
-### Histórico recente / Recent changes
+### Recent changes
 
 - [ae97d0c6](https://github.com/nunovelasco-creator/M_STORE/commit/ae97d0c653ffc644e9cb825747595eb12fb4ae05) · 2026-12-17 — Document M&#95;Dyno independent repository and qualification workflow
 - [6f0b6dbb](https://github.com/nunovelasco-creator/M_STORE/commit/6f0b6dbb77e041baa41394505ac8d38eb411dcd1) · 2026-12-17 — Include M&#95;LED in central upstream review
@@ -50,59 +51,63 @@
 
 <!-- M-DOCS:END -->
 
-Fonte HTTPS para a MGU Store:
+## Installation
+
+Add the following HTTPS catalog to the MGU Store:
 
 ```
 https://raw.githubusercontent.com/nunovelasco-creator/M_STORE/main/catalog.json
 ```
 
-O endereço só fica disponível depois da primeira sincronização bem-sucedida. Em Actions → Synchronize M_STORE → Run workflow, selecionar main. O workflow também está configurado para correr a cada seis horas e após alterações às fontes/scripts.
+Alternatively use the GitHub Releases source `nunovelasco-creator/M_STORE` and its floating [catalog release](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog). See [MGU Store publishing format](https://github.com/robertnisipeanu/mgu-store/blob/main/docs/PUBLISHING.md). The live catalog and sync status are authoritative.
 
-## M_Tube — versão estável de referência
+## Application repositories
 
-**M_Tube V2.0 Alpha 3 (2.0.3)** é a única edição aprovada para distribuição na M_STORE desde 17 de dezembro de 2026, por decisão do proprietário.
+| Application | Original project / purpose | Distribution |
+|---|---|---|
+| [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | Alpha 3 standard only |
+| [M_Redline](https://github.com/nunovelasco-creator/M_Redline) | Redline / HUD tachometer | Catalog |
+| [M_eDRIVE](https://github.com/nunovelasco-creator/M_eDRIVE) | eDrive / electric range and battery | Catalog |
+| [M_FaultScanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner | Experimental |
+| [M_HEALT](https://github.com/nunovelasco-creator/M_Healt) | M Vitals | Experimental |
+| [M_WarmUp](https://github.com/nunovelasco-creator/M_WarmUp) | Warm-Up | Catalog |
+| [M_Service](https://github.com/nunovelasco-creator/M_Service) | Service / CBS | Catalog |
+| [M_Cluster](https://github.com/nunovelasco-creator/M_Cluster) | Cluster Themes | Catalog |
+| [M_Dyno](https://github.com/nunovelasco-creator/M_Dyno) | Virtual Dyno | Pending qualification |
+| [M_signals](https://github.com/nunovelasco-creator/M_signals) | Live Data | Blocked by runtime review |
+| [M_LED](https://github.com/nunovelasco-creator/M_Led) | Ambient Config | Registered source; package pending |
+| [M_Vision AI](https://github.com/nunovelasco-creator/M_Vision-AI-) | ADAS research | Package pending |
+| [M_Cockpit Plus](https://github.com/nunovelasco-creator/M_Cockpit-Plus) | Cockpit+ | Withdrawn; V2.0 private validation pending |
+| [M_Hub](https://github.com/nunovelasco-creator/M_Hub) | Windows application manager | Not an MGU app |
 
-- ID de instalação: `m_tube_v2` (BMW MGU ID7).
-- Dependências próprias preservadas: M_Tube Player 1.2.0 e M_Tube SABR Player 1.0.
-- V1.7.3, V1.7.3 G, V1.6.11 PCM e V2.0G Alpha 3 retiradas do catálogo; o código e o histórico de releases permanecem preservados no repositório de origem.
-- A versão e o SHA256 dos pacotes aprovados estão fixados em [sources.json](sources.json). As sincronizações automáticas não devem reintroduzir as variantes retiradas nem substituir esta baseline sem aprovação expressa do proprietário.
-- A designação de referência estável reflete a aprovação do proprietário; não equivale a uma certificação geral de compatibilidade física. Testar com o veículo parado.
+The distribution column is a snapshot as of 2026-12-17; consult the generated catalog above for current versions.
 
-[Repositório M_Tube](https://github.com/nunovelasco-creator/M_Tube) · [Catálogo de instalação](catalog.json)
+## M_Tube — frozen distribution baseline
 
-## Fontes
+**M_Tube V2.0 Alpha 3 (2.0.3)** standard is the only edition approved by the owner for M_STORE distribution since 2026-12-17. Installation ID: `m_tube_v2` (ID7). M_Tube Player 1.2.0 and M_Tube SABR Player 1.0 remain pinned. V1.7.3, V1.7.3 G, V1.6.11 PCM and V2.0G Alpha 3 are withdrawn from the catalog; source and release history are preserved. The approved versions and SHA-256 hashes are pinned in [sources.json](sources.json). Do not reintroduce withdrawn variants or replace the baseline without explicit owner approval. This is the owner's reference version, not a general physical compatibility certification.
 
-- [M_Tube](https://github.com/nunovelasco-creator/M_Tube): distribuição fixada na edição V2.0 Alpha 3 (2.0.3) standard, com os pacotes e dependências verificados e fixados em `sources.json`.
-- M_Vision AI: incluída quando publicar o seu catálogo de releases.
-- M_Cockpit Plus: incluída quando publicar o seu catálogo e passar a revisão de conflitos de dependências.
-- M_Hub é um gestor para Windows; não é incluído como app MGU.
+## Upstream attribution and maintenance
 
-A M_STORE não altera nem elimina os repositórios de origem. Copia os pacotes publicados e ícones verificados para releases de snapshot na própria M_STORE; o catálogo passa a apontar para essas cópias apenas após confirmação dos hashes. Os originais continuam disponíveis. As aplicações sem pacote elegível são apresentadas como pendentes, sem opção de instalação. Preserva versões, dependências, URLs públicas e SHA256, confrontando os metadados com os assets efetivamente publicados no GitHub e verificando os bytes transferidos. O catálogo não inclui automaticamente alphas fora do catálogo oficial. Mantém apenas IDs únicos. Se existirem versões divergentes de renderizadores e outros runtimes partilhados, a fonte posterior fica bloqueada até revisão. Não se escolhe automaticamente a versão mais alta de um runtime. Consulte status.json depois da primeira sincronização.
+- [cauliflowermossgrape/idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps): Redline, eDrive, Fault Scanner, M Vitals, Warm-Up, Service, Virtual Dyno, Live Data and Ambient Config adaptations.
+- [bimmer-lab/apps](https://github.com/bimmer-lab/apps): Cluster Themes adaptation.
+- [Hyperionism/idrive7-cockpit-plus](https://github.com/Hyperionism/idrive7-cockpit-plus): Cockpit+ adaptation.
+- Each independent repository records its accepted upstream commit, original license, credits, instructions, screenshots and local changes. See the [upstream policy](UPSTREAM_POLICY.md).
 
-Se uma sincronização falhar, o catálogo anterior permanece disponível. A validação dos metadados não garante compatibilidade física. Manter as fontes base de dependências necessárias; não instalar versões concorrentes de cluster-render. Testar com o veículo parado.
+Upstream checks run on a 12-hour policy cadence. Only compatible and qualified changes may be integrated. Preserve local branding, functionality, original identities and prior eligible versions. M_Tube is excluded from external automatic source integration. Documentation updates are English-only and must distinguish source versions, releases and actual central distribution.
 
-Formato: [MGU Store — Publishing](https://github.com/robertnisipeanu/mgu-store/blob/main/docs/PUBLISHING.md).
+## Package integrity and shared dependencies
 
-## GitHub Releases channel and Cockpit+
+M_STORE mirrors eligible published packages and icons into snapshot releases after checking metadata and asset hashes. Failed synchronization retains the previous eligible catalog. Offers without eligible packages are not installable. Duplicate IDs and unresolved shared-runtime conflicts block publication; the newest dependency is not automatically assumed compatible. The dependency qualification mechanism is subject to its own development and verification; the policy is not proof of completed qualification.
 
-The Releases source `nunovelasco-creator/M_STORE` now receives a floating `catalog` release after successful verified mirroring. The HTTPS catalog remains supported. The exact M_Tube minimum `cluster-render 0.8.24` and M_Cockpit Plus minimum `2.9.11` are allowed to be listed together only when the verified 2.9.11 tool is present. This is a catalog exception, not evidence of runtime compatibility. Installing Cockpit+ may upgrade the shared renderer and affect other applications. Test parked and do not run both custom overlays at once until validated. Other version conflicts remain blocked.
+M_Cockpit Plus remains withdrawn, although explicitly retained helper components and Maps on cluster remain in the catalog. The selected shared `cluster-render` version is 2.9.11; catalog-level minimum-version exceptions do not prove physical runtime coexistence. Do not install competing versions of the renderer. M_HEALT and M_FaultScanner are experimental; see [sync status](status.json) for their runtime contract. M_signals is blocked by `idrive7-renderd` review. Do not bypass these restrictions. Test with the vehicle stationary.
 
-## M_Redline
+## Original app references
 
-The sync workflow builds the SDK-free M_Redline 2.1.26 package from pinned [source](https://github.com/nunovelasco-creator/M_Redline/tree/5472b791f2b18d9bc9c38fc104301a12f31db47e), publishes a dedicated package release, verifies asset hashes and mirrors it into the central catalog. It retains the original `redline` identity; do not install both Redline sources together. The catalog matches the existing `idrive7-renderd` minimum 2.1.19; no renderer is bundled or modified. Physical HUD behavior is experimental and must be tested parked.
+- [Warm-Up](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/warmup) — upstream 1.12.13; M 1.12.14.
+- [Service](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/service) — upstream 1.7.9; M 1.7.11; read-only CBS.
+- [Virtual Dyno](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/dyno) — upstream 1.7.0; candidate 1.7.1; estimates only, not a physical dynamometer.
+- [Cluster Themes](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes) — upstream 0.19.11; M 0.19.12.
+- [Live Data](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/live_data) — upstream 1.2.20; candidate 1.2.21.
+- [Ambient Config](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/ambient_config) — upstream 2.8.16; candidate 2.8.17.
 
-## M_WarmUp — integração pendente
-
-Aplicação de origem: [Warm-Up / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/warmup), licença MIT. Versão de referência observada: **1.12.13**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/warmup) (ainda não aceite para distribuição). ID original `warmup`; requisito declarado `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal M_STORE inicialmente ID7. A versão independente deve preservar funcionalidades, histórico e créditos e aplicar a política upstream, incluindo testes, documentação e verificação de coexistência do runtime. O [repositório independente M_WarmUp](https://github.com/nunovelasco-creator/M_WarmUp) já contém a base original, ícone próprio e workflow de integração a cada 12 horas. Versão inicial 1.12.14; o catálogo só disponibiliza instalação após publicação e verificação do pacote. Não adicionar o upstream integral como fonte de instalação.
-
-## M_Service — integração e sincronização
-
-Aplicação de origem: [Service / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/service), licença MIT. Referência observada: **1.7.9**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/service), ainda não aceite para distribuição. ID original `service`; requisito `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal inicial M_STORE ID7. Preservar código funcional, histórico e créditos; adaptar nome e ícone e aplicar [política upstream](UPSTREAM_POLICY.md), incluindo verificações de 12 em 12 horas, testes, documentação e publicação após validação. O [repositório independente M_Service](https://github.com/nunovelasco-creator/M_Service) contém os 12 JavaScript originais, confirmados por hash, com nome e ícone de 140 × 140 e margem transparente. Versão local 1.7.10; sincronização upstream às 06:27 e 18:27 UTC, com bloqueio de conflitos, testes e publicação condicionada. [Primeira execução](https://github.com/nunovelasco-creator/M_Service/actions/runs/50028895361). Fonte independente registada; instalação apenas após publicação e validação dos hashes pela M_STORE. Não adicionar o upstream integral como fonte de instalação.
-
-## M_Dyno — primeira publicação em qualificação
-
-Aplicação de origem: [Virtual Dyno / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/dyno), licença MIT. Referência observada: **1.7.0**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/dyno), ainda não aceite para distribuição. ID original `dyno`; requisito declarado `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal inicial M_STORE ID7. Preservar código funcional, histórico e créditos; adaptar nome e ícone e aplicar [política upstream](UPSTREAM_POLICY.md), incluindo verificações de 12 em 12 horas, testes, documentação e publicação após validação. As curvas são estimativas e não substituem um dinamómetro físico; ensaios de aceleração apenas em ambiente controlado e apropriado. O [repositório independente M_Dyno](https://github.com/nunovelasco-creator/M_Dyno) está configurado com versão local 1.7.1, ícone próprio, sincronismo de 12 em 12 horas e publicação condicionada aos testes. A primeira release necessita de validação; não adicionar o upstream integral como fonte de instalação.
-
-## M_Cluster — integração pendente
-
-Origem oficial: [Cluster Themes / bimmer-lab/apps](https://github.com/bimmer-lab/apps/tree/main/apps/cluster_themes), MIT. Baseline de referência: **0.19.11**, [SHA bfecc14c](https://github.com/bimmer-lab/apps/tree/bfecc14c23053159a461fe39f8977fa9686d66bf/apps/cluster_themes); primeira distribuição M prevista 0.19.12, ainda não publicada. ID original `cluster_themes`. [Repositório independente M_Cluster](https://github.com/nunovelasco-creator/M_Cluster) criado, com [ícone aprovado](https://github.com/nunovelasco-creator/M_Cluster/blob/main/branding/icon.png) e [workflow de qualificação](https://github.com/nunovelasco-creator/M_Cluster/actions), a cada 12 horas (00:23 e 12:23 UTC). Preservar temas, menu, sinais, créditos e funcionalidades originais, incluindo Off para repor o quadrante BMW. Apenas a aplicação Cluster Themes, sem incluir HUD Widgets. O catálogo central lê o catálogo de releases do repositório independente quando este existir. A geração SDK-free, validação de layouts, comparação funcional e verificação do runtime cluster-render 2.9.11 são condições para publicação; primeira execução e teste físico no G31 ainda não confirmados.
+[Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Actions](https://github.com/nunovelasco-creator/M_STORE/actions) · [Issues](https://github.com/nunovelasco-creator/M_STORE/issues)
