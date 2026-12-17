@@ -1,9 +1,9 @@
 {
   "id": "m-oem-probe",
   "kind": "tool",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "title": "M_OEM Probe",
-  "description": "Read-only ID7 diagnostic. Open tool details for M Laptimer and missing descriptor status. No OEM visibility changes.",
+  "description": "Read-only M Laptimer RHMI private-field simulation. No OEM writes or actual icon visibility changes.",
   "mguHmi": [
     "ID7"
   ],
