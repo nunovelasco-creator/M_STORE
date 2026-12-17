@@ -1,0 +1,36 @@
+name: Dependency qualification
+on:
+  push:
+    branches: [candidate/dependency-automation]
+  pull_request:
+    paths:
+      - 'scripts/dependency_*.py'
+      - 'tests/**'
+      - 'sources.json'
+      - '.github/workflows/dependency-qualification.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */12 * * *'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Inventory
+        run: python scripts/dependency_inventory.py
+      - name: Discover candidate releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/dependency_discovery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-report
+          path: dependency-report.json
