@@ -721,8 +721,8 @@
       "repo": "nunovelasco-creator/M_Dyno",
       "id": "dyno",
       "title": "M_Dyno",
-      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Independent package qualification in progress.",
-      "status": "Pending — first verified release"
+      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Source package v1.7.1 published after successful upstream integration workflow; central mirror and runtime checks pending.",
+      "status": "Pending — published source awaiting verified store mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Cluster",
@@ -735,15 +735,15 @@
       "repo": "nunovelasco-creator/M_signals",
       "id": "live_data",
       "title": "M_signals",
-      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Verified source release and central mirror pending.",
-      "status": "Pending — automated qualification and verified store mirror"
+      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Source package v1.2.21 published; shared runtime review and central mirror pending.",
+      "status": "Blocked — shared runtime review and verified store mirror pending"
     },
     {
       "repo": "nunovelasco-creator/M_Led",
       "id": "ambient_config",
       "title": "M_LED",
-      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Initial qualification and verified package pending.",
-      "status": "Pending — source qualification and verified store mirror"
+      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Source package v2.8.17 published after successful upstream integration workflow; central mirror and runtime checks pending.",
+      "status": "Pending — published source awaiting verified store mirror"
     }
   ],
   "reviewedMinimumVersionExceptions": [
