@@ -664,6 +664,10 @@
     {
       "repo": "nunovelasco-creator/M_Transmition",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Engine",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -704,13 +708,15 @@
       "repo": "nunovelasco-creator/M_FaultScanner",
       "id": "dtc_scanner",
       "title": "M_Scanner",
-      "description": "M_Scanner (formerly M_FaultScanner); experimental. Qualified release required."
+      "description": "M_Scanner 2.15.18: approved premium launcher icon; regression and package validation passed. Central mirror and physical MGU validation pending.",
+      "status": "Pending — verified source release awaiting central mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Healt",
       "id": "car_vitals",
       "title": "M_HEALT",
-      "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending."
+      "description": "M_HEALT 2.28.19: approved premium launcher icon. Source release published; physical MGU validation pending.",
+      "status": "Experimental — source release verified"
     },
     {
       "repo": "nunovelasco-creator/M_WarmUp",
@@ -722,56 +728,57 @@
       "repo": "nunovelasco-creator/M_Service",
       "id": "service",
       "title": "M_Service",
-      "description": "M_Service 1.7.10; original regression, branding and package tests passed. Source release published, awaiting verified central mirror. Physical MGU validation pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_Service 1.7.12: approved premium launcher icon; source release published after regression and package validation. Central mirror and physical MGU validation pending.",
+      "status": "Pending — verified source release awaiting central mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Dyno",
       "id": "dyno",
       "title": "M_Dyno",
-      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Source package v1.7.1 published after successful upstream integration workflow; central mirror and runtime checks pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_Dyno 1.7.4: approved premium launcher icon, 140 x 140 with transparent margins. Source regression and package validation passed; exact central runtime qualification pending.",
+      "status": "Pending — exact central qualification"
     },
     {
       "repo": "nunovelasco-creator/M_Cluster",
       "id": "cluster_themes",
       "title": "M_Cluster",
-      "description": "M_Cluster 0.19.12: original Cluster Themes 0.19.11 with approved branding; SDK-free package validated and published. Central mirror pending. Physical G31 and simultaneous overlay validation pending.",
-      "status": "Pending — verified M_Cluster 0.19.12 release, central renderer reuse review"
+      "description": "M_Cluster 0.19.13: approved premium launcher icon queued for qualification against accepted upstream baseline. Last verified distribution is 0.19.12.",
+      "status": "Pending — new branding qualification"
     },
     {
       "repo": "nunovelasco-creator/M_signals",
       "id": "live_data",
       "title": "M_signals",
-      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Source package v1.2.21 published; shared runtime review and central mirror pending.",
-      "status": "Blocked — shared runtime review and verified store mirror pending"
+      "description": "M_signals 1.2.22: approved premium launcher icon. Original regression and package validation passed; exact central runtime qualification pending.",
+      "status": "Pending — exact central qualification"
     },
     {
       "repo": "nunovelasco-creator/M_Led",
       "id": "ambient_config",
       "title": "M_LED",
-      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Source package v2.8.17 published after successful upstream integration workflow; central mirror and runtime checks pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_LED 2.8.18: approved premium launcher icon. Original application regression and package validation passed; exact central runtime qualification pending.",
+      "status": "Pending — exact central qualification"
     },
     {
       "repo": "nunovelasco-creator/M_System",
       "id": "sys_monitor",
       "title": "M_System",
-      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later). Original logic and sys_monitor ID retained, approved icon and name integrated. Original regressions on Node 8.9.4, 8.16.2 and 22 and SDK-free candidate packaging passed in run 50059939419; exact shared runtime compatibility and publication pending.",
-      "status": "Pending — regression and candidate package passed; shared runtime qualification pending"
+      "description": "M_System 1.0.11: approved premium launcher icon; candidate qualification passed. Release and exact shared runtime review pending.",
+      "status": "Pending — candidate qualified; release not published"
     },
     {
       "repo": "nunovelasco-creator/M_Engine",
       "id": "live_adjustments",
       "title": "M_Engine",
-      "description": "M_Engine 0.9.28 based on Engine Config 0.9.27; approved icon, original regression tests and SDK-free package validation passed; source publication workflow succeeded. Central mirror and exact runtime compatibility review pending; physical MGU compatibility unverified.",
-      "status": "Pending — published source awaiting exact runtime qualification"
+      "description": "M_Engine 0.9.29: approved premium launcher icon. Source package published after regression and package validation; shared runtime qualification pending.",
+      "status": "Pending — exact shared runtime review"
     },
     {
       "repo": "nunovelasco-creator/M_Transmition",
       "id": "zf8hp",
       "title": "M_Transmition",
-      "description": "Transmission Config 1.5.21 baseline; M_Transmition 1.5.22 with approved branding and original read-only ZF 8HP diagnostics. Source qualification and shared runtime compatibility review required; physical MGU validation pending."
+      "description": "M_Transmition 1.5.23: approved premium launcher icon. Source package published after regression and package validation; shared runtime qualification pending.",
+      "status": "Blocked — shared runtime review required"
     }
   ],
   "reviewedMinimumVersionExceptions": [
@@ -800,7 +807,7 @@
       "note": "Exact existing verified cluster-render 2.9.11 is reused; no new renderer asset or changes to M_Tube 2.0.3. Catalog eligibility only, physical coexistence pending; restore BMW cluster with Off and test parked."
     }
   ],
-  "lastManualSyncRequest": "Owner-approved stable reference: M_Tube V2.0 Alpha 3 (2.0.3) standard only; freeze verified binaries and withdraw other variants",
+  "lastManualSyncRequest": "Owner-approved premium launcher icon releases: synchronize verified eligible packages only, preserve frozen M_Tube Alpha 3 and exact experimental runtime pins",
   "experimentalAppSources": {
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
