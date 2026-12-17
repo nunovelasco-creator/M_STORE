@@ -82,6 +82,16 @@
       "qualification_run": 50040659406,
       "pinned_sha256": "f325d4d7378a5a5d17ee0c7a47d3eeaa37651ab8ea75e35879f02d4d88f31b2f"
     },
+    "nunovelasco-creator/M_System": {
+      "status": "pending release catalog"
+    },
+    "nunovelasco-creator/M_Transmition": {
+      "status": "blocked: shared runtime review required",
+      "duplicate_ids": [],
+      "runtime_conflicts": [
+        "idrive7-renderd"
+      ]
+    },
     "nunovelasco-creator/M_Healt": {
       "status": "included_experimental",
       "components": 1,
@@ -128,7 +138,7 @@
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
       "car_vitals": "2.28.16",
-      "dtc_scanner": "2.15.15",
+      "dtc_scanner": "2.15.16",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
       "idrive7-renderd": "2.1.19",
