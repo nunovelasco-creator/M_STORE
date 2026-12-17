@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [24398af5](https://github.com/nunovelasco-creator/M_STORE/commit/24398af57010a19aad3220972e373f5657c2df22) — 2026-12-17
+- **Latest change on main:** [e4656be9](https://github.com/nunovelasco-creator/M_STORE/commit/e4656be9dfc2fb930f46672a369c196085d65664) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -44,6 +44,7 @@
 
 ### Recent changes
 
+- [e4656be9](https://github.com/nunovelasco-creator/M_STORE/commit/e4656be9dfc2fb930f46672a369c196085d65664) · 2026-12-17 — Approve exact premium icon packages after host qualification run 50078947779
 - [24398af5](https://github.com/nunovelasco-creator/M_STORE/commit/24398af57010a19aad3220972e373f5657c2df22) · 2026-12-17 — Synchronize approved premium icon releases with existing qualification gates
 - [d5145e6e](https://github.com/nunovelasco-creator/M_STORE/commit/d5145e6e3b7cee225e7ab932417f8554ca51860a) · 2026-12-17 — Sync verified public application catalogs
 - [f51828cc](https://github.com/nunovelasco-creator/M_STORE/commit/f51828cc006bc85b861d8783558e9769fce9ce9a) · 2026-12-17 — Merge pull request &#35;13 from nunovelasco-creator/candidate/oem-probe-v030
@@ -51,7 +52,6 @@
 - [e4a0a071](https://github.com/nunovelasco-creator/M_STORE/commit/e4a0a071aa1df73a8909f6f5e320010b79c07bdf) · 2026-12-17 — Merge pull request &#35;12 from nunovelasco-creator/candidate/oem-probe-v020
 - [b98820ee](https://github.com/nunovelasco-creator/M_STORE/commit/b98820ee4277baccb502ece3c1e0fb66c6683e10) · 2026-12-17 — Sync verified public application catalogs
 - [5bdaaebb](https://github.com/nunovelasco-creator/M_STORE/commit/5bdaaebbbe623f35bc36877a5bfc93ce858cc411) · 2026-12-17 — Merge pull request &#35;11 from nunovelasco-creator/candidate/oem-probe-publication
-- [23a5cbe6](https://github.com/nunovelasco-creator/M_STORE/commit/23a5cbe65524b5ddf567a6c27648dc31e3d9624c) · 2026-12-17 — Merge pull request &#35;10 from nunovelasco-creator/candidate/oem-app-manager
 
 <!-- M-DOCS:END -->
 
