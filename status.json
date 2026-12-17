@@ -139,10 +139,10 @@
     "live_data": "nunovelasco-creator/M_signals"
   },
   "oem_probe": {
-    "version": "0.2.0",
-    "source_commit": "e4a0a071aa1df73a8909f6f5e320010b79c07bdf",
-    "sha256": "9e5c0702e725516b715c211ea218d9fc376da63063bc9418bb3b756c1e426742",
-    "qualification_run": "50076316800",
+    "version": "0.3.0",
+    "source_commit": "f51828cc006bc85b861d8783558e9769fce9ce9a",
+    "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
+    "qualification_run": "50077917032",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
@@ -150,7 +150,7 @@
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
-      "car_vitals": "2.28.18",
+      "car_vitals": "2.28.19",
       "dtc_scanner": "2.15.17",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
