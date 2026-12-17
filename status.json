@@ -34,6 +34,10 @@
       "status": "included",
       "components": 1
     },
+    "nunovelasco-creator/M_WarmUp": {
+      "status": "included",
+      "components": 1
+    },
     "nunovelasco-creator/M_Healt": {
       "status": "included_experimental",
       "components": 1,
@@ -63,6 +67,7 @@
     "robertn_waze_cluster": "nunovelasco-creator/M_Cockpit-Plus",
     "redline": "nunovelasco-creator/M_STORE",
     "edrive": "nunovelasco-creator/M_eDRIVE",
+    "warmup": "nunovelasco-creator/M_WarmUp",
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
     "mgu-deploy": "pinned experimental channel",
@@ -149,6 +154,12 @@
       "waze-on-cluster": {
         "minimum": "2.9.8",
         "selected": "2.9.8"
+      }
+    },
+    "warmup": {
+      "idrive7-renderd": {
+        "minimum": "2.1.19",
+        "selected": "2.1.19"
       }
     },
     "car_vitals": {
