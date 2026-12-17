@@ -203,7 +203,8 @@ def main():
     for src in conf['sources']:
         repo=src['repo']
         # Experimental app-only pins are resolved after the existing runtime set.
-        if repo in conf.get('experimentalPinnedAppSources', {}).values():
+        if (repo in conf.get('experimentalPinnedAppSources', {}).values()
+                or repo in {r['repo'] for r in conf.get('experimentalAdditionalAppPins',{}).values()}):
             loaded.append((repo, None))
             continue
         entries=retained_components(src) if 'retainedComponents' in src else (load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo))

@@ -173,6 +173,8 @@ def main():
         catalog['components'].append(c)
     catalog['offers']=[c for c in catalog.get('offers',[]) if c['id'] not in selected]
     catalog=include_pinned_test_apps(catalog,status,previous,conf)
+    from include_qualified_apps import include_additional_apps
+    catalog=include_additional_apps(catalog,status,previous,conf)
     validate_dependencies(catalog['components'])
     validate_no_downgrade(catalog['components'],prior['components'],set(conf.get('withdrawnIds',[])))
     status['experimental_channel']={'release':URL,'components':{cid:c['version'] for cid,c in selected.items()},
