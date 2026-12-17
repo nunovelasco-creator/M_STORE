@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [f6c59403](https://github.com/nunovelasco-creator/M_STORE/commit/f6c594035a47337a2e7d3584f7777daf2c8a559f) — 2026-12-17
+- **Latest change on main:** [e71bd682](https://github.com/nunovelasco-creator/M_STORE/commit/e71bd68260c4219ec04f22bc1e4cf46989191cc3) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -41,14 +41,14 @@
 
 ### Recent changes
 
+- [e71bd682](https://github.com/nunovelasco-creator/M_STORE/commit/e71bd68260c4219ec04f22bc1e4cf46989191cc3) · 2026-12-17 — Include M&#95;Engine in central upstream review
+- [26262a76](https://github.com/nunovelasco-creator/M_STORE/commit/26262a766dd0ca4c11461d1b4519bb90c9837c8e) · 2026-12-17 — Register M&#95;Engine pending qualification without enabling distribution
+- [d3083d9b](https://github.com/nunovelasco-creator/M_STORE/commit/d3083d9b72034392ed665a5aeca9eb14b406287e) · 2026-12-17 — Register M&#95;System source and pending qualification in central catalog
 - [f6c59403](https://github.com/nunovelasco-creator/M_STORE/commit/f6c594035a47337a2e7d3584f7777daf2c8a559f) · 2026-12-17 — Register M&#95;Scanner identity while preserving verified package and source
 - [c934b69c](https://github.com/nunovelasco-creator/M_STORE/commit/c934b69c3ed7de756f6e67c0c74e4d32d5db35db) · 2026-12-17 — Sync verified public application catalogs
 - [3e483735](https://github.com/nunovelasco-creator/M_STORE/commit/3e483735576d1bfcb47eeadbdcb12560339c06ed) · 2026-12-17 — Register M&#95;System as pending independent upstream integration
 - [aae05846](https://github.com/nunovelasco-creator/M_STORE/commit/aae05846f9424f392a1e543a74f02ac3dd72342f) · 2026-12-17 — Sync verified public application catalogs
 - [6d45ec30](https://github.com/nunovelasco-creator/M_STORE/commit/6d45ec300ad4fbe68487bb58cf27a7bacf7b5200) · 2026-12-17 — Publish three owner-approved experimental app pins
-- [09e54a3d](https://github.com/nunovelasco-creator/M_STORE/commit/09e54a3d798dc31552437b8fce8d4e6519f4df7c) · 2026-12-17 — Sync verified public application catalogs
-- [259d8dc1](https://github.com/nunovelasco-creator/M_STORE/commit/259d8dc10a1d8dcff6a58f9e5c5a2ffe24a231b8) · 2026-12-17 — Refresh published source status and trigger verified central catalog sync
-- [997739cb](https://github.com/nunovelasco-creator/M_STORE/commit/997739cb068c7f02aac55d75dff7b23e4c0b445a) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
 
 <!-- M-DOCS:END -->
 
