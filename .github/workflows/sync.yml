@@ -71,6 +71,12 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
         run: python scripts/publish_oem_probe.py
+      - name: Build, test and verify disposable OEM visibility lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+        run: python scripts/publish_oem_visibility_lab.py
       - name: Include verified experimental test entries
         env:
           GITHUB_TOKEN: ${{ github.token }}
