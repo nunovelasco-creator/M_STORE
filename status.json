@@ -139,10 +139,10 @@
     "live_data": "nunovelasco-creator/M_signals"
   },
   "oem_probe": {
-    "version": "0.1.0",
-    "source_commit": "5bdaaebbbe623f35bc36877a5bfc93ce858cc411",
-    "sha256": "ecd55fa9fd04f34274672d46a7ef7f6f22eea13956818de66ea11cb4b136dd8f",
-    "qualification_run": "50074418446",
+    "version": "0.2.0",
+    "source_commit": "e4a0a071aa1df73a8909f6f5e320010b79c07bdf",
+    "sha256": "9e5c0702e725516b715c211ea218d9fc376da63063bc9418bb3b756c1e426742",
+    "qualification_run": "50076316800",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
