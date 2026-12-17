@@ -18,3 +18,11 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável a todas as aplica�
 - A automação documental não pode modificar código de aplicação, pacotes, configuração de segurança ou o catálogo; commits concorrentes devem ser rejeitados sem force-push. Não copiar dados de cofres privados para documentação pública.
 
 - Cada fork/adaptação deve ainda ter `upstream-docs.yml`: copiar automaticamente a documentação original (descrições, instruções, imagens e licença), com origem e SHA explícitos, e identificar as nossas alterações específicas no topo do README. A documentação da base aceite deve ficar distinguida das novidades upstream ainda não integradas. Preservar créditos, avisos e as instruções próprias de instalação pela M_STORE. A M_Tube mantém documentação própria.
+
+## Dependências externas — atualização contínua obrigatória
+
+- Inventariar todas as dependências diretas e transitivas das aplicações atuais e futuras, incluindo componentes auxiliares, runtimes e serviços partilhados. Registar ID, origem oficial aprovada, versão instalada/publicada, restrições de compatibilidade, SHA e hashes dos artefactos.
+- Verificar novas releases das dependências a cada 12 horas, independentemente de existirem alterações nas aplicações consumidoras. Incluir dependências da M_Tube nesta monitorização sem integrar automaticamente código externo na própria M_Tube.
+- Qualificar cada nova versão em candidato isolado: verificar proveniência, integridade, compatibilidade MGU ID7, requisitos transitivos e testes de regressão de todas as aplicações consumidoras. Não atualizar cegamente para latest nem reduzir requisitos mínimos sem revisão.
+- Publicar automaticamente dependências e aplicações compatíveis no catálogo apenas após validação aplicável, em ordem de dependências e com resolução consistente do conjunto. Preservar versões elegíveis anteriores e possibilidade de rollback; bloquear atualizações incompatíveis e reportar causa, versões, consumidores e links de execução na auditoria central.
+- Atualizar manifestos, referências do catálogo e documentação quando necessário, sem alterar funcionalidades ou personalizações locais. Não avançar referências aceites antes da qualificação; manter separadas as versões disponíveis upstream e as efetivamente distribuídas.
