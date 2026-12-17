@@ -760,8 +760,8 @@
       "repo": "nunovelasco-creator/M_Engine",
       "id": "live_adjustments",
       "title": "M_Engine",
-      "description": "Engine Config 0.9.27 baseline; M_Engine 0.9.28 candidate with approved branding and original safeguards. Source qualification and shared runtime review pending; physical MGU compatibility unverified.",
-      "status": "Pending — source package and runtime qualification required"
+      "description": "M_Engine 0.9.28 based on Engine Config 0.9.27; approved icon, original regression tests and SDK-free package validation passed; source publication workflow succeeded. Central mirror and exact runtime compatibility review pending; physical MGU compatibility unverified.",
+      "status": "Pending — published source awaiting exact runtime qualification"
     }
   ],
   "reviewedMinimumVersionExceptions": [
