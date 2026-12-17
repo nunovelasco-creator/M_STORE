@@ -57,6 +57,20 @@
       ],
       "warning": "Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer."
     },
+    "nunovelasco-creator/M_Dyno": {
+      "status": "blocked: shared runtime review required",
+      "duplicate_ids": [],
+      "runtime_conflicts": [
+        "idrive7-renderd"
+      ]
+    },
+    "nunovelasco-creator/M_Led": {
+      "status": "blocked: shared runtime review required",
+      "duplicate_ids": [],
+      "runtime_conflicts": [
+        "idrive7-renderd"
+      ]
+    },
     "nunovelasco-creator/M_Healt": {
       "status": "included_experimental",
       "components": 1,
