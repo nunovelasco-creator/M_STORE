@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [ae97d0c6](https://github.com/nunovelasco-creator/M_STORE/commit/ae97d0c653ffc644e9cb825747595eb12fb4ae05) — 2026-12-17
+- **Latest change on main:** [997739cb](https://github.com/nunovelasco-creator/M_STORE/commit/997739cb068c7f02aac55d75dff7b23e4c0b445a) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -32,7 +32,7 @@
 | mgu-inputgate | 1.2.2 | Dependency |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;Dyno | — | Pending — package qualification |
+| M&#95;Dyno | — | Pending — independent repository and validated package |
 | M&#95;signals | — | Blocked — shared runtime review required |
 | M&#95;LED | — | Registered source — package not yet in catalog |
 
@@ -40,14 +40,14 @@
 
 ### Recent changes
 
+- [997739cb](https://github.com/nunovelasco-creator/M_STORE/commit/997739cb068c7f02aac55d75dff7b23e4c0b445a) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
+- [f0d3985c](https://github.com/nunovelasco-creator/M_STORE/commit/f0d3985ccfb3dd34c9d48aa5656626a92427f20e) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
+- [51090949](https://github.com/nunovelasco-creator/M_STORE/commit/510909495d0b5cbe706069bbc85c4f82ecf42e57) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
 - [ae97d0c6](https://github.com/nunovelasco-creator/M_STORE/commit/ae97d0c653ffc644e9cb825747595eb12fb4ae05) · 2026-12-17 — Document M&#95;Dyno independent repository and qualification workflow
 - [6f0b6dbb](https://github.com/nunovelasco-creator/M_STORE/commit/6f0b6dbb77e041baa41394505ac8d38eb411dcd1) · 2026-12-17 — Include M&#95;LED in central upstream review
 - [02e00330](https://github.com/nunovelasco-creator/M_STORE/commit/02e003301c40ec757e8998ab6d3116e81ee8b942) · 2026-12-17 — Register M&#95;LED independent source and pending installation entry
 - [1a388623](https://github.com/nunovelasco-creator/M_STORE/commit/1a388623a9c763d4742f99bfbbd3b9490ae87b0a) · 2026-12-17 — Include M&#95;Dyno in central upstream conflict review
 - [1633cfcd](https://github.com/nunovelasco-creator/M_STORE/commit/1633cfcd3affaf4cbfe023e344988af2c550c702) · 2026-12-17 — Enable M&#95;Dyno independent release source after qualification
-- [52a7c3ff](https://github.com/nunovelasco-creator/M_STORE/commit/52a7c3ff2cb980b38b9285e97bccdec70983132d) · 2026-12-17 — Sync verified public application catalogs
-- [23f5a1c2](https://github.com/nunovelasco-creator/M_STORE/commit/23f5a1c2aa4d75d235eca343f8faa4d1074c505a) · 2026-12-17 — Review exact M&#95;Cluster dependency reuse of published cluster-render 2.9.11
-- [f98820e8](https://github.com/nunovelasco-creator/M_STORE/commit/f98820e8612202b9b0d7382a935eae6d97b5c6d0) · 2026-12-17 — Test exact renderer reuse, ownership preservation and rejection of unrelated conflicts
 
 <!-- M-DOCS:END -->
 
