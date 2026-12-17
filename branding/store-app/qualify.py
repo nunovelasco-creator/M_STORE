@@ -7,7 +7,12 @@ def sha(b): return hashlib.sha256(b).hexdigest()
 def git(repo,*args): return subprocess.check_output(['git','-C',str(repo),*args],text=True).strip()
 def overlay(repo):
     assert git(repo,'rev-parse','HEAD')==P['commit']
-    assert not git(repo,'status','--porcelain','--untracked-files=no')
+    # Upstream's own build regenerates the renderer client at this pinned SHA.
+    generated='apps/robertn_store/lib/mgu_render_client.js'
+    changed=git(repo,'diff','--name-only').splitlines()
+    assert set(changed)<= {generated},changed
+    if generated in changed:
+        assert (repo/generated).read_bytes()==(repo/'native/mgu-render/js/mgu_render_client.js').read_bytes()
     icon=(ROOT/P['iconSource']).read_bytes()
     assert sha(icon)==P['iconSha256']
     assert len(icon)<=128*1024 and icon[:8]==b'\x89PNG\r\n\x1a\n'
@@ -17,7 +22,11 @@ def overlay(repo):
     app=json.loads((repo/'apps/robertn_store/mgu-app.json').read_text())
     assert (app['id'],app['version'])==(P['technicalId'],P['version'])
     shutil.copyfile(ROOT/P['iconSource'],target)
-    assert git(repo,'diff','--name-only')==P['iconTarget']
+    generated='apps/robertn_store/lib/mgu_render_client.js'
+    changed=set(git(repo,'diff','--name-only').splitlines())
+    assert P['iconTarget'] in changed and changed<={P['iconTarget'],generated},changed
+    if generated in changed:
+        assert (repo/generated).read_bytes()==(repo/'native/mgu-render/js/mgu_render_client.js').read_bytes()
 def inventory(path):
     result={}
     with tarfile.open(path,'r:gz') as t:
@@ -31,7 +40,11 @@ def compare(before,after,repo,out):
     assert set(a)==set(b)
     assert [k for k in sorted(a) if a[k]!=b[k]]==[rel]
     assert b[rel][1]==P['iconSha256'] and a[rel][0]==b[rel][0]
-    assert git(repo,'diff','--name-only')==P['iconTarget']
+    generated='apps/robertn_store/lib/mgu_render_client.js'
+    changed=set(git(repo,'diff','--name-only').splitlines())
+    assert P['iconTarget'] in changed and changed<={P['iconTarget'],generated},changed
+    if generated in changed:
+        assert (repo/generated).read_bytes()==(repo/'native/mgu-render/js/mgu_render_client.js').read_bytes()
     out.write_text(json.dumps({'upstream':P['commit'],'version':P['version'],'id':P['technicalId'],'changedArchiveMembers':[rel],'unchangedArchiveMembers':len(a)-1,'iconSha256':P['iconSha256'],'sourceArchiveSha256':sha(after.read_bytes()),'physicalMguValidated':False,'publicationApproved':False},indent=2)+'\n')
     print('PASS: all source archive members except the approved launcher PNG are byte-identical.')
 if __name__=='__main__':
