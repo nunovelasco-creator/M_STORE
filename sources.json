@@ -886,5 +886,39 @@
       "qualificationRun": 50083414973,
       "qualificationCommit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f"
     }
+  },
+  "ownerPhysicalApprovals": {
+    "car_vitals": {
+      "version": "2.28.19",
+      "sha256": "af51b619c1e897803623a5ad76e5d80dab4b5751e3eec06c05be5788de2f5207"
+    },
+    "dtc_scanner": {
+      "version": "2.15.18",
+      "sha256": "8ebf68135718b560e6947185ba9604819677fd44883a7b9c705f1a71cfffaeea"
+    },
+    "dyno": {
+      "version": "1.7.4",
+      "sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4"
+    },
+    "ambient_config": {
+      "version": "2.8.18",
+      "sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85"
+    },
+    "live_data": {
+      "version": "1.2.22",
+      "sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a"
+    },
+    "zf8hp": {
+      "version": "1.5.23",
+      "sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a"
+    },
+    "live_adjustments": {
+      "version": "0.9.29",
+      "sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0"
+    },
+    "sys_monitor": {
+      "version": "1.0.11",
+      "sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426"
+    }
   }
 }
