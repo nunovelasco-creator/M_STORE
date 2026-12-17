@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [6a434be2](https://github.com/nunovelasco-creator/M_STORE/commit/6a434be2ba4378547d78abffac2c0dd105f1b3ee) — 2026-12-17
+- **Última alteração na main:** [f5a7e800](https://github.com/nunovelasco-creator/M_STORE/commit/f5a7e800c84fa69831e8bdf1febdb59ed6a7f8c9) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -30,19 +30,21 @@
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 | M&#95;WarmUp | — | Preparing release package |
+| M&#95;Service | — | Pending — independent repository and validated package |
+| M&#95;Dyno | — | Pending — independent repository and validated package |
 
 [Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Histórico recente / Recent changes
 
+- [f5a7e800](https://github.com/nunovelasco-creator/M_STORE/commit/f5a7e800c84fa69831e8bdf1febdb59ed6a7f8c9) · 2026-12-17 — Register M&#95;WarmUp verified release source in central catalog
+- [41f23d20](https://github.com/nunovelasco-creator/M_STORE/commit/41f23d20a04769c23b3ee4e798e36023a370870d) · 2026-12-17 — Sync verified public application catalogs
 - [6a434be2](https://github.com/nunovelasco-creator/M_STORE/commit/6a434be2ba4378547d78abffac2c0dd105f1b3ee) · 2026-12-17 — Document M&#95;Dyno upstream baseline and pending integration
 - [aa4212f4](https://github.com/nunovelasco-creator/M_STORE/commit/aa4212f4ed2112fa7d4f59d8144b58e34107901a) · 2026-12-17 — Register M&#95;Dyno pending independent repository and verified package
 - [92f57d01](https://github.com/nunovelasco-creator/M_STORE/commit/92f57d019205d5fe0c71586758df43caf00c4233) · 2026-12-17 — Document M&#95;Service upstream baseline and pending integration
 - [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) · 2026-12-17 — Register M&#95;Service pending independent repository and verified package
 - [a1f6c2ee](https://github.com/nunovelasco-creator/M_STORE/commit/a1f6c2eea0fde73736c34370e08ee332ed172d11) · 2026-12-17 — Sync verified public application catalogs
 - [4ee8b212](https://github.com/nunovelasco-creator/M_STORE/commit/4ee8b21283533220f77dd1c8b1bec1001bb1ed8c) · 2026-12-17 — Register M&#95;WarmUp as pending independent app without installable artifact
-- [771d07f2](https://github.com/nunovelasco-creator/M_STORE/commit/771d07f22778ff10138b57af74e91ff36e0435cd) · 2026-12-17 — docs: document sole approved M&#95;Tube Alpha 3 baseline and current store catalog
-- [3444f68e](https://github.com/nunovelasco-creator/M_STORE/commit/3444f68e589aa19f93f43eb52b14035b5e435de7) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
