@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [ff97da44](https://github.com/nunovelasco-creator/M_STORE/commit/ff97da440c64aa29a7990496978894dfa9351b8c) — 2026-12-17
+- **Latest change on main:** [25b38715](https://github.com/nunovelasco-creator/M_STORE/commit/25b387158062584c1ead1d531a724db79e115a15) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [25b38715](https://github.com/nunovelasco-creator/M_STORE/commit/25b387158062584c1ead1d531a724db79e115a15) · 2026-12-17 — Permit only exact owner-approved Redline 2.1.33 prerelease with pinned asset digests
 - [ff97da44](https://github.com/nunovelasco-creator/M_STORE/commit/ff97da440c64aa29a7990496978894dfa9351b8c) · 2026-12-17 — Distribute owner-approved M&#95;Redline 2.1.33 lossless HUD experiment via verified catalog
 - [7f258a16](https://github.com/nunovelasco-creator/M_STORE/commit/7f258a16a88a586657e70cd32c8e9e352df5db66) · 2026-12-17 — Sync verified public application catalogs
 - [f4eb3e70](https://github.com/nunovelasco-creator/M_STORE/commit/f4eb3e70cd9f83136be4002e484045c16fd41095) · 2026-12-17 — Sync verified public application catalogs
@@ -52,7 +53,6 @@
 - [b4cf2ca8](https://github.com/nunovelasco-creator/M_STORE/commit/b4cf2ca8c6965ffa191bf57568fb75e68039851c) · 2026-12-17 — Sync verified public application catalogs
 - [1fe4778f](https://github.com/nunovelasco-creator/M_STORE/commit/1fe4778fc5763310ca846ac29d2e43d3e2bf1df9) · 2026-12-17 — Merge pull request &#35;16 from nunovelasco-creator/candidate/oem-lab-042-pack-fix
 - [f113048d](https://github.com/nunovelasco-creator/M_STORE/commit/f113048d17dfcb466c847fca09fda7a21fa00106) · 2026-12-17 — Regression-test M&#95;HEALT G31 app-only upgrade and synchronize verified catalog
-- [2e775424](https://github.com/nunovelasco-creator/M_STORE/commit/2e77542470159fcc771af3e37da2857166e6c407) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
