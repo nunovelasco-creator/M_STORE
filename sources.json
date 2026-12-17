@@ -2,7 +2,109 @@
   "sources": [
     {
       "repo": "nunovelasco-creator/M_Tube",
-      "required": true
+      "required": true,
+      "retainedComponents": [
+        {
+          "id": "m-tube-player",
+          "version": "1.2.0",
+          "sha256": "fe7acaf30263cb26130ee3e8bb55327e14db0585d42b7d6f35575231aa37a077",
+          "entry": {
+            "id": "m-tube-player",
+            "kind": "tool",
+            "title": "M_Tube Player",
+            "description": "Shared adaptive Player 1.2. Host and target ABI build validated; physical MGU qualification pending.",
+            "version": "1.2.0",
+            "mguHmi": [
+              "ID7"
+            ],
+            "uninstallable": true,
+            "requires": {
+              "mgu-python": "1.0.3"
+            },
+            "artifact": {
+              "name": "m-tube-player@1.2.0.tgz",
+              "size": 21446815,
+              "sha256": "fe7acaf30263cb26130ee3e8bb55327e14db0585d42b7d6f35575231aa37a077",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/m-tube-player%401.2.0.tgz"
+            },
+            "optional": true
+          }
+        },
+        {
+          "id": "m-tube-sabr-player",
+          "version": "1.0.0",
+          "sha256": "e7c148afde31d8fa4483d53b914993327d2f4ac0fb759a34aa1db3fbac2ef3e7",
+          "entry": {
+            "id": "m-tube-sabr-player",
+            "kind": "tool",
+            "title": "M_Tube SABR Player 1.0",
+            "description": "Dedicated TubeHaus playback controller; optional experimental SABR transport. Requires Player 1.2.0.",
+            "version": "1.0.0",
+            "mguHmi": [
+              "ID7"
+            ],
+            "uninstallable": true,
+            "requires": {
+              "m-tube-player": "1.2.0"
+            },
+            "artifact": {
+              "name": "m-tube-sabr-player@1.0.0.tgz",
+              "size": 16687,
+              "sha256": "e7c148afde31d8fa4483d53b914993327d2f4ac0fb759a34aa1db3fbac2ef3e7",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/m-tube-sabr-player%401.0.0.tgz"
+            },
+            "optional": true
+          }
+        },
+        {
+          "id": "m_tube_v2",
+          "version": "2.0.3",
+          "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
+          "entry": {
+            "id": "m_tube_v2",
+            "kind": "app",
+            "title": "M_Tube V2.0 Alpha 3",
+            "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
+            "version": "2.0.3",
+            "mguHmi": [
+              "ID7"
+            ],
+            "uninstallable": true,
+            "requires": {
+              "idrive7-renderd": "2.1.19",
+              "mgu-python": "1.0.3",
+              "cluster-render": "0.8.24",
+              "m-tube-player": "1.2.0",
+              "m-tube-sabr-player": "1.0.0"
+            },
+            "artifact": {
+              "name": "m_tube_v2@2.0.3.tgz",
+              "size": 1723834,
+              "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/m_tube_v2%402.0.3.tgz"
+            },
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/icon-3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6.png",
+            "iconSha256": "3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6",
+            "optional": true,
+            "texts": {
+              "pt": {
+                "title": "M_Tube V2.0 Alpha 3",
+                "description": "Versão experimental Alpha 3. Instalação independente e opcional. Testar apenas com o BMW estacionado."
+              },
+              "en": {
+                "title": "M_Tube V2.0 Alpha 3",
+                "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending."
+              }
+            }
+          }
+        }
+      ],
+      "withdrawnIds": [
+        "m_tube",
+        "m_tube_g",
+        "m_tube_pcm",
+        "m_tube_v2_g"
+      ]
     },
     {
       "repo": "nunovelasco-creator/M_Vision-AI-",
@@ -592,12 +694,16 @@
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
     }
   ],
-  "lastManualSyncRequest": "M_Redline 2.1.30: sync Ramp G80 hybrid readout fix",
+  "lastManualSyncRequest": "Owner-approved stable reference: M_Tube V2.0 Alpha 3 (2.0.3) standard only; freeze verified binaries and withdraw other variants",
   "experimentalAppSources": {
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
   },
   "withdrawnIds": [
-    "id7_cockpit_plus"
+    "id7_cockpit_plus",
+    "m_tube",
+    "m_tube_g",
+    "m_tube_pcm",
+    "m_tube_v2_g"
   ]
 }
