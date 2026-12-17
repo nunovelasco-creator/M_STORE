@@ -625,8 +625,8 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
-      "catalogTag": "m-redline-2.1.26",
-      "sourceCommit": "5472b791f2b18d9bc9c38fc104301a12f31db47e",
+      "catalogTag": "m-redline-2.1.33",
+      "sourceCommit": "d33efee81bffa992eb12c994ad2feb9313ce7e73",
       "preferredRepo": "nunovelasco-creator/M_Redline"
     },
     {
@@ -696,7 +696,7 @@
       "repo": "nunovelasco-creator/M_STORE",
       "id": "redline",
       "title": "M_Redline",
-      "description": "Redline 2.1.26 experimental: original UI, adaptive HUD pacing and background diagnostics; package pending."
+      "description": "Redline 2.1.33 experimental: pixel-exact HUD delta transport, reversible Classic mode and foreground/background metrics; physical validation pending."
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
