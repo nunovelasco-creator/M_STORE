@@ -181,6 +181,19 @@ def main():
         'physical_validation':'pending'}
     status['resolved_dependencies']={c['id']:{dep:{'minimum':v,'selected':next(x['version'] for x in catalog['components'] if x['id']==dep)}
         for dep,v in c.get('requires',{}).items()} for c in catalog['components'] if c.get('requires')}
+    # Physical acceptance applies only to the exact owner-tested binary.
+    for entry in catalog['components']:
+        cid=entry['id']
+        approval=conf.get('ownerPhysicalApprovals',{}).get(cid)
+        if entry['kind']!='app' or approval!={'version':entry['version'],'sha256':entry['artifact']['sha256']}:
+            continue
+        repo=status['component_sources'][cid]
+        record=status['sources'][repo]
+        record['status']='included'
+        record['physical_validation']='owner_confirmed'
+        record['physical_validation_date']='2026-12-17'
+        entry['description']=entry.get('description','').replace(' | Experimental: parked MGU validation pending.','').replace(' | Candidate only: functional MGU runtime validation pending.','')
+        status['experimental_channel']['components'].pop(cid,None)
     p.write_text(json.dumps(catalog,indent=2,ensure_ascii=False)+'\n')
     status_path.write_text(json.dumps(status,indent=2,ensure_ascii=False)+'\n')
 
