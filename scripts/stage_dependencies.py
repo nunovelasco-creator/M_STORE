@@ -9,7 +9,13 @@ def main():
     catalog = json.loads(Path('catalog.json').read_text())
     conf = json.loads(Path('sources.json').read_text())
     records = conf.get('qualifiedDependencyArtifacts', [])
-    approvals = {(r['repo'], r['id'], r['version'], r['sha256']) for r in records}
+    # A configuration record is not proof of consumer compatibility.
+    # Until trusted workflow artifacts are verified against the complete
+    # consumer graph, refuse all dependency promotions rather than treating
+    # manually supplied hashes or run IDs as qualification.
+    if records:
+        raise ValueError('Dependency promotion blocked: trusted consumer evidence verification not implemented')
+    approvals = set()
     candidates = []
     for repo in sorted({r['repo'] for r in records}):
         for entry in load_source(repo) or []:
