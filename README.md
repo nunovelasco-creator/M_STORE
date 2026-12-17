@@ -18,11 +18,7 @@
 | M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependência |
 | Maps on cluster | 2.9.8 | Dependência |
 | M&#95;edrive | 2.11.28 | Disponível no catálogo |
-| M&#95;Tube V1.7.3 | 1.7.3 | Disponível no catálogo |
-| M&#95;Tube V1.7.3 G | 1.7.3 | Disponível no catálogo |
-| M&#95;Tube V1.6.11 PCM | 1.6.11 | Disponível no catálogo |
 | M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Disponível no catálogo |
-| M&#95;Tube V2.0G Alpha 3 | 2.0.3 | Disponível no catálogo |
 | M&#95;Redline | 2.1.30 | Disponível no catálogo |
 | Maps on cluster | 0.7.1 | Disponível no catálogo |
 | M&#95;HEALT | 2.28.16 | Disponível no catálogo |
@@ -57,9 +53,21 @@ https://raw.githubusercontent.com/nunovelasco-creator/M_STORE/main/catalog.json
 
 O endereço só fica disponível depois da primeira sincronização bem-sucedida. Em Actions → Synchronize M_STORE → Run workflow, selecionar main. O workflow também está configurado para correr a cada seis horas e após alterações às fontes/scripts.
 
+## M_Tube — versão estável de referência
+
+**M_Tube V2.0 Alpha 3 (2.0.3)** é a única edição aprovada para distribuição na M_STORE desde 17 de dezembro de 2026, por decisão do proprietário.
+
+- ID de instalação: `m_tube_v2` (BMW MGU ID7).
+- Dependências próprias preservadas: M_Tube Player 1.2.0 e M_Tube SABR Player 1.0.
+- V1.7.3, V1.7.3 G, V1.6.11 PCM e V2.0G Alpha 3 retiradas do catálogo; o código e o histórico de releases permanecem preservados no repositório de origem.
+- A versão e o SHA256 dos pacotes aprovados estão fixados em [sources.json](sources.json). As sincronizações automáticas não devem reintroduzir as variantes retiradas nem substituir esta baseline sem aprovação expressa do proprietário.
+- A designação de referência estável reflete a aprovação do proprietário; não equivale a uma certificação geral de compatibilidade física. Testar com o veículo parado.
+
+[Repositório M_Tube](https://github.com/nunovelasco-creator/M_Tube) · [Catálogo de instalação](catalog.json)
+
 ## Fontes
 
-- M_Tube: catálogo público de releases (obrigatório).
+- [M_Tube](https://github.com/nunovelasco-creator/M_Tube): distribuição fixada na edição V2.0 Alpha 3 (2.0.3) standard, com os pacotes e dependências verificados e fixados em `sources.json`.
 - M_Vision AI: incluída quando publicar o seu catálogo de releases.
 - M_Cockpit Plus: incluída quando publicar o seu catálogo e passar a revisão de conflitos de dependências.
 - M_Hub é um gestor para Windows; não é incluído como app MGU.
