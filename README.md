@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [98cb2cca](https://github.com/nunovelasco-creator/M_STORE/commit/98cb2cca43d8883fabaaab40452fe3065a3b43e1) — 2026-12-16
+- **Última alteração na main:** [129af762](https://github.com/nunovelasco-creator/M_STORE/commit/129af762ff79ecc4ba44516204d30945fdc3f1b8) — 2026-12-16
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -23,7 +23,7 @@
 | M&#95;Tube V1.6.11 PCM | 1.6.11 | Disponível no catálogo |
 | M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Disponível no catálogo |
 | M&#95;Tube V2.0G Alpha 3 | 2.0.3 | Disponível no catálogo |
-| M&#95;Redline | 2.1.27 | Disponível no catálogo |
+| M&#95;Redline | 2.1.28 | Disponível no catálogo |
 | Maps on cluster | 0.7.1 | Disponível no catálogo |
 | M&#95;HEALT | 2.28.16 | Disponível no catálogo |
 | M&#95;FaultScanner | 2.15.15 | Disponível no catálogo |
@@ -38,6 +38,7 @@
 
 ### Histórico recente / Recent changes
 
+- [129af762](https://github.com/nunovelasco-creator/M_STORE/commit/129af762ff79ecc4ba44516204d30945fdc3f1b8) · 2026-12-16 — Sync verified public application catalogs
 - [98cb2cca](https://github.com/nunovelasco-creator/M_STORE/commit/98cb2cca43d8883fabaaab40452fe3065a3b43e1) · 2026-12-16 — Request central catalog synchronization for M&#95;Redline 2.1.28
 - [9dc2ef02](https://github.com/nunovelasco-creator/M_STORE/commit/9dc2ef023c12ce1349be4145cc388ecbf60e63c3) · 2026-12-16 — Sync verified public application catalogs
 - [6c75824b](https://github.com/nunovelasco-creator/M_STORE/commit/6c75824b68421cc45de4dfe8025984fd0babc3e4) · 2026-12-16 — Fix verified catalog consistency and explicit app withdrawal
@@ -45,7 +46,6 @@
 - [c60ae7fb](https://github.com/nunovelasco-creator/M_STORE/commit/c60ae7fb4c2db6f708e5a8daecabdd43dd5e275c) · 2026-12-16 — Sync verified public application catalogs
 - [75f3ca11](https://github.com/nunovelasco-creator/M_STORE/commit/75f3ca113827c047bbb465f3d8ecfa38e8c0201a) · 2026-12-16 — Use CI authentication for experimental catalog verification
 - [a056a587](https://github.com/nunovelasco-creator/M_STORE/commit/a056a5873f9621971e55aea8477fffb047f9c875) · 2026-12-16 — Sync M&#95;Redline 2.1.27 launcher icon
-- [b132aa3c](https://github.com/nunovelasco-creator/M_STORE/commit/b132aa3caed307a0f9cd3a1a0f74bc85ac7e4f86) · 2026-12-16 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
