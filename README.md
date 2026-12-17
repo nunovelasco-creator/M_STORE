@@ -68,7 +68,7 @@ Alternatively use the GitHub Releases source `nunovelasco-creator/M_STORE` and i
 | [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | Alpha 3 standard only |
 | [M_Redline](https://github.com/nunovelasco-creator/M_Redline) | Redline / HUD tachometer | Catalog |
 | [M_eDRIVE](https://github.com/nunovelasco-creator/M_eDRIVE) | eDrive / electric range and battery | Catalog |
-| [M_FaultScanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner | Experimental |
+| [M_Scanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner (formerly M_FaultScanner) | Experimental; rebrand enters catalog after package qualification |
 | [M_HEALT](https://github.com/nunovelasco-creator/M_Healt) | M Vitals | Experimental |
 | [M_WarmUp](https://github.com/nunovelasco-creator/M_WarmUp) | Warm-Up | Catalog |
 | [M_Service](https://github.com/nunovelasco-creator/M_Service) | Service / CBS | Catalog |
@@ -99,7 +99,7 @@ Upstream checks run on a 12-hour policy cadence. Only compatible and qualified c
 
 M_STORE mirrors eligible published packages and icons into snapshot releases after checking metadata and asset hashes. Failed synchronization retains the previous eligible catalog. Offers without eligible packages are not installable. Duplicate IDs and unresolved shared-runtime conflicts block publication; the newest dependency is not automatically assumed compatible. The dependency qualification mechanism is subject to its own development and verification; the policy is not proof of completed qualification.
 
-M_Cockpit Plus remains withdrawn, although explicitly retained helper components and Maps on cluster remain in the catalog. The selected shared `cluster-render` version is 2.9.11; catalog-level minimum-version exceptions do not prove physical runtime coexistence. Do not install competing versions of the renderer. M_HEALT and M_FaultScanner are experimental; see [sync status](status.json) for their runtime contract. M_signals is blocked by `idrive7-renderd` review. Do not bypass these restrictions. Test with the vehicle stationary.
+M_Cockpit Plus remains withdrawn, although explicitly retained helper components and Maps on cluster remain in the catalog. The selected shared `cluster-render` version is 2.9.11; catalog-level minimum-version exceptions do not prove physical runtime coexistence. Do not install competing versions of the renderer. M_HEALT and M_Scanner (formerly M_FaultScanner) are experimental; see [sync status](status.json) for their runtime contract. M_signals is blocked by `idrive7-renderd` review. Do not bypass these restrictions. Test with the vehicle stationary.
 
 ## Original app references
 

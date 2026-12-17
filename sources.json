@@ -695,8 +695,8 @@
     {
       "repo": "nunovelasco-creator/M_FaultScanner",
       "id": "dtc_scanner",
-      "title": "M_FaultScanner",
-      "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending."
+      "title": "M_Scanner",
+      "description": "M_Scanner (formerly M_FaultScanner); experimental. Qualified release required."
     },
     {
       "repo": "nunovelasco-creator/M_Healt",
