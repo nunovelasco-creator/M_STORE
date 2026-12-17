@@ -11,7 +11,7 @@
         "name": "cluster-render@2.9.11.tgz",
         "size": 1153723,
         "sha256": "38d21955b0dad6ad9daf4886944c196bb3e4e8b514b5627d8176325cc154e9d9",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/cluster-render%402.9.11.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/cluster-render%402.9.11.tgz"
       },
       "requires": {
         "mgu-deploy": "0.4.0"
@@ -173,7 +173,7 @@
         "name": "cockpit-fullview@1.1.0.tgz",
         "size": 4645,
         "sha256": "3768b04cd8ac7523d4b0484647f90d7f8fb876ba75fa44f3f6f597dbe50e95d9",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/cockpit-fullview%401.1.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/cockpit-fullview%401.1.0.tgz"
       },
       "uninstallable": true,
       "mguHmi": [
@@ -197,7 +197,7 @@
         "name": "m-tube-player@1.2.0.tgz",
         "size": 21446815,
         "sha256": "fe7acaf30263cb26130ee3e8bb55327e14db0585d42b7d6f35575231aa37a077",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/m-tube-player%401.2.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/m-tube-player%401.2.0.tgz"
       },
       "optional": true
     },
@@ -218,7 +218,7 @@
         "name": "m-tube-sabr-player@1.0.0.tgz",
         "size": 16687,
         "sha256": "e7c148afde31d8fa4483d53b914993327d2f4ac0fb759a34aa1db3fbac2ef3e7",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/m-tube-sabr-player%401.0.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/m-tube-sabr-player%401.0.0.tgz"
       },
       "optional": true
     },
@@ -232,7 +232,7 @@
         "name": "waze-on-cluster@2.9.8.tgz",
         "size": 4193851,
         "sha256": "db91e34b6c174deb0d6b421a475909a99299bdea0200554f809142cfc2496073",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/waze-on-cluster%402.9.8.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/waze-on-cluster%402.9.8.tgz"
       },
       "requires": {
         "mgu-deploy": "0.8.35",
@@ -378,12 +378,12 @@
       "kind": "app",
       "title": "M_Cluster",
       "description": "Redraws the instrument cluster: GT3 race dash, M-style, M view, Vector (with a music panel), Sport, Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles) or Ribbon (with holiday editions), with shift lights, boost, temps, tyres, a G-meter and a 0-60 timer | Reuses existing cluster-render 2.9.11. Physical coexistence unverified; use Off to restore BMW cluster; test parked.",
-      "version": "0.19.13",
+      "version": "0.19.14",
       "artifact": {
-        "name": "cluster_themes@0.19.13.tgz",
-        "size": 2409288,
-        "sha256": "fa50c96b7c329ec6433c8ee6d9d0d0139ec54d8f6bdc7238c5c378f1486c098e",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/cluster_themes%400.19.13.tgz"
+        "name": "cluster_themes@0.19.14.tgz",
+        "size": 2457672,
+        "sha256": "ceab4dc4acb946632215b10a7c8a923b88b496415abf846ab42533fbf8626ffc",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/cluster_themes%400.19.14.tgz"
       },
       "requires": {
         "cluster-render": "2.9.11"
@@ -392,14 +392,14 @@
         "ID7"
       ],
       "uninstallable": true,
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-6a7cb653c91e80cd2093af6021200e9afb64e946689865e47eecf0ae4d6ee807.png",
-      "iconSha256": "6a7cb653c91e80cd2093af6021200e9afb64e946689865e47eecf0ae4d6ee807"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-218ec0a1b5546d84239d8fcf9eb8b6706286775d73554c12d963221e9b798ca6.png",
+      "iconSha256": "218ec0a1b5546d84239d8fcf9eb8b6706286775d73554c12d963221e9b798ca6"
     },
     {
       "id": "edrive",
       "kind": "app",
       "title": "M_edrive",
-      "version": "2.11.29",
+      "version": "2.11.30",
       "description": "Real electric range (plug-in hybrids and fully electric cars such as the iX3), live battery power, cells and climate power, HV battery health (SOH) and energy, last charge, charge log, the 12 V battery (charge, voltage, what it does, regen, history) and a home-screen widget; on a 48 V mild hybrid its 48 V battery and DC/DC converter | HV SOC/SOH display offsets. Experimental; test parked.",
       "author": "cauliflowermossgrape and contributors; M_edrive adaptation by nunovelasco-creator",
       "requires": {
@@ -417,20 +417,20 @@
         }
       },
       "artifact": {
-        "name": "edrive@2.11.29.tgz",
-        "size": 1391513,
-        "sha256": "594b2d2cb8f6694e7d1c28f0ea680e5e6beec96aa1b2b17610c511b88431872c",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/edrive%402.11.29.tgz"
+        "name": "edrive@2.11.30.tgz",
+        "size": 1545502,
+        "sha256": "1575548da1e275f0cdf324e9d5d168ef067ce520931151526b2377867d06570c",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/edrive%402.11.30.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-3559909167d58ca222c9db3cfad2932f073f1a8380f16d2687eb98b6a469d914.png",
-      "iconSha256": "3559909167d58ca222c9db3cfad2932f073f1a8380f16d2687eb98b6a469d914"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-b4263839753255df7d1455b42a4f59a4c8c7538168a05dd7e761540670cc828f.png",
+      "iconSha256": "b4263839753255df7d1455b42a4f59a4c8c7538168a05dd7e761540670cc828f"
     },
     {
       "id": "m_tube_v2",
       "kind": "app",
       "title": "M_Tube V2.0 Alpha 3",
       "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
-      "version": "2.0.3",
+      "version": "2.0.4",
       "mguHmi": [
         "ID7"
       ],
@@ -443,13 +443,13 @@
         "m-tube-sabr-player": "1.0.0"
       },
       "artifact": {
-        "name": "m_tube_v2@2.0.3.tgz",
-        "size": 1723834,
-        "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/m_tube_v2%402.0.3.tgz"
+        "name": "m_tube_v2@2.0.4.tgz",
+        "size": 1803619,
+        "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/m_tube_v2%402.0.4.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6.png",
-      "iconSha256": "3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-42f669ff13d24de6ddfa685e431c5442c6c212e98697245d1213d7a816e42142.png",
+      "iconSha256": "42f669ff13d24de6ddfa685e431c5442c6c212e98697245d1213d7a816e42142",
       "optional": true,
       "texts": {
         "pt": {
@@ -466,7 +466,7 @@
       "id": "redline",
       "kind": "app",
       "title": "M_Redline",
-      "version": "2.1.33",
+      "version": "2.1.34",
       "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental: lossless HUD delta transport, selectable Classic mode; physical MGU validation pending. Test parked.",
       "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
       "requires": {
@@ -484,13 +484,13 @@
         }
       },
       "artifact": {
-        "name": "redline@2.1.33.tgz",
-        "size": 1546624,
-        "sha256": "704547586aa501d7f422b630a471e94f5a395714245f4ba7dfaae05dd37467d6",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/redline%402.1.33.tgz"
+        "name": "redline@2.1.34.tgz",
+        "size": 1643325,
+        "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/redline%402.1.34.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-ba0cdeeea562bd9718de0ac2b69b69a88207be6f7d605ca54ab807323403a0ec.png",
-      "iconSha256": "ba0cdeeea562bd9718de0ac2b69b69a88207be6f7d605ca54ab807323403a0ec"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-cf0941103f1d3c613159c0ec95a961267917e2759e8596eb321b8f5c6e1c095d.png",
+      "iconSha256": "cf0941103f1d3c613159c0ec95a961267917e2759e8596eb321b8f5c6e1c095d"
     },
     {
       "id": "robertn_waze_cluster",
@@ -502,7 +502,7 @@
         "name": "robertn_waze_cluster@0.7.1.tgz",
         "size": 110505,
         "sha256": "aa6109349fd8666bcb2913b83d503858b5bd8000f47b6c97e64a214ae9e3b417",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/robertn_waze_cluster%400.7.1.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/robertn_waze_cluster%400.7.1.tgz"
       },
       "build": "unit",
       "requires": {
@@ -642,14 +642,14 @@
           "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
         }
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087.png",
       "iconSha256": "d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087"
     },
     {
       "id": "service",
       "kind": "app",
       "title": "M_Service",
-      "version": "1.7.12",
+      "version": "1.7.13",
       "description": "Service requirements from the instrument cluster: oil, brakes, brake fluid, vehicle check, inspection - distance, date, details; brake fluid and vehicle check reset; your own intervals, wheels, the 12 V battery, refuels, parts and milestones | M_Service branding. Experimental; test parked.",
       "author": "cauliflowermossgrape and contributors; M_Service adaptation by nunovelasco-creator",
       "requires": {
@@ -666,19 +666,19 @@
         }
       },
       "artifact": {
-        "name": "service@1.7.12.tgz",
-        "size": 1357445,
-        "sha256": "ae6db9e8ddd0019a5a2b7277599aa0a83ff94d9422db02801d2c10aa3f76271e",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/service%401.7.12.tgz"
+        "name": "service@1.7.13.tgz",
+        "size": 1456374,
+        "sha256": "aa006905301dd7cd8f736a87de8ee846ccecf3bcf711373a4b98c50c15f9b005",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/service%401.7.13.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-e48afcc98fb9fbdc30577f3c3458329c2253633d5688b46338a347ef26599876.png",
-      "iconSha256": "e48afcc98fb9fbdc30577f3c3458329c2253633d5688b46338a347ef26599876"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-7a6805a97033871d4cf1d4dd6e7aba65f6ed4864d10ad281f70bff7a6aefdf29.png",
+      "iconSha256": "7a6805a97033871d4cf1d4dd6e7aba65f6ed4864d10ad281f70bff7a6aefdf29"
     },
     {
       "id": "warmup",
       "kind": "app",
       "title": "M_WarmUp",
-      "version": "1.12.15",
+      "version": "1.12.16",
       "description": "Oil and coolant warm-up calculator (time to ready), ready for harder driving, safe rev limit, turbo cool-down, a cold start counter, and each drive summed up, compared and before / after a change | M_STORE branding; physical MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_WarmUp adaptation by nunovelasco-creator",
       "requires": {
@@ -695,13 +695,13 @@
         }
       },
       "artifact": {
-        "name": "warmup@1.12.15.tgz",
-        "size": 1323449,
-        "sha256": "e3bbede5edfdb9c27870524ff0eac1cff7f7fa4177a4c644c45c35c594ab0ee2",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/warmup%401.12.15.tgz"
+        "name": "warmup@1.12.16.tgz",
+        "size": 1522570,
+        "sha256": "8c5f52dd67ff9aa434bad07347a06462a393f00831159cac96870d0fb18022c0",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/warmup%401.12.16.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-6edfed2f76e5e3c06e0c58341772ae31fa28a90c6e94795e520c5e146425236b.png",
-      "iconSha256": "6edfed2f76e5e3c06e0c58341772ae31fa28a90c6e94795e520c5e146425236b"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-e4c885491b538df15d6be9dfc75bcb459052e1b8fc2d0bb6e74c2084cec2f194.png",
+      "iconSha256": "e4c885491b538df15d6be9dfc75bcb459052e1b8fc2d0bb6e74c2084cec2f194"
     },
     {
       "id": "m-oem-probe",
@@ -721,7 +721,7 @@
         "name": "m-oem-probe@0.3.0.tgz",
         "size": 3642,
         "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/m-oem-probe%400.3.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/m-oem-probe%400.3.0.tgz"
       }
     },
     {
@@ -743,16 +743,16 @@
         "name": "m_oem_visibility_lab@0.4.2.tgz",
         "size": 10435,
         "sha256": "e5217dc0754437f5774920fc2b4a1c60fb3528284642017faad6b791449e6c19",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/m_oem_visibility_lab%400.4.2.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/m_oem_visibility_lab%400.4.2.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838.png",
       "iconSha256": "9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838"
     },
     {
       "id": "car_vitals",
       "kind": "app",
       "title": "M_HEALT",
-      "version": "2.28.21",
+      "version": "2.28.22",
       "description": "Live engine, thermal, intake / fuel / ignition, tyre and chassis gauges | M_HEALT branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_HEALT adaptation by nunovelasco-creator",
       "requires": {
@@ -771,20 +771,20 @@
         }
       },
       "artifact": {
-        "name": "car_vitals@2.28.21.tgz",
-        "size": 1588335,
-        "sha256": "68ee3c323aa1852c316dc4601dd7f1165a0125911c61ed979d5e5b8dc8ccce6c",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/car_vitals%402.28.21.tgz"
+        "name": "car_vitals@2.28.22.tgz",
+        "size": 1649380,
+        "sha256": "1d01a9db99fbfc45600556ed417b268d00ba65c906aff6aa78435666a50c0c46",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/car_vitals%402.28.22.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-7fb0cc84c84e3f9dd19771247ce210d3534914f9762381e5e8ccabce701807ef.png",
-      "iconSha256": "7fb0cc84c84e3f9dd19771247ce210d3534914f9762381e5e8ccabce701807ef"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-e8cfa03f8fa12645d24fc53074d440e2f644e05a6550f371f2249184e9931482.png",
+      "iconSha256": "e8cfa03f8fa12645d24fc53074d440e2f644e05a6550f371f2249184e9931482"
     },
     {
       "id": "dtc_scanner",
       "kind": "app",
       "title": "M_Scanner",
-      "version": "2.15.18",
-      "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Results and counters show active or pending faults and respect local exclusions. Experimental; test parked.",
+      "version": "2.15.19",
+      "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Results and counters show active or pending faults and respect local exclusions. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_Scanner adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -802,13 +802,13 @@
         }
       },
       "artifact": {
-        "name": "dtc_scanner@2.15.18.tgz",
-        "size": 4780390,
-        "sha256": "8ebf68135718b560e6947185ba9604819677fd44883a7b9c705f1a71cfffaeea",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/dtc_scanner%402.15.18.tgz"
+        "name": "dtc_scanner@2.15.19.tgz",
+        "size": 4846725,
+        "sha256": "55bd3f97a51376ef0dd1346115f00271e2420474aaecf31b498f44d35f9abf1d",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/dtc_scanner%402.15.19.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-7c0f5e7f6d89778a41f266c0ff4fab5900cc10dd9bd267ad383e8752cae75029.png",
-      "iconSha256": "7c0f5e7f6d89778a41f266c0ff4fab5900cc10dd9bd267ad383e8752cae75029"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-6d7dabc6173a028e204054dff5d671be6feacb3059a5ddbcecd54c011e42bc80.png",
+      "iconSha256": "6d7dabc6173a028e204054dff5d671be6feacb3059a5ddbcecd54c011e42bc80"
     },
     {
       "id": "mgu-deploy",
@@ -817,7 +817,7 @@
       "title": "mgu-deploy",
       "artifact": {
         "name": "mgu-deploy@0.8.47.tgz",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/mgu-deploy%400.8.47.tgz",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/mgu-deploy%400.8.47.tgz",
         "sha256": "94cce696a2a5fc1971d9e420e44bc67cd91e04c36db7adc34391dbf2d53cfd82",
         "size": 230598
       },
@@ -833,7 +833,7 @@
       "title": "mgu-python",
       "artifact": {
         "name": "mgu-python@1.0.3.tgz",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/mgu-python%401.0.3.tgz",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/mgu-python%401.0.3.tgz",
         "sha256": "98ce27bcee265ba6846446ad7867193fbdc9e0447195dbf22bcfaabf7e2f2533",
         "size": 14441404
       },
@@ -857,7 +857,7 @@
         "name": "idrive7-renderd@2.1.19.tgz",
         "sha256": "df45c615bd171bb11c6645219da8ab4d279f0a325f1b97f271dc31a59cd80aa6",
         "size": 94253,
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/idrive7-renderd%402.1.19.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/idrive7-renderd%402.1.19.tgz"
       },
       "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
     },
@@ -874,7 +874,7 @@
         "name": "mgu-inputgate@1.2.2.tgz",
         "sha256": "9a0d04a90740ee5b57a8082920c26c6a3be99b2f593db5fd8b391f4d192dcc89",
         "size": 8667,
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/mgu-inputgate%401.2.2.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/mgu-inputgate%401.2.2.tgz"
       },
       "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
     },
@@ -882,8 +882,8 @@
       "id": "dyno",
       "kind": "app",
       "title": "M_Dyno",
-      "version": "1.7.4",
-      "description": "Power and torque curves from a full-throttle pull, saved and compared | M_Dyno branding. Experimental; acceleration testing in a controlled environment.",
+      "version": "1.7.5",
+      "description": "Power and torque curves from a full-throttle pull, saved and compared | M_Dyno branding. Experimental; acceleration testing in a controlled environment. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_Dyno adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.15"
@@ -899,20 +899,20 @@
         }
       },
       "artifact": {
-        "name": "dyno@1.7.4.tgz",
-        "size": 1317969,
-        "sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/dyno%401.7.4.tgz"
+        "name": "dyno@1.7.5.tgz",
+        "size": 1394715,
+        "sha256": "4c2a7826e8d862983446fe5640434a6f008743d55baf73a689020d2494a40184",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/dyno%401.7.5.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-78775ee0071990f622e6305c24ce7b9546e3e240b8121989465549154e420dcb.png",
-      "iconSha256": "78775ee0071990f622e6305c24ce7b9546e3e240b8121989465549154e420dcb"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-21275bf1f34472038d741ff97e88865c2b124ed4e1dcf7eaa0879d47b9763401.png",
+      "iconSha256": "21275bf1f34472038d741ff97e88865c2b124ed4e1dcf7eaa0879d47b9763401"
     },
     {
       "id": "ambient_config",
       "kind": "app",
       "title": "M_LED",
-      "version": "2.8.18",
-      "description": "Any colour on the ambient light, animations, and a look for each driving mode | M_LED branding. Experimental; test parked.",
+      "version": "2.8.19",
+      "description": "Any colour on the ambient light, animations, and a look for each driving mode | M_LED branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_LED adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -929,20 +929,20 @@
         }
       },
       "artifact": {
-        "name": "ambient_config@2.8.18.tgz",
-        "size": 1367504,
-        "sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/ambient_config%402.8.18.tgz"
+        "name": "ambient_config@2.8.19.tgz",
+        "size": 1410560,
+        "sha256": "1b7301474fe8fdb786b11271b3b22e8c979d180d77de29d9c8150cf613b75cd5",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/ambient_config%402.8.19.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-6d59cf2b1db94a44ee41edaf0140cc934913218aa839ab53040c1951920b22bf.png",
-      "iconSha256": "6d59cf2b1db94a44ee41edaf0140cc934913218aa839ab53040c1951920b22bf"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-33cb24b50e09a69393c58f7c9433af982dc33765d8e621962088678a35cf9b62.png",
+      "iconSha256": "33cb24b50e09a69393c58f7c9433af982dc33765d8e621962088678a35cf9b62"
     },
     {
       "id": "live_data",
       "kind": "app",
       "title": "M_signals",
-      "version": "1.2.22",
-      "description": "Read-only live values from the car and its control units, a trip computer with fuel cost, and gauge screens of your own, one of them as the home-screen widget | M_signals branding. Experimental; test parked.",
+      "version": "1.2.23",
+      "description": "Read-only live values from the car and its control units, a trip computer with fuel cost, and gauge screens of your own, one of them as the home-screen widget | M_signals branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_signals adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -959,20 +959,20 @@
         }
       },
       "artifact": {
-        "name": "live_data@1.2.22.tgz",
-        "size": 1435810,
-        "sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/live_data%401.2.22.tgz"
+        "name": "live_data@1.2.23.tgz",
+        "size": 1554084,
+        "sha256": "29c1137211851646739f7e4b58d8b9078a4cd5297788c5e6261a11642164d5d8",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/live_data%401.2.23.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-570f953466fbd0005bd366219c2077b8ee98aaca12451d05678da15eb897878d.png",
-      "iconSha256": "570f953466fbd0005bd366219c2077b8ee98aaca12451d05678da15eb897878d"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-a3e1a93a161053b905cea1ba980a6ae5eca87168c118e7052f52bf79a6d72177.png",
+      "iconSha256": "a3e1a93a161053b905cea1ba980a6ae5eca87168c118e7052f52bf79a6d72177"
     },
     {
       "id": "zf8hp",
       "kind": "app",
       "title": "M_Transmition",
-      "version": "1.5.23",
-      "description": "Transmission Config, experimental ZF 8HP monitor: live data, clutch fill adaptations, shift maps and temperature history | M_Transmition branding. Experimental; test parked.",
+      "version": "1.5.24",
+      "description": "Transmission Config, experimental ZF 8HP monitor: live data, clutch fill adaptations, shift maps and temperature history | M_Transmition branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_Transmition adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -989,20 +989,20 @@
         }
       },
       "artifact": {
-        "name": "zf8hp@1.5.23.tgz",
-        "size": 1323550,
-        "sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/zf8hp%401.5.23.tgz"
+        "name": "zf8hp@1.5.24.tgz",
+        "size": 1385317,
+        "sha256": "6d64022187de29c29db497721078d8904fd825f3851f04f6ec83084f5208a643",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/zf8hp%401.5.24.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-b2399d50bcc153be7009b6399c9a6a1552ef53dc4eebc21902af60826567192a.png",
-      "iconSha256": "b2399d50bcc153be7009b6399c9a6a1552ef53dc4eebc21902af60826567192a"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-8adf758388c4e24447e350bc3cb0deae9a1d6725a3c6b028db092ad8795b6d44.png",
+      "iconSha256": "8adf758388c4e24447e350bc3cb0deae9a1d6725a3c6b028db092ad8795b6d44"
     },
     {
       "id": "live_adjustments",
       "kind": "app",
       "title": "M_Engine",
-      "version": "0.9.29",
-      "description": "Engine Config for BMW MGU ID7. Exhaust Flap: OEM, OPEN and CLOSE over the car's own diagnostic link, or following the driving mode (Sport open, Eco Pro closed); held against the DME's timeout, Close handed back above a set engine speed. With BM3 or MHD picked in Settings: engine map switching, burbles, ASD and Max Cooling. Experimental: xDrive off until the ignition cycle (DSC LMV_FUNKTION), behind its own setting | M_Engine branding. Experimental; test parked.",
+      "version": "0.9.30",
+      "description": "Engine Config for BMW MGU ID7. Exhaust Flap: OEM, OPEN and CLOSE over the car's own diagnostic link, or following the driving mode (Sport open, Eco Pro closed); held against the DME's timeout, Close handed back above a set engine speed. With BM3 or MHD picked in Settings: engine map switching, burbles, ASD and Max Cooling. Experimental: xDrive off until the ignition cycle (DSC LMV_FUNKTION), behind its own setting | M_Engine branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
       "author": "cauliflowermossgrape and contributors; M_Engine adaptation by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.18",
@@ -1019,20 +1019,20 @@
         }
       },
       "artifact": {
-        "name": "live_adjustments@0.9.29.tgz",
-        "size": 1519451,
-        "sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/live_adjustments%400.9.29.tgz"
+        "name": "live_adjustments@0.9.30.tgz",
+        "size": 1611262,
+        "sha256": "017f943e6fe1b7ada5bf46677601c12ea3a72527d66bbe47b24e6336422e99d9",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/live_adjustments%400.9.30.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-83cf75605d8f7d13fa63005d363b12805478ff7015e4026afe146d922359cf1f.png",
-      "iconSha256": "83cf75605d8f7d13fa63005d363b12805478ff7015e4026afe146d922359cf1f"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-7f1e3cb440d50bac1a6021ac392d19a5703da264606b6439cc812b1570a94df5.png",
+      "iconSha256": "7f1e3cb440d50bac1a6021ac392d19a5703da264606b6439cc812b1570a94df5"
     },
     {
       "id": "sys_monitor",
       "kind": "app",
       "title": "M_System",
-      "description": "What uses the head unit's memory and processor: free RAM, a live history, and every app and program with the memory it takes. Read only.",
-      "version": "1.0.11",
+      "description": "What uses the head unit's memory and processor: free RAM, a live history, and every app and program with the memory it takes. Read only. | Experimental: parked MGU validation pending.",
+      "version": "1.0.12",
       "mguHmi": [
         "ID7"
       ],
@@ -1042,13 +1042,13 @@
       },
       "uninstallable": true,
       "artifact": {
-        "name": "sys_monitor@1.0.11.tgz",
-        "size": 731376,
-        "sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/sys_monitor%401.0.11.tgz"
+        "name": "sys_monitor@1.0.12.tgz",
+        "size": 806322,
+        "sha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/sys_monitor%401.0.12.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-1ad6bac0c8f3962eecac/icon-98fd7a3e4812e1c637cc38d15a99910aa6d0f62d7d234fa3ddbad791ef6a220e.png",
-      "iconSha256": "98fd7a3e4812e1c637cc38d15a99910aa6d0f62d7d234fa3ddbad791ef6a220e"
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-2d9f5144aa70d549966f/icon-aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd.png",
+      "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd"
     }
   ],
   "offers": [
