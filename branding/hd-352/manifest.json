@@ -1,0 +1,127 @@
+{
+  "schema": 1,
+  "status": "candidate; not installed or published",
+  "format": "RGBA PNG",
+  "canvas": [
+    352,
+    352
+  ],
+  "minTransparentMargin": 36,
+  "maxAssetBytes": 131072,
+  "source": "Owner-approved artwork, extracted directly from original grid; resampling cannot add genuine native detail",
+  "physicalHmiValidation": "pending",
+  "assets": [
+    {
+      "name": "M_Cluster",
+      "file": "M_Cluster.png",
+      "gitBlobSha": "42ec51e964bd797bd254155111b25dad84e49510",
+      "targetRepository": "nunovelasco-creator/M_Cluster",
+      "candidateTargetPath": "apps/cluster_themes/icon.png"
+    },
+    {
+      "name": "M_Cockpit-Plus",
+      "file": "M_Cockpit-Plus.png",
+      "gitBlobSha": "48f31adfd1d3defe84eac72e1ba402eebfb714de",
+      "targetRepository": "nunovelasco-creator/M_Cockpit-Plus",
+      "candidateTargetPath": "apps/id7_cockpit_plus/icon.png"
+    },
+    {
+      "name": "M_Dyno",
+      "file": "M_Dyno.png",
+      "gitBlobSha": "0ad448b0d8af749cfa6ddedfea2ed8aff6c3b394",
+      "targetRepository": "nunovelasco-creator/M_Dyno",
+      "candidateTargetPath": "apps/dyno/icon.png"
+    },
+    {
+      "name": "M_Engine",
+      "file": "M_Engine.png",
+      "gitBlobSha": "86f9ce40cf45703511e1c2935bab5c907305c953",
+      "targetRepository": "nunovelasco-creator/M_Engine",
+      "candidateTargetPath": "apps/live_adjustments/icon.png"
+    },
+    {
+      "name": "M_Healt",
+      "file": "M_Healt.png",
+      "gitBlobSha": "5d0a0190be86352db9cd8fc5b2b3f2313520fa7b",
+      "targetRepository": "nunovelasco-creator/M_Healt",
+      "candidateTargetPath": "apps/car_vitals/icon.png"
+    },
+    {
+      "name": "M_LED",
+      "file": "M_LED.png",
+      "gitBlobSha": "d59bcb5388c43990f5661dcd40ebf5a34c0fc65f",
+      "targetRepository": "nunovelasco-creator/M_Led",
+      "candidateTargetPath": "apps/ambient_config/icon.png"
+    },
+    {
+      "name": "M_Redline",
+      "file": "M_Redline.png",
+      "gitBlobSha": "b4479d40343f2f1b24124ddeffec83e6ee7798fe",
+      "targetRepository": "nunovelasco-creator/M_Redline",
+      "candidateTargetPath": "apps/redline/icon.png"
+    },
+    {
+      "name": "M_STORE",
+      "file": "M_STORE.png",
+      "gitBlobSha": "31661c46acc991040f6e43584a7915b0e45f3057",
+      "targetRepository": "nunovelasco-creator/M_STORE",
+      "candidateTargetPath": "branding/icon.png"
+    },
+    {
+      "name": "M_Scanner",
+      "file": "M_Scanner.png",
+      "gitBlobSha": "1c23bf47ee973785250272d547e258b131465c7f",
+      "targetRepository": "nunovelasco-creator/M_FaultScanner",
+      "candidateTargetPath": "overlay/m_scanner.png"
+    },
+    {
+      "name": "M_Service",
+      "file": "M_Service.png",
+      "gitBlobSha": "84b18aa671ac2c564dc32d00da7ca9398c733380",
+      "targetRepository": "nunovelasco-creator/M_Service",
+      "candidateTargetPath": "apps/service/icon.png"
+    },
+    {
+      "name": "M_System",
+      "file": "M_System.png",
+      "gitBlobSha": "769216da9e39e8e1b80cfdc0beebe8eebd21ff97",
+      "targetRepository": "nunovelasco-creator/M_System",
+      "candidateTargetPath": "apps/sys_monitor/icon.png"
+    },
+    {
+      "name": "M_Transmition",
+      "file": "M_Transmition.png",
+      "gitBlobSha": "8db7d6c0bdfb3b4671208b86a8e448aa2dfd720e",
+      "targetRepository": "nunovelasco-creator/M_Transmition",
+      "candidateTargetPath": "apps/zf8hp/icon.png"
+    },
+    {
+      "name": "M_Tube",
+      "file": "M_Tube.png",
+      "gitBlobSha": "e33f85025e90420588f7e5c8263d41768a629845",
+      "targetRepository": "nunovelasco-creator/M_Tube",
+      "candidateTargetPath": "apps/m_tube/icon.png"
+    },
+    {
+      "name": "M_WarmUp",
+      "file": "M_WarmUp.png",
+      "gitBlobSha": "1e1fc7af85f9aded0e8fb87c7b2778b8f8813514",
+      "targetRepository": "nunovelasco-creator/M_WarmUp",
+      "candidateTargetPath": "apps/warmup/icon.png"
+    },
+    {
+      "name": "M_eDrive",
+      "file": "M_eDrive.png",
+      "gitBlobSha": "7eb41b22536fa878b083202e68e53ee972198adf",
+      "targetRepository": "nunovelasco-creator/M_eDRIVE",
+      "candidateTargetPath": "apps/edrive/icon.png"
+    },
+    {
+      "name": "M_signals",
+      "file": "M_signals.png",
+      "gitBlobSha": "a10aa137c802ec8b88b46cc5b8e4d51dfa9c019f",
+      "targetRepository": "nunovelasco-creator/M_signals",
+      "candidateTargetPath": "apps/live_data/icon.png"
+    }
+  ]
+}
