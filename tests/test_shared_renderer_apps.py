@@ -6,7 +6,7 @@ sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
 from qualify_shared_renderer_apps import CANDIDATES,RUNTIMES,stage
 
 def component(cid,kind,ver,digest,requires):
-    return {'id':cid,'kind':kind,'version':ver,'artifact':{'sha256':digest},'requires':requires,'mguHmi':['ID7']}
+    return {'id':cid,'kind':kind,'version':ver,'artifact':{'sha256':digest},'requires':copy.deepcopy(requires),'mguHmi':['ID7']}
 
 class SharedRendererTests(unittest.TestCase):
     def setUp(self):
