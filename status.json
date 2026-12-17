@@ -69,9 +69,9 @@
         "idrive7-renderd": "2.1.15"
       },
       "physical_validation": "pending",
-      "qualification_run": 50068022257,
-      "qualification_commit": "9d254a3fb51d5c3db36b5da8439801d75be7e2a0",
-      "pinned_sha256": "840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494"
+      "qualification_run": 50071426312,
+      "qualification_commit": "c0284cb4a9c8f26a053094ce0e9287a0700f994b",
+      "pinned_sha256": "eeed4a896e3bf495a78ec5c6abe53ec574612b69f875794eaac678c9f3604f0a"
     },
     "nunovelasco-creator/M_Led": {
       "status": "included_experimental",
@@ -140,8 +140,8 @@
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
-      "car_vitals": "2.28.17",
-      "dtc_scanner": "2.15.16",
+      "car_vitals": "2.28.18",
+      "dtc_scanner": "2.15.17",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
       "idrive7-renderd": "2.1.19",
