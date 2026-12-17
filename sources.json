@@ -679,6 +679,13 @@
       "id": "car_vitals",
       "title": "M_HEALT",
       "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending."
+    },
+    {
+      "repo": "nunovelasco-creator/M_WarmUp",
+      "id": "warmup",
+      "title": "M_WarmUp",
+      "description": "Engine oil and coolant warm-up, gearbox oil temperature, estimated time to ready, cold RPM guidance, turbo cool-down and drive summaries. Independent M_STORE adaptation pending.",
+      "status": "Pending — independent repository and validated package"
     }
   ],
   "reviewedMinimumVersionExceptions": [

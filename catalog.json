@@ -774,6 +774,16 @@
         "ID7"
       ],
       "status": "Withdrawn — V2.0 validation pending"
+    },
+    {
+      "id": "warmup",
+      "kind": "app",
+      "title": "M_WarmUp",
+      "description": "Engine oil and coolant warm-up, gearbox oil temperature, estimated time to ready, cold RPM guidance, turbo cool-down and drive summaries. Independent M_STORE adaptation pending.",
+      "mguHmi": [
+        "ID7"
+      ],
+      "status": "Pending — independent repository and validated package"
     }
   ]
 }

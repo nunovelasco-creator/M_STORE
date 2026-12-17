@@ -27,6 +27,7 @@
 | mgu-python | 1.0.3 | Dependência |
 | idrive7-renderd | 2.1.19 | Dependência |
 | mgu-inputgate | 1.2.2 | Dependência |
+| M&#95;WarmUp | — | Pending — independent repository and validated package |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 
@@ -85,3 +86,7 @@ The Releases source `nunovelasco-creator/M_STORE` now receives a floating `catal
 ## M_Redline
 
 The sync workflow builds the SDK-free M_Redline 2.1.26 package from pinned [source](https://github.com/nunovelasco-creator/M_Redline/tree/5472b791f2b18d9bc9c38fc104301a12f31db47e), publishes a dedicated package release, verifies asset hashes and mirrors it into the central catalog. It retains the original `redline` identity; do not install both Redline sources together. The catalog matches the existing `idrive7-renderd` minimum 2.1.19; no renderer is bundled or modified. Physical HUD behavior is experimental and must be tested parked.
+
+## M_WarmUp — integração pendente
+
+Aplicação de origem: [Warm-Up / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/warmup), licença MIT. Versão de referência observada: **1.12.13**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/warmup) (ainda não aceite para distribuição). ID original `warmup`; requisito declarado `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal M_STORE inicialmente ID7. A versão independente deve preservar funcionalidades, histórico e créditos e aplicar a política upstream, incluindo testes, documentação e verificação de coexistência do runtime. O repositório independente `nunovelasco-creator/M_WarmUp` ainda não existe; não há pacote M_STORE instalável. Não adicionar o upstream integral como fonte de instalação.
