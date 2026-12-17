@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [997739cb](https://github.com/nunovelasco-creator/M_STORE/commit/997739cb068c7f02aac55d75dff7b23e4c0b445a) — 2026-12-17
+- **Latest change on main:** [259d8dc1](https://github.com/nunovelasco-creator/M_STORE/commit/259d8dc10a1d8dcff6a58f9e5c5a2ffe24a231b8) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -40,6 +40,7 @@
 
 ### Recent changes
 
+- [259d8dc1](https://github.com/nunovelasco-creator/M_STORE/commit/259d8dc10a1d8dcff6a58f9e5c5a2ffe24a231b8) · 2026-12-17 — Refresh published source status and trigger verified central catalog sync
 - [997739cb](https://github.com/nunovelasco-creator/M_STORE/commit/997739cb068c7f02aac55d75dff7b23e4c0b445a) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
 - [f0d3985c](https://github.com/nunovelasco-creator/M_STORE/commit/f0d3985ccfb3dd34c9d48aa5656626a92427f20e) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
 - [51090949](https://github.com/nunovelasco-creator/M_STORE/commit/510909495d0b5cbe706069bbc85c4f82ecf42e57) · 2026-12-17 — docs: enforce English-only documentation and accurate catalog status
@@ -47,7 +48,6 @@
 - [6f0b6dbb](https://github.com/nunovelasco-creator/M_STORE/commit/6f0b6dbb77e041baa41394505ac8d38eb411dcd1) · 2026-12-17 — Include M&#95;LED in central upstream review
 - [02e00330](https://github.com/nunovelasco-creator/M_STORE/commit/02e003301c40ec757e8998ab6d3116e81ee8b942) · 2026-12-17 — Register M&#95;LED independent source and pending installation entry
 - [1a388623](https://github.com/nunovelasco-creator/M_STORE/commit/1a388623a9c763d4742f99bfbbd3b9490ae87b0a) · 2026-12-17 — Include M&#95;Dyno in central upstream conflict review
-- [1633cfcd](https://github.com/nunovelasco-creator/M_STORE/commit/1633cfcd3affaf4cbfe023e344988af2c550c702) · 2026-12-17 — Enable M&#95;Dyno independent release source after qualification
 
 <!-- M-DOCS:END -->
 
