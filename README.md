@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [8a6e12ef](https://github.com/nunovelasco-creator/M_STORE/commit/8a6e12ef29bf34fb501c83d66b8f3722f82acb57) — 2026-12-17
+- **Última alteração na main:** [16c5e91b](https://github.com/nunovelasco-creator/M_STORE/commit/16c5e91beaf674b106e795a83fa559dc1f539adc) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -21,6 +21,7 @@
 | M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Disponível no catálogo |
 | M&#95;Redline | 2.1.30 | Disponível no catálogo |
 | Maps on cluster | 0.7.1 | Disponível no catálogo |
+| M&#95;Service | 1.7.11 | Disponível no catálogo |
 | M&#95;WarmUp | 1.12.14 | Disponível no catálogo |
 | M&#95;HEALT | 2.28.16 | Disponível no catálogo |
 | M&#95;FaultScanner | 2.15.15 | Disponível no catálogo |
@@ -30,22 +31,22 @@
 | mgu-inputgate | 1.2.2 | Dependência |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;Service | — | Pending — published source awaiting verified store mirror |
 | M&#95;Dyno | — | Pending — independent repository and validated package |
 | M&#95;Cluster Themes | — | Pending — independent repository and validated package |
+| M&#95;signals | — | Pending — automated qualification and verified store mirror |
 
 [Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Histórico recente / Recent changes
 
+- [16c5e91b](https://github.com/nunovelasco-creator/M_STORE/commit/16c5e91beaf674b106e795a83fa559dc1f539adc) · 2026-12-17 — Register M&#95;Cluster independent repository as verified-catalog source
+- [7a0b0fce](https://github.com/nunovelasco-creator/M_STORE/commit/7a0b0fce116ee0983f734ee196cc5d33e89d9e73) · 2026-12-17 — Sync verified public application catalogs
 - [8a6e12ef](https://github.com/nunovelasco-creator/M_STORE/commit/8a6e12ef29bf34fb501c83d66b8f3722f82acb57) · 2026-12-17 — Register M&#95;signals source, pending catalog entry and upstream audit
 - [e8e38533](https://github.com/nunovelasco-creator/M_STORE/commit/e8e3853306d00d41ae71dc0e7b7446aa94c90327) · 2026-12-17 — Policy: require continuous qualified dependency updates
 - [b6ac456e](https://github.com/nunovelasco-creator/M_STORE/commit/b6ac456e260f1314efb83110ea504e047cd2e0f5) · 2026-12-17 — Sync verified public application catalogs
 - [09257018](https://github.com/nunovelasco-creator/M_STORE/commit/09257018a88df108d376ef4ca03cf6f4b21ec73d) · 2026-12-17 — Synchronize published M&#95;Service 1.7.10 verified release
 - [74767a5c](https://github.com/nunovelasco-creator/M_STORE/commit/74767a5c9b4db507b1c212cb73d58e959469204a) · 2026-12-17 — Document imported M&#95;Service baseline and qualified release pipeline
 - [63d3f5ee](https://github.com/nunovelasco-creator/M_STORE/commit/63d3f5ee1e0349dda0f490e2a34a0cd8285562b4) · 2026-12-17 — Add M&#95;Service independent catalog source; retain pending status until verified release
-- [6871af6c](https://github.com/nunovelasco-creator/M_STORE/commit/6871af6c3af0b96f842cea8e75cedc738600ff19) · 2026-12-17 — Sync verified public application catalogs
-- [612ed9d1](https://github.com/nunovelasco-creator/M_STORE/commit/612ed9d1bb19941cde1a49b8376e9afdadfee187) · 2026-12-17 — Document M&#95;Cluster Themes upstream baseline and pending integration
 
 <!-- M-DOCS:END -->
 
