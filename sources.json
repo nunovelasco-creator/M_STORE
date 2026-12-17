@@ -632,6 +632,10 @@
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_WarmUp",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -684,8 +688,7 @@
       "repo": "nunovelasco-creator/M_WarmUp",
       "id": "warmup",
       "title": "M_WarmUp",
-      "description": "Engine oil and coolant warm-up, gearbox oil temperature, estimated time to ready, cold RPM guidance, turbo cool-down and drive summaries. Independent M_STORE adaptation pending.",
-      "status": "Pending — independent repository and validated package"
+      "description": "Original Warm-Up source with M_WarmUp branding; verified package pending."
     },
     {
       "repo": "nunovelasco-creator/M_Service",
