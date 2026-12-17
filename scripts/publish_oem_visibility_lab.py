@@ -6,42 +6,33 @@ import hashlib
 import io
 import json
 import os
-import struct
 import subprocess
 import tarfile
 import tempfile
 import uuid
-import zlib
 from pathlib import Path
 from sync_catalog import api, verify_asset, read_url
 
 ROOT=Path(__file__).resolve().parents[1]
 REPO='nunovelasco-creator/M_STORE'
 CID='m_oem_visibility_lab'
-VERSION='0.4.0'
-TAG='m-oem-visibility-lab-0.4.0'
+VERSION='0.4.1'
+TAG='m-oem-visibility-lab-'+VERSION
 NAME=CID+'@'+VERSION+'.tgz'
 SRC=ROOT/'tools/oem_visibility_lab'
 def uid(s):
     return str(uuid.uuid5(uuid.NAMESPACE_URL,'https://github.com/'+REPO+'/'+CID+'/'+s))
 def digest(b):
     return hashlib.sha256(b).hexdigest()
+ICON_SHA='9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838'
+ICON_NAME='m_oem.png'
 def png(private):
-    # Original, simple contrasting icons, with identical dimensions.
-    def chunk(t,b):
-        return struct.pack('>I',len(b))+t+b+struct.pack('>I',zlib.crc32(t+b)&0xffffffff)
-    rows=[]
-    for y in range(140):
-        row=bytearray()
-        for x in range(140):
-            ring=46**2 <= (x-70)**2+(y-70)**2 <= 55**2
-            eye=((x-70)/33)**2+((y-70)/17)**2<=1
-            pupil=(x-70)**2+(y-70)**2<=8**2
-            slash=private and abs(x-y)<=4 and 25<x<115
-            rgb=(245,247,250) if slash or (eye and not pupil) else (219,90,67) if private and ring else (69,163,245) if ring else (16,26,40)
-            row.extend(rgb)
-        rows.append(b'\x00'+row)
-    return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',140,140,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
+    # Both disposable entries use the approved M_OEM launcher artwork.
+    # Their distinct UUIDs, names, text IDs, and private flags remain unchanged.
+    image=(SRC/'icon.png').read_bytes()
+    assert digest(image)==ICON_SHA and image.startswith(b'\x89PNG\r\n\x1a\n')
+    assert image[16:24]==b'\x00\x00\x00\x8c\x00\x00\x00\x8c'
+    return image
 def files():
     ep=[]
     for private in (False,True):
@@ -87,6 +78,7 @@ def pack():
     assert [e['private'] for e in ep]==[False,True] and ep[0]['uuid']!=ep[1]['uuid']
     ignored={'name','uuid','textId','icon','private'}
     assert {k:v for k,v in ep[0].items() if k not in ignored}=={k:v for k,v in ep[1].items() if k not in ignored}
+    assert all(digest(data['package/rhmiData/variantGroups/Common/images/'+k+'.png'])==ICON_SHA for k in ('public','private'))
     assert not any('node_modules' in n for n in data)
     return result
 def gh(*args):
@@ -103,11 +95,19 @@ def main():
     if any(x['id']==CID for x in data['components']): raise ValueError('Unexpected stable duplicate')
     previous=json.loads(Path(os.environ['M_STORE_PREVIOUS_CATALOG']).read_text())
     old=next((x for x in previous['components'] if x['id']==CID),None)
-    if old and (old['version']!=VERSION or old['artifact']['sha256']!=sha): raise ValueError('Immutable release mismatch')
+    if old:
+        # Permit only the exact previously distributed immutable 0.4.0 -> 0.4.1 transition.
+        if old['version']=='0.4.0':
+            assert old['artifact']['sha256']=='28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053'
+        elif old['version']!=VERSION or old['artifact']['sha256']!=sha:
+            raise ValueError('Immutable release mismatch')
+        if old['version']==VERSION:
+            assert old.get('iconSha256')==ICON_SHA
     with tempfile.TemporaryDirectory() as td:
         file=Path(td)/NAME;file.write_bytes(blob)
+        art=Path(td)/ICON_NAME;art.write_bytes(png(False))
         if subprocess.run(['gh','release','view',TAG,'--repo',REPO],capture_output=True).returncode:
-            gh('release','create',TAG,'--target',os.environ['GITHUB_SHA'],'--title','M_OEM Visibility Lab 0.4.0','--notes','Optional experimental ID7 source package. Public/private tile comparison; no OEM writes. Physical validation pending.','--latest=false')
+            gh('release','create',TAG,'--target',os.environ['GITHUB_SHA'],'--title','M_OEM Visibility Lab '+VERSION,'--notes','Optional experimental ID7 source package. Public/private tile comparison; no OEM writes. Physical validation pending.','--latest=false')
         release=api(REPO+'/releases/tags/'+TAG)
         if release.get('draft') or release.get('prerelease'): raise ValueError('Release not published')
         a=next((a for a in release['assets'] if a['name']==NAME),None)
@@ -116,7 +116,14 @@ def main():
             a=next(a for a in api(REPO+'/releases/tags/'+TAG)['assets'] if a['name']==NAME)
         verify_asset(a,sha,len(blob))
         if read_url(a['browser_download_url'],1024*1024)!=blob: raise ValueError('Published bytes mismatch')
-    data['components'].append({'id':CID,'kind':'app','title':'M_OEM Visibility Lab','description':'Experimental ID7 public/private tile test. No OEM writes. Test parked; donor SDK linked on unit.','version':VERSION,'mguHmi':['ID7'],'optional':True,'uninstallable':True,'build':'unit','requires':{'mgu-deploy':'0.8.47'},'artifact':{'name':NAME,'size':len(blob),'sha256':sha,'url':a['browser_download_url']}})
+        release=api(REPO+'/releases/tags/'+TAG)
+        icon=next((x for x in release['assets'] if x['name']==ICON_NAME),None)
+        if icon is None:
+            gh('release','upload',TAG,str(art))
+            icon=next(x for x in api(REPO+'/releases/tags/'+TAG)['assets'] if x['name']==ICON_NAME)
+        verify_asset(icon,ICON_SHA,art.stat().st_size)
+        assert read_url(icon['browser_download_url'],128*1024)==art.read_bytes()
+    data['components'].append({'id':CID,'kind':'app','title':'M_OEM Visibility Lab','description':'Experimental ID7 public/private tile test. No OEM writes. Test parked; donor SDK linked on unit.','version':VERSION,'mguHmi':['ID7'],'optional':True,'uninstallable':True,'build':'unit','requires':{'mgu-deploy':'0.8.47'},'artifact':{'name':NAME,'size':len(blob),'sha256':sha,'url':a['browser_download_url']},'icon':icon['browser_download_url'],'iconSha256':ICON_SHA})
     data['offers']=[x for x in data.get('offers',[]) if x['id']!=CID]
     status['component_sources'][CID]=REPO
     status['oem_visibility_lab']={'version':VERSION,'source_commit':os.environ['GITHUB_SHA'],'sha256':sha,'qualification_run':os.environ['GITHUB_RUN_ID'],'host_tests':'passed','physical_validation':'pending'}
