@@ -698,8 +698,8 @@
       "repo": "nunovelasco-creator/M_Service",
       "id": "service",
       "title": "M_Service",
-      "description": "BMW CBS maintenance, custom intervals, engine diagnostics, wheels, 12 V battery, refuels, parts and milestones. M_Service 1.7.10 branding on upstream 1.7.9; validated package pending.",
-      "status": "Pending — first verified release"
+      "description": "M_Service 1.7.10; original regression, branding and package tests passed. Source release published, awaiting verified central mirror. Physical MGU validation pending.",
+      "status": "Pending — published source awaiting verified store mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Dyno",
