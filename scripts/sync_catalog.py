@@ -144,7 +144,11 @@ def merge_sources(sources, shared, reviewed=()):
         for k in conflicts:
             if any(rule.get('source')==repo and rule.get('runtime')==k
                    and set(rule.get('existing',[]))==left[k] and set(rule.get('incoming',[]))==right[k]
-                   and any(c['id']==k and c['kind']=='tool' and c['version']==max(right[k],key=version_tuple) for c in entries)
+                   and (any(c['id']==k and c['kind']=='tool' and c['version']==max(right[k],key=version_tuple) for c in entries)
+                        or (rule.get('reuseExistingTool') is True
+                            and all(c['id']!=k for c in entries)
+                            and k in result and result[k]['kind']=='tool'
+                            and right[k]=={result[k]['version']}))
                    for rule in reviewed):
                 allowed.append(k)
         conflicts=[k for k in conflicts if k not in allowed]
@@ -159,6 +163,8 @@ def merge_sources(sources, shared, reviewed=()):
             statuses[repo]['reviewed_minimum_version_exceptions']=allowed
             statuses[repo]['warning']='Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer.'
             for entry in entries:
+                if entry['id']=='cluster_themes':
+                    entry['description']=entry.get('description','')+' | Reuses existing cluster-render 2.9.11. Physical coexistence unverified; use Off to restore BMW cluster; test parked.'
                 if entry['id']=='id7_cockpit_plus':
                     entry['description']=entry.get('description','')+' | Shared renderer 2.9.11: test parked; simultaneous M_Tube overlays unverified.'
     return {'schema':2,'components':sorted(result.values(),key=lambda c:(c['kind']!='tool',c['id']))},statuses,owners
