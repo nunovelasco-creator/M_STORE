@@ -1,0 +1,22 @@
+# OEM App Manager — ID7 investigation
+
+Status: read-only discovery candidate. No visibility mutation, UI integration or vehicle validation yet.
+
+M_STORE is a catalog source; the on-unit Store UI is maintained in [mgu-store](https://github.com/robertnisipeanu/mgu-store). A catalog change alone cannot alter the BMW launcher.
+
+## Discovery
+
+The upstream [installed registry reader](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/native/mgu-updater/go/installed.go) and [configuration](https://github.com/robertnisipeanu/mgu-store/blob/83185d5a3143f6ea28a81d9814ce6660f49b25db/native/mgu-updater/updater.conf) describe the OAP registry, user directories, RHMI descriptors and local-package marker. They do not establish a supported OEM tile-only visibility setter.
+
+Run inventory.js using the head unit's Node executable via SSH with the vehicle stationary. Default root: /var/opt/public/oap; MainApp UID: 12201. Pass verified alternate values as positional arguments if needed. The output is a bounded metadata report (IDs, versions, RHMI entry points and descriptor hashes, selected provisioning flags); no VIN, credentials or full registry records are exported. An absent local marker does not establish OEM origin; visibility is always unknown until independently verified. An incomplete report exits with status 2. OEM applications outside this registry may be missing.
+
+## Implementation gates
+
+1. Map each observed tile to an exact installed application identity and entry point on the owner's ID7 firmware. Record firmware version and verify the source of every candidate.
+2. Identify a presentation-only API or independently verify a narrowly scoped launcher filter. Never toggle provisioning enabled/allowed, unregister apps, change signed resources, disable services or modify backend reporting.
+3. Default all entries to unchanged. Protect emergency/assistance, required legal information and any unverified identity. Reject missing or changed descriptor hashes, unknown firmware and ambiguous mappings.
+4. Implement a separate reversible adapter with atomic preferences, validated per-entry selections and reset to original visibility. No root modification until the adapter has been reviewed and the original state can be restored.
+5. Integrate the UI into a separately maintained Store client fork or supported extension; no replacement of the production Store or catalog without validation.
+6. Verify on the physical ID7: selected tiles only, normal OEM services and other apps, restore, reboot, software update behavior and regression. Do not trigger an emergency call as a test.
+
+No change to the production catalog, frozen M_Tube Alpha 3, dependency qualification or application packages is part of this discovery candidate.
