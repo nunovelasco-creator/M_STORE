@@ -1,0 +1,52 @@
+name: Qualify original Store with approved HD launcher
+on:
+  push:
+    branches: [candidate/store-app-hd]
+    paths: ['branding/store-app/**', '.github/workflows/store-app-hd-qualification.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: robertnisipeanu/mgu-store
+          ref: 9dec538f529984af26528ca26baef6ccb17a4952
+          path: upstream-store
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build original source package without an SDK donor
+        working-directory: upstream-store/apps/robertn_store
+        run: |
+          unset MGU_SDK_DONOR
+          node tools/build.js
+          cp robertn_store@0.9.61.src.tgz ../../../store-original.src.tgz
+      - name: Apply exact approved artwork
+        run: python branding/store-app/qualify.py overlay upstream-store
+      - name: Run original Store release checks for both HMI versions
+        working-directory: upstream-store/apps/robertn_store
+        run: |
+          unset MGU_SDK_DONOR
+          node -e 'const cp=require("child_process"); cp.execSync(require("./release.json").build,{stdio:"inherit"});'
+      - name: Verify identical source package except icon
+        run: |
+          mkdir -p store-hd-evidence
+          cp upstream-store/apps/robertn_store/robertn_store@0.9.61.src.tgz store-hd-evidence/robertn_store@0.9.61-hd-qualification.src.tgz
+          python branding/store-app/qualify.py compare store-original.src.tgz store-hd-evidence/robertn_store@0.9.61-hd-qualification.src.tgz upstream-store store-hd-evidence/evidence.json
+          cp branding/hd-352/M_STORE.png store-hd-evidence/store_icon.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-hd-qualification-only
+          path: store-hd-evidence/
+          if-no-files-found: error

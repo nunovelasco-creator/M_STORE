@@ -1,0 +1,17 @@
+{
+  "upstream": "robertnisipeanu/mgu-store",
+  "commit": "9dec538f529984af26528ca26baef6ccb17a4952",
+  "version": "0.9.61",
+  "targetRepository": "nunovelasco-creator/M_STORE_APP",
+  "technicalId": "robertn_store",
+  "iconSource": "branding/hd-352/M_STORE.png",
+  "iconTarget": "apps/robertn_store/package/rhmiData/variantGroups/Common/images/store_icon.png",
+  "iconSha256": "90580cada999297596b369baecf0478c6c403d97049fe5e80b05dadc234f3024",
+  "resolution": [
+    352,
+    352
+  ],
+  "upstreamDiscoveryHours": 12,
+  "scope": "Launcher icon only; original title, UUIDs, sources, SDK linking, service clients and UI preserved.",
+  "publication": "Qualification only; no installable catalog until the independent fork, exact on-unit build and source ownership are validated."
+}
