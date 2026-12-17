@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [019ba6f1](https://github.com/nunovelasco-creator/M_STORE/commit/019ba6f11ff079833422f530523f25cc4b2673dc) — 2026-12-17
+- **Latest change on main:** [c969d099](https://github.com/nunovelasco-creator/M_STORE/commit/c969d09995cedd36f3d77c1c09444c20b58e8c6f) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -26,8 +26,8 @@
 | M&#95;WarmUp | 1.12.14 | Available in catalog |
 | M&#95;OEM Probe | 0.3.0 | Dependency |
 | M&#95;OEM Visibility Lab | 0.4.0 | Available in catalog |
-| M&#95;HEALT | 2.28.19 | Experimental — physical validation pending |
-| M&#95;Scanner | 2.15.18 | Experimental — physical validation pending |
+| M&#95;HEALT | 2.28.19 | Available in catalog |
+| M&#95;Scanner | 2.15.18 | Available in catalog |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
@@ -45,14 +45,14 @@
 
 ### Recent changes
 
+- [c969d099](https://github.com/nunovelasco-creator/M_STORE/commit/c969d09995cedd36f3d77c1c09444c20b58e8c6f) · 2026-12-17 — Apply user-approved M&#95;OEM launcher icon to both lab entries &#40;0.4.1&#41;
+- [a3db006f](https://github.com/nunovelasco-creator/M_STORE/commit/a3db006fc8957438431b064b8302bc8ba3038e7d) · 2026-12-17 — Sync verified public application catalogs
 - [019ba6f1](https://github.com/nunovelasco-creator/M_STORE/commit/019ba6f11ff079833422f530523f25cc4b2673dc) · 2026-12-17 — Promote only exact owner-tested app binaries during catalog synchronization
 - [8ff42230](https://github.com/nunovelasco-creator/M_STORE/commit/8ff422306f3d312ab2314179a0e123b28b13f9c8) · 2026-12-17 — Record owner-confirmed physical qualification for eight exact app packages
 - [36f8989f](https://github.com/nunovelasco-creator/M_STORE/commit/36f8989f3027785ac77889725929b3c1ef6daccb) · 2026-12-17 — Sync verified public application catalogs
 - [37502bcf](https://github.com/nunovelasco-creator/M_STORE/commit/37502bcfa63a52b37a4f7021c296e54b80c30bac) · 2026-12-17 — Admit all three exact premium applications after qualification run 50083414973
 - [cdcaa182](https://github.com/nunovelasco-creator/M_STORE/commit/cdcaa18211bddbbd9d8db77bf1139bd17d062679) · 2026-12-17 — Sync verified public application catalogs
 - [6ba5d720](https://github.com/nunovelasco-creator/M_STORE/commit/6ba5d7206296f19b568313c68b000855e66643f1) · 2026-12-17 — Merge pull request &#35;14 from nunovelasco-creator/candidate/oem-visibility-lab
-- [e4656be9](https://github.com/nunovelasco-creator/M_STORE/commit/e4656be9dfc2fb930f46672a369c196085d65664) · 2026-12-17 — Approve exact premium icon packages after host qualification run 50078947779
-- [24398af5](https://github.com/nunovelasco-creator/M_STORE/commit/24398af57010a19aad3220972e373f5657c2df22) · 2026-12-17 — Synchronize approved premium icon releases with existing qualification gates
 
 <!-- M-DOCS:END -->
 
