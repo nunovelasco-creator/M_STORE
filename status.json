@@ -2,7 +2,14 @@
   "sources": {
     "nunovelasco-creator/M_Tube": {
       "status": "included",
-      "components": 7
+      "components": 3,
+      "withdrawn_ids": [
+        "m_tube",
+        "m_tube_g",
+        "m_tube_pcm",
+        "m_tube_v2_g"
+      ],
+      "retained_components_only": true
     },
     "nunovelasco-creator/M_Vision-AI-": {
       "status": "pending release catalog"
@@ -47,13 +54,9 @@
     }
   },
   "component_sources": {
-    "m_tube": "nunovelasco-creator/M_Tube",
-    "m_tube_g": "nunovelasco-creator/M_Tube",
     "m-tube-player": "nunovelasco-creator/M_Tube",
-    "m_tube_pcm": "nunovelasco-creator/M_Tube",
     "m-tube-sabr-player": "nunovelasco-creator/M_Tube",
     "m_tube_v2": "nunovelasco-creator/M_Tube",
-    "m_tube_v2_g": "nunovelasco-creator/M_Tube",
     "cluster-render": "nunovelasco-creator/M_Cockpit-Plus",
     "cockpit-fullview": "nunovelasco-creator/M_Cockpit-Plus",
     "waze-on-cluster": "nunovelasco-creator/M_Cockpit-Plus",
@@ -114,91 +117,7 @@
         "selected": "2.1.19"
       }
     },
-    "m_tube": {
-      "idrive7-renderd": {
-        "minimum": "2.1.19",
-        "selected": "2.1.19"
-      },
-      "mgu-python": {
-        "minimum": "1.0.3",
-        "selected": "1.0.3"
-      },
-      "cluster-render": {
-        "minimum": "0.8.24",
-        "selected": "2.9.11"
-      },
-      "m-tube-player": {
-        "minimum": "1.2.0",
-        "selected": "1.2.0"
-      },
-      "m-tube-sabr-player": {
-        "minimum": "1.0.0",
-        "selected": "1.0.0"
-      }
-    },
-    "m_tube_g": {
-      "idrive7-renderd": {
-        "minimum": "2.1.19",
-        "selected": "2.1.19"
-      },
-      "mgu-python": {
-        "minimum": "1.0.3",
-        "selected": "1.0.3"
-      },
-      "cluster-render": {
-        "minimum": "0.8.24",
-        "selected": "2.9.11"
-      },
-      "m-tube-player": {
-        "minimum": "1.2.0",
-        "selected": "1.2.0"
-      },
-      "m-tube-sabr-player": {
-        "minimum": "1.0.0",
-        "selected": "1.0.0"
-      }
-    },
-    "m_tube_pcm": {
-      "idrive7-renderd": {
-        "minimum": "2.1.19",
-        "selected": "2.1.19"
-      },
-      "mgu-python": {
-        "minimum": "1.0.3",
-        "selected": "1.0.3"
-      },
-      "cluster-render": {
-        "minimum": "0.8.24",
-        "selected": "2.9.11"
-      },
-      "m-tube-player": {
-        "minimum": "1.2.0",
-        "selected": "1.2.0"
-      }
-    },
     "m_tube_v2": {
-      "idrive7-renderd": {
-        "minimum": "2.1.19",
-        "selected": "2.1.19"
-      },
-      "mgu-python": {
-        "minimum": "1.0.3",
-        "selected": "1.0.3"
-      },
-      "cluster-render": {
-        "minimum": "0.8.24",
-        "selected": "2.9.11"
-      },
-      "m-tube-player": {
-        "minimum": "1.2.0",
-        "selected": "1.2.0"
-      },
-      "m-tube-sabr-player": {
-        "minimum": "1.0.0",
-        "selected": "1.0.0"
-      }
-    },
-    "m_tube_v2_g": {
       "idrive7-renderd": {
         "minimum": "2.1.19",
         "selected": "2.1.19"
