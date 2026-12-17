@@ -65,6 +65,12 @@ jobs:
         run: |
           cp catalog.json "$RUNNER_TEMP/m-store-previous.json"
           python scripts/sync_catalog.py
+      - name: Build, test and verify read-only OEM probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+        run: python scripts/publish_oem_probe.py
       - name: Include verified experimental test entries
         env:
           GITHUB_TOKEN: ${{ github.token }}
