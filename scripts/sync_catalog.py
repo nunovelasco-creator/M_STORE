@@ -202,6 +202,10 @@ def main():
     loaded=[]
     for src in conf['sources']:
         repo=src['repo']
+        # Experimental app-only pins are resolved after the existing runtime set.
+        if repo in conf.get('experimentalPinnedAppSources', {}).values():
+            loaded.append((repo, None))
+            continue
         entries=retained_components(src) if 'retainedComponents' in src else (load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo))
         # M_Redline used to be built by this repository from a fixed SHA.
         # Keep the verified legacy package as a fallback until the independent
