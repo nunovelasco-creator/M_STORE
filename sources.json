@@ -755,6 +755,13 @@
       "title": "M_System",
       "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later), upstream hexlay/idrive7-system-monitor at 145ca1f72b1e3e13ea9b2fb33ab3300700378077. Original logic and ID retained; approved icon and name integrated. Original regression tests, SDK-free package and shared runtime qualification pending.",
       "status": "Pending — source and branding integrated; qualification and verified package required"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Engine",
+      "id": "live_adjustments",
+      "title": "M_Engine",
+      "description": "Engine Config 0.9.27 baseline; M_Engine 0.9.28 candidate with approved branding and original safeguards. Source qualification and shared runtime review pending; physical MGU compatibility unverified.",
+      "status": "Pending — source package and runtime qualification required"
     }
   ],
   "reviewedMinimumVersionExceptions": [
