@@ -43,6 +43,23 @@ class MergeTest(unittest.TestCase):
         m.verify_asset({'name':'test','size':10,'digest':'sha256:'+sha},sha,10)
         with self.assertRaises(ValueError):
             m.verify_asset({'name':'test','size':10,'digest':'sha256:'+sha},sha,11)
+    def test_exact_redline_experimental_prerelease(self):
+        repo,tag=m.REDLINE_EXPERIMENT
+        assets=[{'name':name,'digest':'sha256:'+sha,'size':size,'state':'uploaded'}
+                for name,(sha,size) in m.REDLINE_EXPERIMENT_ASSETS.items()]
+        release={'prerelease':True,'draft':False,'assets':assets}
+        self.assertEqual(set(m.artifact_index(repo,tag,release)),set(m.REDLINE_EXPERIMENT_ASSETS))
+        with self.assertRaises(ValueError):
+            m.artifact_index(repo,'another-tag',release)
+        with self.assertRaises(ValueError):
+            m.artifact_index(m.OWNER+'/M_Redline',tag,release)
+        with self.assertRaises(ValueError):
+            m.artifact_index(repo,tag,dict(release,draft=True))
+        with self.assertRaises(ValueError):
+            m.artifact_index(repo,tag,dict(release,assets=assets[:-1]))
+        assets[0]['digest']='sha256:'+'f'*64
+        with self.assertRaises(ValueError):
+            m.artifact_index(repo,tag,release)
     def test_external_url(self):
         with self.assertRaises(ValueError):
             m.resolve_asset('nunovelasco-creator/M_Tube','https://example.com/a.tgz','a.tgz',{})
