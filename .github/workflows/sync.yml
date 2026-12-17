@@ -71,11 +71,19 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
         run: python scripts/publish_oem_probe.py
+      - name: Checkout exact target deploy linker for OEM lab regression
+        uses: actions/checkout@v4
+        with:
+          repository: robertnisipeanu/mgu-store
+          ref: mgu-deploy@0.8.47
+          path: .oem-deploy-test
+          persist-credentials: false
       - name: Build, test and verify disposable OEM visibility lab
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
           M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+          M_OEM_DEPLOY_TEST_ROOT: ${{ github.workspace }}/.oem-deploy-test
         run: python scripts/publish_oem_visibility_lab.py
       - name: Include verified experimental test entries
         env:

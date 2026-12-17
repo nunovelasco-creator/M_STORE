@@ -9,3 +9,7 @@ The test is inconclusive if neither tile appears, installation fails, or the pub
 Reference for app lifecycle and own-app ACL template: https://github.com/robertnisipeanu/mgu-store (Store application, GPL-3.0-or-later). RHMI field reference: https://github.com/Dante1243/dante-idrive-apps/blob/main/docs/rhmi-widgets.md.
 
 Mock SDK tests are not physical MGU tests. M_OEM Probe 0.3.0 stays available separately.
+
+## 0.4.2 packaging correction
+
+Owner's physical 0.4.1 attempt failed before installation: Cannot read property 'forEach' of undefined; nothing changed. The source manifest omitted package.json files[], which deploy 0.8.47's oap_pack.js directly iterates. Add the required member list and gate publication on reproduction of the failure and successful complete linker build using the exact upstream deploy release and its synthetic donor. This is not a real BMW SDK or physical validation. Previous assets remain immutable; OEM applications remain unchanged.
