@@ -50,11 +50,12 @@
       ]
     },
     "nunovelasco-creator/M_Cluster": {
-      "status": "blocked: shared runtime review required",
-      "duplicate_ids": [],
-      "runtime_conflicts": [
+      "status": "included",
+      "components": 1,
+      "reviewed_minimum_version_exceptions": [
         "cluster-render"
-      ]
+      ],
+      "warning": "Physical runtime coexistence unverified; installing the higher minimum may upgrade a shared renderer."
     },
     "nunovelasco-creator/M_Healt": {
       "status": "included_experimental",
@@ -87,6 +88,7 @@
     "edrive": "nunovelasco-creator/M_eDRIVE",
     "warmup": "nunovelasco-creator/M_WarmUp",
     "service": "nunovelasco-creator/M_Service",
+    "cluster_themes": "nunovelasco-creator/M_Cluster",
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner",
     "mgu-deploy": "pinned experimental channel",
@@ -130,6 +132,12 @@
         "minimum": "0.8.35",
         "selected": "0.8.47"
       },
+      "cluster-render": {
+        "minimum": "2.9.11",
+        "selected": "2.9.11"
+      }
+    },
+    "cluster_themes": {
       "cluster-render": {
         "minimum": "2.9.11",
         "selected": "2.9.11"
