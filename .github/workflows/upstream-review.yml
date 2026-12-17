@@ -31,11 +31,17 @@ jobs:
           PIN = "f4390c44b0ef2a6fd48a4ea2f3a2002b9f58ab80"
           # Advance copied-source pins only after the new source is integrated and qualified.
           apps = [
+              ("M_System", "hexlay/idrive7-system-monitor", "qualification", "145ca1f72b1e3e13ea9b2fb33ab3300700378077", "apps/sys_monitor", "Preserve read-only head unit monitoring, app ID, approved icon, GPL/MIT notices; block unqualified shared runtime changes."),
+              ("M_Dyno", MONOREPO, "snapshot", PIN, "apps/dyno", "Preserve original physics, read-only telemetry, app identity and approved icon; qualify runtime and block overlapping or shared infrastructure changes."),
               ("M_Redline", MONOREPO, "upstream-auto", None, "apps/redline", "Preserve HUD pacing, background operation, branding and renderer compatibility."),
               ("M_Cockpit-Plus", "Hyperionism/idrive7-cockpit-plus", "upstream-auto", None, "", "Preserve menus, skins, shortcuts, HUD/DKOMBI editors, BACK navigation and shared renderer constraints."),
               ("M_eDRIVE", MONOREPO, "snapshot", PIN, "apps/edrive", "Three-way port app changes and kit; preserve SOC/SOH display offsets, raw readings, app identity and icon."),
               ("M_FaultScanner", MONOREPO, "snapshot", PIN, "apps/dtc_scanner", "Reapply overlay against the pinned source; preserve real diagnostic data, warnings, reports and reversible display-only exclusions."),
               ("M_Healt", MONOREPO, "snapshot", PIN, "apps/car_vitals", "Preserve original telemetry, warnings, settings, app identity and M_HEALT branding."),
+              ("M_signals", MONOREPO, "snapshot", PIN, "apps/live_data", "Preserve read-only diagnostic boundary, original logic and data, widget, local name and icon; block shared infrastructure changes."),
+              ("M_Led", MONOREPO, "snapshot", PIN, "apps/ambient_config", "Preserve original ambient functions, safeguards, local name and icon; block shared infrastructure and dependency conflicts."),
+              ("M_Transmition", MONOREPO, "snapshot", "9a04014fa14f5d160dc7649cf026c658d76ae140", "apps/zf8hp", "Preserve original read-only EGS logic, controller safeguards, app ID and approved icon; block shared infrastructure and dependency conflicts."),
+              ("M_Engine", MONOREPO, "snapshot", PIN, "apps/live_adjustments", "Preserve original engine controls, interlocks, technical identity and approved icon; qualify runtime and block overlapping or shared infrastructure changes."),
           ]
 
           def api(endpoint):
@@ -82,7 +88,7 @@ jobs:
                   link = "https://github.com/" + upstream + "/commit/" + head
                   if result is not None:
                       if result["ahead_by"] == 0:
-                          workflow="upstream-auto.yml" if mode=="upstream-auto" else "publish.yml"
+                          workflow="qualify.yml" if mode=="qualification" else ("upstream-auto.yml" if mode=="upstream-auto" else "publish.yml")
                           runs=api(f"repos/{local}/actions/workflows/{workflow}/runs?per_page=1").get("workflow_runs",[])
                           latest=runs[0] if runs else {}
                           if latest.get("status")=="completed" and latest.get("conclusion")=="failure":
@@ -116,7 +122,7 @@ jobs:
                           "Do not bypass automated qualification or force merges. Do not advance baseline until accepted.")
                   # Report pending updates; open a review issue only when the latest
                   # autonomous job completed unsuccessfully.
-                  workflow="upstream-auto.yml" if mode=="upstream-auto" else "publish.yml"
+                  workflow="qualify.yml" if mode=="qualification" else ("upstream-auto.yml" if mode=="upstream-auto" else "publish.yml")
                   runs=api(f"repos/{local}/actions/workflows/{workflow}/runs?per_page=1").get("workflow_runs",[])
                   latest=runs[0] if runs else {}
                   if latest.get("status")=="completed" and latest.get("conclusion")=="failure":

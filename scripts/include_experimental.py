@@ -58,6 +58,56 @@ def validate_no_downgrade(components, previous, withdrawn):
         if index[cid]['version']==old['version'] and index[cid]['artifact']['sha256']!=old['artifact']['sha256']:
             raise ValueError('Different binary for existing component version: '+cid)
 
+def include_pinned_test_apps(catalog, status, previous, conf, loader=load_source, verify=None):
+    """Owner-approved experimental distribution, never a native-runtime pass."""
+    from qualify_shared_renderer_apps import CANDIDATES, identity, stage, verify_bytes
+    pins=conf.get('experimentalPinnedAppSources', {})
+    if not pins:
+        return catalog
+    expected={cid:'nunovelasco-creator/'+record[0] for cid,record in CANDIDATES.items()}
+    approval=conf.get('experimentalPinnedAppApproval', {})
+    if pins!=expected or approval.get('qualificationRun')!=50040659406 or approval.get('qualificationCommit')!='95378d888b93b63bfbf3fbb03ada357ce546a314':
+        raise ValueError('Experimental approval does not match exact tested packages')
+    # Only an exact, separately qualified app-only upgrade can replace an approved pin.
+    # This record is tied to the successful byte/host test of the published 1.7.2
+    # package; all 38 executable JS files were identical to the existing 1.7.1.
+    approved_upgrade = {'dyno': {'version':'1.7.2',
+        'sha256':'840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494',
+        'qualificationRun':50068022257,
+        'qualificationCommit':'9d254a3fb51d5c3db36b5da8439801d75be7e2a0'}}
+    upgrades=conf.get('experimentalPinnedAppUpgrades', {})
+    if upgrades not in ({}, approved_upgrade):
+        raise ValueError('Experimental upgrade approval does not match exact tested package')
+    candidates=dict(CANDIDATES)
+    for cid,upgrade in upgrades.items():
+        repo,_,_,requirements=candidates[cid]
+        candidates[cid]=(repo,upgrade['version'],upgrade['sha256'],requirements)
+    if set(pins)&set(conf.get('withdrawnIds', [])):
+        raise ValueError('Cannot publish withdrawn experimental app')
+    by_repo={repo:cid for cid,repo in pins.items()}
+    def exact_source(repo):
+        cid=by_repo[repo]
+        if cid in previous:
+            # Only replace an existing pin when an exact new qualification has been approved.
+            if cid not in upgrades or identity(previous[cid])==candidates[cid][1:3]:
+                return [previous[cid]]
+        return loader(repo)
+    staged,evidence=stage(catalog,source_loader=exact_source,verify=verify or verify_bytes,candidates=candidates)
+    for entry in staged['components']:
+        cid=entry['id']
+        if cid not in pins:
+            continue
+        entry['description']=entry.get('description','').replace(' | Candidate only: functional MGU runtime validation pending.','')
+        warning='Experimental: parked MGU validation pending.'
+        if warning not in entry['description']:
+            entry['description']+=' | '+warning
+        status['sources'][pins[cid]]={'status':'included_experimental','components':1,
+            'runtime_contract':entry.get('requires',{}),'physical_validation':'pending',
+            'qualification_run':upgrades.get(cid,approval)['qualificationRun'],
+            'qualification_commit':upgrades.get(cid,approval)['qualificationCommit'],'pinned_sha256':entry['artifact']['sha256']}
+        status['component_sources'][cid]=pins[cid]
+    return staged
+
 def main():
     conf=json.loads(Path('sources.json').read_text())
     prior=json.loads(Path(os.environ['M_STORE_PREVIOUS_CATALOG']).read_text())
@@ -97,6 +147,7 @@ def main():
             c['description']=c.get('description','')+' | Experimental: parked MGU validation pending.'
         catalog['components'].append(c)
     catalog['offers']=[c for c in catalog.get('offers',[]) if c['id'] not in selected]
+    catalog=include_pinned_test_apps(catalog,status,previous,conf)
     validate_dependencies(catalog['components'])
     validate_no_downgrade(catalog['components'],prior['components'],set(conf.get('withdrawnIds',[])))
     status['experimental_channel']={'release':URL,'components':{cid:c['version'] for cid,c in selected.items()},

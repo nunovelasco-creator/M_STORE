@@ -640,6 +640,30 @@
     {
       "repo": "nunovelasco-creator/M_Service",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_signals",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Cluster",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Dyno",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Led",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_System",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Transmition",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -679,8 +703,8 @@
     {
       "repo": "nunovelasco-creator/M_FaultScanner",
       "id": "dtc_scanner",
-      "title": "M_FaultScanner",
-      "description": "Fault Scanner 2.15.11 experimental; persistent reversible list exclusions. Verified package pending."
+      "title": "M_Scanner",
+      "description": "M_Scanner (formerly M_FaultScanner); experimental. Qualified release required."
     },
     {
       "repo": "nunovelasco-creator/M_Healt",
@@ -705,15 +729,49 @@
       "repo": "nunovelasco-creator/M_Dyno",
       "id": "dyno",
       "title": "M_Dyno",
-      "description": "Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Independent adaptation pending.",
-      "status": "Pending — independent repository and validated package"
+      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Source package v1.7.1 published after successful upstream integration workflow; central mirror and runtime checks pending.",
+      "status": "Pending — published source awaiting verified store mirror"
     },
     {
-      "repo": "nunovelasco-creator/M_Cluster_Themes",
+      "repo": "nunovelasco-creator/M_Cluster",
       "id": "cluster_themes",
-      "title": "M_Cluster Themes",
-      "description": "Cluster Themes 0.19.11 (MIT), bimmer-lab/apps: customizable DKOMBI themes, drive-mode selection, telemetry and supported Waze layouts. Independent adaptation and verified package pending.",
-      "status": "Pending — independent repository and validated package"
+      "title": "M_Cluster",
+      "description": "M_Cluster 0.19.12: original Cluster Themes 0.19.11 with approved branding; SDK-free package validated and published. Central mirror pending. Physical G31 and simultaneous overlay validation pending.",
+      "status": "Pending — verified M_Cluster 0.19.12 release, central renderer reuse review"
+    },
+    {
+      "repo": "nunovelasco-creator/M_signals",
+      "id": "live_data",
+      "title": "M_signals",
+      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Source package v1.2.21 published; shared runtime review and central mirror pending.",
+      "status": "Blocked — shared runtime review and verified store mirror pending"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Led",
+      "id": "ambient_config",
+      "title": "M_LED",
+      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Source package v2.8.17 published after successful upstream integration workflow; central mirror and runtime checks pending.",
+      "status": "Pending — published source awaiting verified store mirror"
+    },
+    {
+      "repo": "nunovelasco-creator/M_System",
+      "id": "sys_monitor",
+      "title": "M_System",
+      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later). Original logic and sys_monitor ID retained, approved icon and name integrated. Original regressions on Node 8.9.4, 8.16.2 and 22 and SDK-free candidate packaging passed in run 50059939419; exact shared runtime compatibility and publication pending.",
+      "status": "Pending — regression and candidate package passed; shared runtime qualification pending"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Engine",
+      "id": "live_adjustments",
+      "title": "M_Engine",
+      "description": "M_Engine 0.9.28 based on Engine Config 0.9.27; approved icon, original regression tests and SDK-free package validation passed; source publication workflow succeeded. Central mirror and exact runtime compatibility review pending; physical MGU compatibility unverified.",
+      "status": "Pending — published source awaiting exact runtime qualification"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Transmition",
+      "id": "zf8hp",
+      "title": "M_Transmition",
+      "description": "Transmission Config 1.5.21 baseline; M_Transmition 1.5.22 with approved branding and original read-only ZF 8HP diagnostics. Source qualification and shared runtime compatibility review required; physical MGU validation pending."
     }
   ],
   "reviewedMinimumVersionExceptions": [
@@ -727,12 +785,43 @@
         "2.9.11"
       ],
       "note": "Catalog requires fields are minimum versions; permission to list both families only. On-car compatibility unverified. Do not run competing overlays. Explicit install may upgrade shared renderer."
+    },
+    {
+      "source": "nunovelasco-creator/M_Cluster",
+      "runtime": "cluster-render",
+      "existing": [
+        "0.8.24",
+        "2.9.11"
+      ],
+      "incoming": [
+        "2.9.11"
+      ],
+      "reuseExistingTool": true,
+      "note": "Exact existing verified cluster-render 2.9.11 is reused; no new renderer asset or changes to M_Tube 2.0.3. Catalog eligibility only, physical coexistence pending; restore BMW cluster with Off and test parked."
     }
   ],
   "lastManualSyncRequest": "Owner-approved stable reference: M_Tube V2.0 Alpha 3 (2.0.3) standard only; freeze verified binaries and withdraw other variants",
   "experimentalAppSources": {
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
+  },
+  "experimentalPinnedAppSources": {
+    "dyno": "nunovelasco-creator/M_Dyno",
+    "ambient_config": "nunovelasco-creator/M_Led",
+    "live_data": "nunovelasco-creator/M_signals"
+  },
+  "experimentalPinnedAppApproval": {
+    "scope": "Owner-authorized experimental installation for parked MGU testing; no physical validation claimed",
+    "qualificationRun": 50040659406,
+    "qualificationCommit": "95378d888b93b63bfbf3fbb03ada357ce546a314"
+  },
+  "experimentalPinnedAppUpgrades": {
+    "dyno": {
+      "version": "1.7.2",
+      "sha256": "840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494",
+      "qualificationRun": 50068022257,
+      "qualificationCommit": "9d254a3fb51d5c3db36b5da8439801d75be7e2a0"
+    }
   },
   "withdrawnIds": [
     "id7_cockpit_plus",

@@ -26,3 +26,7 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável a todas as aplica�
 - Qualificar cada nova versão em candidato isolado: verificar proveniência, integridade, compatibilidade MGU ID7, requisitos transitivos e testes de regressão de todas as aplicações consumidoras. Não atualizar cegamente para latest nem reduzir requisitos mínimos sem revisão.
 - Publicar automaticamente dependências e aplicações compatíveis no catálogo apenas após validação aplicável, em ordem de dependências e com resolução consistente do conjunto. Preservar versões elegíveis anteriores e possibilidade de rollback; bloquear atualizações incompatíveis e reportar causa, versões, consumidores e links de execução na auditoria central.
 - Atualizar manifestos, referências do catálogo e documentação quando necessário, sem alterar funcionalidades ou personalizações locais. Não avançar referências aceites antes da qualificação; manter separadas as versões disponíveis upstream e as efetivamente distribuídas.
+
+## English-only README policy
+
+All project README files, generated README sections, descriptions, status tables, captions, and installation instructions maintained by M repositories must be written exclusively in English. Automated documentation jobs must use English labels and descriptions. Preserve original upstream attribution, license files and archival source documents without modification; link to those originals where necessary. Do not reintroduce bilingual or Portuguese README content.
