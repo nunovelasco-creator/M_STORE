@@ -652,6 +652,10 @@
     {
       "repo": "nunovelasco-creator/M_Dyno",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Led",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -733,6 +737,13 @@
       "title": "M_signals",
       "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Verified source release and central mirror pending.",
       "status": "Pending — automated qualification and verified store mirror"
+    },
+    {
+      "repo": "nunovelasco-creator/M_Led",
+      "id": "ambient_config",
+      "title": "M_LED",
+      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Initial qualification and verified package pending.",
+      "status": "Pending — source qualification and verified store mirror"
     }
   ],
   "reviewedMinimumVersionExceptions": [
