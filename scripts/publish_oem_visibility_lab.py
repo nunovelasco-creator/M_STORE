@@ -67,7 +67,7 @@ def files():
     j=lambda x:(json.dumps(x,indent=2)+'\n').encode()
     return {'mgu-app.json':j(source),'src/main.js':(SRC/'main.js').read_bytes(),
       'package/package.json':j(pkg),'package/manifest.json':j(manifest),
-      'package/permissions.json':j({'masterAccessTable':[],'masterRegistrationTable':[]}),
+      'package/permissions.json':(SRC/'permissions.json').read_bytes(),
       'package/npm-shrinkwrap.json':j({'name':CID,'version':VERSION,'lockfileVersion':1,'requires':True,'dependencies':{}}),
       p+'application.json':j(desc),p+'uiDescriptions/ID7/application.xml':xml.encode(),
       p+'uiDescriptions/ID7/uiDescription.json':j(ui),p+'variantGroups/Common/texts/en_GB.json':j(strings),
