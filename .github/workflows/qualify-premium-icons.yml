@@ -1,0 +1,33 @@
+name: Premium icon exact package qualification
+on:
+  push:
+    branches: [candidate/premium-icon-qualification]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m unittest discover -s tests -v
+      - name: Verify pinned runtime, exact archives, embedded icons and host regressions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/qualify_premium_icons.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: premium-icon-evidence
+          path: |
+            shared-renderer-candidate.json
+            shared-renderer-evidence.json
+            shared-renderer-host-evidence.json
+          if-no-files-found: error
