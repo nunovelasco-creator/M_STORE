@@ -1,0 +1,29 @@
+name: Exact M_Dyno 1.7.2 Store qualification
+on:
+  push:
+    branches: ['candidate/dyno-1.7.2-store-qualification']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify identical app executable and exact Store runtime
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/qualify_dyno_upgrade.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dyno-upgrade-evidence
+          path: dyno-upgrade-evidence.json
+          if-no-files-found: error
