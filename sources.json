@@ -644,6 +644,10 @@
     {
       "repo": "nunovelasco-creator/M_signals",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Cluster",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -713,11 +717,11 @@
       "status": "Pending — independent repository and validated package"
     },
     {
-      "repo": "nunovelasco-creator/M_Cluster_Themes",
+      "repo": "nunovelasco-creator/M_Cluster",
       "id": "cluster_themes",
-      "title": "M_Cluster Themes",
-      "description": "Cluster Themes 0.19.11 (MIT), bimmer-lab/apps: customizable DKOMBI themes, drive-mode selection, telemetry and supported Waze layouts. Independent adaptation and verified package pending.",
-      "status": "Pending — independent repository and validated package"
+      "title": "M_Cluster",
+      "description": "M_Cluster: original Cluster Themes 0.19.11 (MIT), with approved M_STORE branding. DKOMBI themes, per-drive-mode selection, telemetry and supported Waze layouts. Qualification and package verification pending.",
+      "status": "Pending — upstream qualification and package verification"
     },
     {
       "repo": "nunovelasco-creator/M_signals",
