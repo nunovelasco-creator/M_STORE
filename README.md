@@ -30,6 +30,7 @@
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 | M&#95;WarmUp | — | Pending — independent repository and validated package |
+| M&#95;Service | — | Pending — independent repository and validated package |
 
 [Catálogo JSON](catalog.json) · [Estado da sincronização](status.json) · [Política upstream](UPSTREAM_POLICY.md) · [Canal de instalação](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
@@ -90,3 +91,7 @@ The sync workflow builds the SDK-free M_Redline 2.1.26 package from pinned [sour
 ## M_WarmUp — integração pendente
 
 Aplicação de origem: [Warm-Up / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/warmup), licença MIT. Versão de referência observada: **1.12.13**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/warmup) (ainda não aceite para distribuição). ID original `warmup`; requisito declarado `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal M_STORE inicialmente ID7. A versão independente deve preservar funcionalidades, histórico e créditos e aplicar a política upstream, incluindo testes, documentação e verificação de coexistência do runtime. O repositório independente `nunovelasco-creator/M_WarmUp` ainda não existe; não há pacote M_STORE instalável. Não adicionar o upstream integral como fonte de instalação.
+
+## M_Service — integração pendente
+
+Aplicação de origem: [Service / idrive7-apps](https://github.com/cauliflowermossgrape/idrive7-apps/tree/main/apps/service), licença MIT. Referência observada: **1.7.9**, [SHA upstream 24afb646](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/service), ainda não aceite para distribuição. ID original `service`; requisito `idrive7-renderd >= 2.1.15`; origem declara ID7/ID8, canal inicial M_STORE ID7. Preservar código funcional, histórico e créditos; adaptar nome e ícone e aplicar [política upstream](UPSTREAM_POLICY.md), incluindo verificações de 12 em 12 horas, testes, documentação e publicação após validação. O repositório independente `nunovelasco-creator/M_Service` ainda não está acessível e não existe pacote validado; não adicionar o upstream integral como fonte de instalação.
