@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [e4a0a071](https://github.com/nunovelasco-creator/M_STORE/commit/e4a0a071aa1df73a8909f6f5e320010b79c07bdf) — 2026-12-17
+- **Latest change on main:** [f51828cc](https://github.com/nunovelasco-creator/M_STORE/commit/f51828cc006bc85b861d8783558e9769fce9ce9a) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -24,7 +24,7 @@
 | Maps on cluster | 0.7.1 | Available in catalog |
 | M&#95;Service | 1.7.11 | Available in catalog |
 | M&#95;WarmUp | 1.12.14 | Available in catalog |
-| M&#95;OEM Probe | 0.1.0 | Dependency |
+| M&#95;OEM Probe | 0.2.0 | Dependency |
 | M&#95;HEALT | 2.28.18 | Experimental — physical validation pending |
 | M&#95;Scanner | 2.15.17 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
@@ -44,14 +44,14 @@
 
 ### Recent changes
 
+- [f51828cc](https://github.com/nunovelasco-creator/M_STORE/commit/f51828cc006bc85b861d8783558e9769fce9ce9a) · 2026-12-17 — Merge pull request &#35;13 from nunovelasco-creator/candidate/oem-probe-v030
+- [0b4e0b77](https://github.com/nunovelasco-creator/M_STORE/commit/0b4e0b771fe1e70bcbdfeb01d17e73020374ac23) · 2026-12-17 — Sync verified public application catalogs
 - [e4a0a071](https://github.com/nunovelasco-creator/M_STORE/commit/e4a0a071aa1df73a8909f6f5e320010b79c07bdf) · 2026-12-17 — Merge pull request &#35;12 from nunovelasco-creator/candidate/oem-probe-v020
 - [b98820ee](https://github.com/nunovelasco-creator/M_STORE/commit/b98820ee4277baccb502ece3c1e0fb66c6683e10) · 2026-12-17 — Sync verified public application catalogs
 - [5bdaaebb](https://github.com/nunovelasco-creator/M_STORE/commit/5bdaaebbbe623f35bc36877a5bfc93ce858cc411) · 2026-12-17 — Merge pull request &#35;11 from nunovelasco-creator/candidate/oem-probe-publication
 - [23a5cbe6](https://github.com/nunovelasco-creator/M_STORE/commit/23a5cbe65524b5ddf567a6c27648dc31e3d9624c) · 2026-12-17 — Merge pull request &#35;10 from nunovelasco-creator/candidate/oem-app-manager
 - [700d4562](https://github.com/nunovelasco-creator/M_STORE/commit/700d45629ee9f36d1ee8e1ed4afee5ef4780432e) · 2026-12-17 — Sync verified public application catalogs
 - [2b86418a](https://github.com/nunovelasco-creator/M_STORE/commit/2b86418a2dc0777719981115d1f13a222177b3ae) · 2026-12-17 — Integrate qualified foreground-only Dyno 1.7.3 and synchronize all corrected launcher icons
-- [f44eb979](https://github.com/nunovelasco-creator/M_STORE/commit/f44eb9798aa82df32038ccb497bfc1ce9376ad5e) · 2026-12-17 — Sync verified public application catalogs
-- [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) · 2026-12-17 — Approve only the exact qualified M&#95;Dyno 1.7.2 icon update for the existing experimental Store slot
 
 <!-- M-DOCS:END -->
 
