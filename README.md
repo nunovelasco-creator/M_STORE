@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) — 2026-12-17
+- **Latest change on main:** [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -24,8 +24,8 @@
 | Maps on cluster | 0.7.1 | Available in catalog |
 | M&#95;Service | 1.7.11 | Available in catalog |
 | M&#95;WarmUp | 1.12.14 | Available in catalog |
-| M&#95;HEALT | 2.28.16 | Experimental — physical validation pending |
-| M&#95;FaultScanner | 2.15.15 | Experimental — physical validation pending |
+| M&#95;HEALT | 2.28.17 | Experimental — physical validation pending |
+| M&#95;Scanner | 2.15.16 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
@@ -35,20 +35,22 @@
 | M&#95;signals | 1.2.21 | Available in catalog |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;System | — | Pending — repository creation and qualification required |
+| M&#95;System | — | Pending — regression and candidate package passed; shared runtime qualification pending |
+| M&#95;Engine | — | Pending — published source awaiting exact runtime qualification |
+| M&#95;Transmition | — | Renderer compatibility review |
 
 [JSON catalog](catalog.json) · [Sync status](status.json) · [Upstream policy](UPSTREAM_POLICY.md) · [Installation channel](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Recent changes
 
+- [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) · 2026-12-17 — Approve only the exact qualified M&#95;Dyno 1.7.2 icon update for the existing experimental Store slot
+- [6d985917](https://github.com/nunovelasco-creator/M_STORE/commit/6d985917d525924f0564de6aab2220eaad87d018) · 2026-12-17 — Sync verified public application catalogs
+- [ff488418](https://github.com/nunovelasco-creator/M_STORE/commit/ff488418bdc31ff7afa8c04d542ab49c6302e025) · 2026-12-17 — Sync verified public application catalogs
 - [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) · 2026-12-17 — Record verified M&#95;System candidate regression and packaging results
 - [a395bee1](https://github.com/nunovelasco-creator/M_STORE/commit/a395bee1a77d387089e0f2ec5899f1af723dc839) · 2026-12-17 — Register M&#95;Transmition as pending qualified source and upstream audit target
 - [c7ebebb8](https://github.com/nunovelasco-creator/M_STORE/commit/c7ebebb853021c5b87f989fc8d20ac9fc8b64e7a) · 2026-12-17 — Record successful M&#95;Engine source qualification; retain runtime publication gate
 - [3cbf82f5](https://github.com/nunovelasco-creator/M_STORE/commit/3cbf82f5ee848d64e4b015721d1d6e5eaa0b33d1) · 2026-12-17 — Include M&#95;System in 12-hour central upstream review
 - [e71bd682](https://github.com/nunovelasco-creator/M_STORE/commit/e71bd68260c4219ec04f22bc1e4cf46989191cc3) · 2026-12-17 — Include M&#95;Engine in central upstream review
-- [26262a76](https://github.com/nunovelasco-creator/M_STORE/commit/26262a766dd0ca4c11461d1b4519bb90c9837c8e) · 2026-12-17 — Register M&#95;Engine pending qualification without enabling distribution
-- [d3083d9b](https://github.com/nunovelasco-creator/M_STORE/commit/d3083d9b72034392ed665a5aeca9eb14b406287e) · 2026-12-17 — Register M&#95;System source and pending qualification in central catalog
-- [f6c59403](https://github.com/nunovelasco-creator/M_STORE/commit/f6c594035a47337a2e7d3584f7777daf2c8a559f) · 2026-12-17 — Register M&#95;Scanner identity while preserving verified package and source
 
 <!-- M-DOCS:END -->
 
