@@ -66,3 +66,25 @@ class SharedRendererTests(unittest.TestCase):
         conf['withdrawnIds']=['dyno']
         with self.assertRaises(ValueError):
             include_pinned_test_apps(self.base,{}, {},conf,self.sources.get,lambda _:123)
+
+    def test_exact_dyno_upgrade_and_preservation(self):
+        from include_experimental import include_pinned_test_apps
+        conf=self.approval()
+        old,status=self.run_stage()
+        previous={c['id']:c for c in old['components']}
+        upgrade={'version':'1.7.2','sha256':'840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494','qualificationRun':50068022257,'qualificationCommit':'9d254a3fb51d5c3db36b5da8439801d75be7e2a0'}
+        conf['experimentalPinnedAppUpgrades']={'dyno':upgrade}
+        repo='nunovelasco-creator/M_Dyno'
+        self.sources[repo]=[component('dyno','app',upgrade['version'],upgrade['sha256'],CANDIDATES['dyno'][3])]
+        status={'sources':{},'component_sources':{}}
+        staged=include_pinned_test_apps(self.base,status,previous,conf,self.sources.get,lambda _:123)
+        idx={c['id']:c for c in staged['components']}
+        self.assertEqual(idx['dyno']['version'],'1.7.2')
+        self.assertEqual(idx['ambient_config']['artifact'],previous['ambient_config']['artifact'])
+        self.assertEqual(idx['live_data']['artifact'],previous['live_data']['artifact'])
+        self.assertEqual(status['sources'][repo]['qualification_run'],50068022257)
+        again=include_pinned_test_apps(self.base,{'sources':{},'component_sources':{}},idx,conf,lambda _:None,lambda _:123)
+        self.assertEqual(staged,again)
+        conf['experimentalPinnedAppUpgrades']['dyno']['sha256']='0'*64
+        with self.assertRaises(ValueError):
+            include_pinned_test_apps(self.base,status,previous,conf,self.sources.get,lambda _:123)

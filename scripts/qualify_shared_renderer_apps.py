@@ -32,7 +32,8 @@ def verify_bytes(entry):
             raise ValueError('Empty package: ' + entry['id'])
     return len(data)
 
-def stage(base, source_loader=load_source, verify=verify_bytes):
+def stage(base, source_loader=load_source, verify=verify_bytes, candidates=None):
+    candidates = CANDIDATES if candidates is None else candidates
     result = copy.deepcopy(base)
     index = {x['id']: x for x in result['components']}
     if len(index) != len(result['components']):
@@ -44,7 +45,7 @@ def stage(base, source_loader=load_source, verify=verify_bytes):
         if tool['kind'] != 'tool' or identity(tool) != pin:
             raise ValueError('Pinned runtime changed: ' + cid)
         evidence['runtimes'][cid] = {'version': pin[0], 'sha256': pin[1], 'bytes_verified': verify(tool)}
-    for cid, (repo, version, digest, requirements) in CANDIDATES.items():
+    for cid, (repo, version, digest, requirements) in candidates.items():
         if cid in index:
             raise ValueError('Candidate already in baseline: ' + cid)
         entries = source_loader('nunovelasco-creator/' + repo)
@@ -62,7 +63,7 @@ def stage(base, source_loader=load_source, verify=verify_bytes):
         index[cid] = app
     validate_dependencies(result['components'])
     validate_no_downgrade(result['components'], base['components'], set())
-    result['offers'] = [x for x in result.get('offers', []) if x['id'] not in CANDIDATES]
+    result['offers'] = [x for x in result.get('offers', []) if x['id'] not in candidates]
     return result, evidence
 
 def main():
