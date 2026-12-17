@@ -86,21 +86,40 @@
       "pinned_sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85"
     },
     "nunovelasco-creator/M_System": {
-      "status": "pending release catalog"
+      "status": "included_experimental",
+      "components": 1,
+      "runtime_contract": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "physical_validation": "pending",
+      "qualification_run": 50083414973,
+      "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
+      "pinned_sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426"
     },
     "nunovelasco-creator/M_Transmition": {
-      "status": "blocked: shared runtime review required",
-      "duplicate_ids": [],
-      "runtime_conflicts": [
-        "idrive7-renderd"
-      ]
+      "status": "included_experimental",
+      "components": 1,
+      "runtime_contract": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "physical_validation": "pending",
+      "qualification_run": 50083414973,
+      "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
+      "pinned_sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a"
     },
     "nunovelasco-creator/M_Engine": {
-      "status": "blocked: shared runtime review required",
-      "duplicate_ids": [],
-      "runtime_conflicts": [
-        "idrive7-renderd"
-      ]
+      "status": "included_experimental",
+      "components": 1,
+      "runtime_contract": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "physical_validation": "pending",
+      "qualification_run": 50083414973,
+      "qualification_commit": "f3802914e292f6e6e0df8b2d1d6e35b31c44bb1f",
+      "pinned_sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0"
     },
     "nunovelasco-creator/M_Healt": {
       "status": "included_experimental",
@@ -144,22 +163,25 @@
     "mgu-inputgate": "pinned experimental channel",
     "dyno": "nunovelasco-creator/M_Dyno",
     "ambient_config": "nunovelasco-creator/M_Led",
-    "live_data": "nunovelasco-creator/M_signals"
+    "live_data": "nunovelasco-creator/M_signals",
+    "zf8hp": "nunovelasco-creator/M_Transmition",
+    "live_adjustments": "nunovelasco-creator/M_Engine",
+    "sys_monitor": "nunovelasco-creator/M_System"
   },
   "oem_probe": {
     "version": "0.3.0",
-    "source_commit": "6ba5d7206296f19b568313c68b000855e66643f1",
+    "source_commit": "37502bcfa63a52b37a4f7021c296e54b80c30bac",
     "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-    "qualification_run": "50079615469",
+    "qualification_run": "50083821805",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
   },
   "oem_visibility_lab": {
     "version": "0.4.0",
-    "source_commit": "6ba5d7206296f19b568313c68b000855e66643f1",
+    "source_commit": "37502bcfa63a52b37a4f7021c296e54b80c30bac",
     "sha256": "28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053",
-    "qualification_run": "50079615469",
+    "qualification_run": "50083821805",
     "host_tests": "passed",
     "physical_validation": "pending"
   },
@@ -323,6 +345,36 @@
       },
       "mgu-inputgate": {
         "minimum": "1.1.0",
+        "selected": "1.2.2"
+      }
+    },
+    "zf8hp": {
+      "idrive7-renderd": {
+        "minimum": "2.1.18",
+        "selected": "2.1.19"
+      },
+      "mgu-inputgate": {
+        "minimum": "1.1.0",
+        "selected": "1.2.2"
+      }
+    },
+    "live_adjustments": {
+      "idrive7-renderd": {
+        "minimum": "2.1.18",
+        "selected": "2.1.19"
+      },
+      "mgu-inputgate": {
+        "minimum": "1.1.0",
+        "selected": "1.2.2"
+      }
+    },
+    "sys_monitor": {
+      "idrive7-renderd": {
+        "minimum": "2.1.7",
+        "selected": "2.1.19"
+      },
+      "mgu-inputgate": {
+        "minimum": "1.0.0",
         "selected": "1.2.2"
       }
     }
