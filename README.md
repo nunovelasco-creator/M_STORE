@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [a395bee1](https://github.com/nunovelasco-creator/M_STORE/commit/a395bee1a77d387089e0f2ec5899f1af723dc839) — 2026-12-17
+- **Latest change on main:** [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -41,6 +41,7 @@
 
 ### Recent changes
 
+- [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) · 2026-12-17 — Record verified M&#95;System candidate regression and packaging results
 - [a395bee1](https://github.com/nunovelasco-creator/M_STORE/commit/a395bee1a77d387089e0f2ec5899f1af723dc839) · 2026-12-17 — Register M&#95;Transmition as pending qualified source and upstream audit target
 - [c7ebebb8](https://github.com/nunovelasco-creator/M_STORE/commit/c7ebebb853021c5b87f989fc8d20ac9fc8b64e7a) · 2026-12-17 — Record successful M&#95;Engine source qualification; retain runtime publication gate
 - [3cbf82f5](https://github.com/nunovelasco-creator/M_STORE/commit/3cbf82f5ee848d64e4b015721d1d6e5eaa0b33d1) · 2026-12-17 — Include M&#95;System in 12-hour central upstream review
@@ -48,7 +49,6 @@
 - [26262a76](https://github.com/nunovelasco-creator/M_STORE/commit/26262a766dd0ca4c11461d1b4519bb90c9837c8e) · 2026-12-17 — Register M&#95;Engine pending qualification without enabling distribution
 - [d3083d9b](https://github.com/nunovelasco-creator/M_STORE/commit/d3083d9b72034392ed665a5aeca9eb14b406287e) · 2026-12-17 — Register M&#95;System source and pending qualification in central catalog
 - [f6c59403](https://github.com/nunovelasco-creator/M_STORE/commit/f6c594035a47337a2e7d3584f7777daf2c8a559f) · 2026-12-17 — Register M&#95;Scanner identity while preserving verified package and source
-- [c934b69c](https://github.com/nunovelasco-creator/M_STORE/commit/c934b69c3ed7de756f6e67c0c74e4d32d5db35db) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
