@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [02e00330](https://github.com/nunovelasco-creator/M_STORE/commit/02e003301c40ec757e8998ab6d3116e81ee8b942) — 2026-12-17
+- **Última alteração na main:** [6f0b6dbb](https://github.com/nunovelasco-creator/M_STORE/commit/6f0b6dbb77e041baa41394505ac8d38eb411dcd1) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -39,6 +39,7 @@
 
 ### Histórico recente / Recent changes
 
+- [6f0b6dbb](https://github.com/nunovelasco-creator/M_STORE/commit/6f0b6dbb77e041baa41394505ac8d38eb411dcd1) · 2026-12-17 — Include M&#95;LED in central upstream review
 - [02e00330](https://github.com/nunovelasco-creator/M_STORE/commit/02e003301c40ec757e8998ab6d3116e81ee8b942) · 2026-12-17 — Register M&#95;LED independent source and pending installation entry
 - [1a388623](https://github.com/nunovelasco-creator/M_STORE/commit/1a388623a9c763d4742f99bfbbd3b9490ae87b0a) · 2026-12-17 — Include M&#95;Dyno in central upstream conflict review
 - [1633cfcd](https://github.com/nunovelasco-creator/M_STORE/commit/1633cfcd3affaf4cbfe023e344988af2c550c702) · 2026-12-17 — Enable M&#95;Dyno independent release source after qualification
@@ -46,7 +47,6 @@
 - [23f5a1c2](https://github.com/nunovelasco-creator/M_STORE/commit/23f5a1c2aa4d75d235eca343f8faa4d1074c505a) · 2026-12-17 — Review exact M&#95;Cluster dependency reuse of published cluster-render 2.9.11
 - [f98820e8](https://github.com/nunovelasco-creator/M_STORE/commit/f98820e8612202b9b0d7382a935eae6d97b5c6d0) · 2026-12-17 — Test exact renderer reuse, ownership preservation and rejection of unrelated conflicts
 - [02b57491](https://github.com/nunovelasco-creator/M_STORE/commit/02b57491cfed9bba9df7bc973e55a8f823dcd699) · 2026-12-17 — Permit explicitly reviewed reuse of an already included renderer without replacing it
-- [d5490072](https://github.com/nunovelasco-creator/M_STORE/commit/d54900727c44af877af2450e9a1a50bc3daa8071) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
