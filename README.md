@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [b3539fa5](https://github.com/nunovelasco-creator/M_STORE/commit/b3539fa57247a0a565e9f16bb19b75d6043b94f4) — 2026-12-17
+- **Última alteração na main:** [612ed9d1](https://github.com/nunovelasco-creator/M_STORE/commit/612ed9d1bb19941cde1a49b8376e9afdadfee187) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -37,6 +37,7 @@
 
 ### Histórico recente / Recent changes
 
+- [612ed9d1](https://github.com/nunovelasco-creator/M_STORE/commit/612ed9d1bb19941cde1a49b8376e9afdadfee187) · 2026-12-17 — Document M&#95;Cluster Themes upstream baseline and pending integration
 - [b3539fa5](https://github.com/nunovelasco-creator/M_STORE/commit/b3539fa57247a0a565e9f16bb19b75d6043b94f4) · 2026-12-17 — Register M&#95;Cluster Themes as pending independent app
 - [f5a7e800](https://github.com/nunovelasco-creator/M_STORE/commit/f5a7e800c84fa69831e8bdf1febdb59ed6a7f8c9) · 2026-12-17 — Register M&#95;WarmUp verified release source in central catalog
 - [41f23d20](https://github.com/nunovelasco-creator/M_STORE/commit/41f23d20a04769c23b3ee4e798e36023a370870d) · 2026-12-17 — Sync verified public application catalogs
@@ -44,7 +45,6 @@
 - [aa4212f4](https://github.com/nunovelasco-creator/M_STORE/commit/aa4212f4ed2112fa7d4f59d8144b58e34107901a) · 2026-12-17 — Register M&#95;Dyno pending independent repository and verified package
 - [92f57d01](https://github.com/nunovelasco-creator/M_STORE/commit/92f57d019205d5fe0c71586758df43caf00c4233) · 2026-12-17 — Document M&#95;Service upstream baseline and pending integration
 - [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) · 2026-12-17 — Register M&#95;Service pending independent repository and verified package
-- [a1f6c2ee](https://github.com/nunovelasco-creator/M_STORE/commit/a1f6c2eea0fde73736c34370e08ee332ed172d11) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
