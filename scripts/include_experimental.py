@@ -76,7 +76,11 @@ def include_pinned_test_apps(catalog, status, previous, conf, loader=load_source
         'qualificationRun':50068022257,
         'qualificationCommit':'9d254a3fb51d5c3db36b5da8439801d75be7e2a0'}}
     upgrades=conf.get('experimentalPinnedAppUpgrades', {})
-    if upgrades not in ({}, approved_upgrade):
+    approved_foreground_upgrade = {'dyno': {'version':'1.7.3',
+        'sha256':'eeed4a896e3bf495a78ec5c6abe53ec574612b69f875794eaac678c9f3604f0a',
+        'qualificationRun':50071426312,
+        'qualificationCommit':'c0284cb4a9c8f26a053094ce0e9287a0700f994b'}}
+    if upgrades not in ({}, approved_upgrade, approved_foreground_upgrade):
         raise ValueError('Experimental upgrade approval does not match exact tested package')
     candidates=dict(CANDIDATES)
     for cid,upgrade in upgrades.items():

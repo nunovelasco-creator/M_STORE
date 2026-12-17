@@ -817,10 +817,10 @@
   },
   "experimentalPinnedAppUpgrades": {
     "dyno": {
-      "version": "1.7.2",
-      "sha256": "840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494",
-      "qualificationRun": 50068022257,
-      "qualificationCommit": "9d254a3fb51d5c3db36b5da8439801d75be7e2a0"
+      "version": "1.7.3",
+      "sha256": "eeed4a896e3bf495a78ec5c6abe53ec574612b69f875794eaac678c9f3604f0a",
+      "qualificationRun": 50071426312,
+      "qualificationCommit": "c0284cb4a9c8f26a053094ce0e9287a0700f994b"
     }
   },
   "withdrawnIds": [
