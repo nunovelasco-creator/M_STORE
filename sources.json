@@ -636,6 +636,10 @@
     {
       "repo": "nunovelasco-creator/M_WarmUp",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Service",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -694,8 +698,8 @@
       "repo": "nunovelasco-creator/M_Service",
       "id": "service",
       "title": "M_Service",
-      "description": "BMW CBS maintenance, custom intervals, wheels, 12 V battery, refuels, parts and milestones. Independent M_STORE adaptation pending; upstream Service 1.7.9 (MIT).",
-      "status": "Pending — independent repository and validated package"
+      "description": "BMW CBS maintenance, custom intervals, engine diagnostics, wheels, 12 V battery, refuels, parts and milestones. M_Service 1.7.10 branding on upstream 1.7.9; validated package pending.",
+      "status": "Pending — first verified release"
     },
     {
       "repo": "nunovelasco-creator/M_Dyno",
