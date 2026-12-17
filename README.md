@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [c969d099](https://github.com/nunovelasco-creator/M_STORE/commit/c969d09995cedd36f3d77c1c09444c20b58e8c6f) — 2026-12-17
+- **Latest change on main:** [a98e1a4d](https://github.com/nunovelasco-creator/M_STORE/commit/a98e1a4d041abb5555409ed519870885c445ca19) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [a98e1a4d](https://github.com/nunovelasco-creator/M_STORE/commit/a98e1a4d041abb5555409ed519870885c445ca19) · 2026-12-17 — Check deferred qualified app sources at final catalog stage without weakening no-downgrade guard
 - [c969d099](https://github.com/nunovelasco-creator/M_STORE/commit/c969d09995cedd36f3d77c1c09444c20b58e8c6f) · 2026-12-17 — Apply user-approved M&#95;OEM launcher icon to both lab entries &#40;0.4.1&#41;
 - [a3db006f](https://github.com/nunovelasco-creator/M_STORE/commit/a3db006fc8957438431b064b8302bc8ba3038e7d) · 2026-12-17 — Sync verified public application catalogs
 - [019ba6f1](https://github.com/nunovelasco-creator/M_STORE/commit/019ba6f11ff079833422f530523f25cc4b2673dc) · 2026-12-17 — Promote only exact owner-tested app binaries during catalog synchronization
@@ -52,7 +53,6 @@
 - [36f8989f](https://github.com/nunovelasco-creator/M_STORE/commit/36f8989f3027785ac77889725929b3c1ef6daccb) · 2026-12-17 — Sync verified public application catalogs
 - [37502bcf](https://github.com/nunovelasco-creator/M_STORE/commit/37502bcfa63a52b37a4f7021c296e54b80c30bac) · 2026-12-17 — Admit all three exact premium applications after qualification run 50083414973
 - [cdcaa182](https://github.com/nunovelasco-creator/M_STORE/commit/cdcaa18211bddbbd9d8db77bf1139bd17d062679) · 2026-12-17 — Sync verified public application catalogs
-- [6ba5d720](https://github.com/nunovelasco-creator/M_STORE/commit/6ba5d7206296f19b568313c68b000855e66643f1) · 2026-12-17 — Merge pull request &#35;14 from nunovelasco-creator/candidate/oem-visibility-lab
 
 <!-- M-DOCS:END -->
 
