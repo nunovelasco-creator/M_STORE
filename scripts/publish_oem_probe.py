@@ -15,8 +15,8 @@ from sync_catalog import api, verify_asset, read_url
 ROOT=Path(__file__).resolve().parents[1]
 REPO='nunovelasco-creator/M_STORE'
 CID='m-oem-probe'
-VERSION='0.2.0'
-TAG='m-oem-probe-0.2.0'
+VERSION='0.3.0'
+TAG='m-oem-probe-0.3.0'
 SRC=ROOT/'tools/oem_app_manager'
 NAME=CID+'@'+VERSION+'.tgz'
 def digest(data):
@@ -68,13 +68,13 @@ def main():
         raise ValueError('Unexpected existing probe from stable feed')
     prior=json.loads(Path(os.environ['M_STORE_PREVIOUS_CATALOG']).read_text())
     old=next((x for x in prior['components'] if x['id']==CID),None)
-    if old and (old['version'] not in ('0.1.0',VERSION) or (old['version']==VERSION and old['artifact']['sha256']!=sha)):
+    if old and (old['version'] not in ('0.1.0','0.2.0',VERSION) or (old['version']==VERSION and old['artifact']['sha256']!=sha)):
         raise ValueError('Refusing to change an existing probe binary/version')
     with tempfile.TemporaryDirectory() as td:
         file=Path(td)/NAME; file.write_bytes(blob)
         check=subprocess.run(['gh','release','view',TAG,'--repo',REPO],capture_output=True)
         if check.returncode:
-            gh('release','create',TAG,'--target',os.environ['GITHUB_SHA'],'--title','M_OEM Probe 0.2.0 (experimental read-only)','--notes','Owner-approved diagnostic only. Fixture tests passed; physical MGU validation pending. No OEM visibility changes. Source: '+os.environ['GITHUB_SHA'],'--latest=false')
+            gh('release','create',TAG,'--target',os.environ['GITHUB_SHA'],'--title','M_OEM Probe 0.3.0 (experimental read-only)','--notes','Owner-approved diagnostic only. Fixture tests passed; physical MGU validation pending. No OEM visibility changes. Source: '+os.environ['GITHUB_SHA'],'--latest=false')
         release=api(REPO+'/releases/tags/'+TAG)
         if release.get('draft') or release.get('prerelease'):
             raise ValueError('Release not published')
