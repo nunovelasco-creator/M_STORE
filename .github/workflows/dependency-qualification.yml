@@ -29,8 +29,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/dependency_discovery.py
+      - name: Stage qualified dependency catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/stage_dependencies.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: dependency-report
-          path: dependency-report.json
+          path: |
+            dependency-report.json
+            dependency-candidate.json
