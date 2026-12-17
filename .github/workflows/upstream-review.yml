@@ -38,6 +38,7 @@ jobs:
               ("M_FaultScanner", MONOREPO, "snapshot", PIN, "apps/dtc_scanner", "Reapply overlay against the pinned source; preserve real diagnostic data, warnings, reports and reversible display-only exclusions."),
               ("M_Healt", MONOREPO, "snapshot", PIN, "apps/car_vitals", "Preserve original telemetry, warnings, settings, app identity and M_HEALT branding."),
               ("M_signals", MONOREPO, "snapshot", PIN, "apps/live_data", "Preserve read-only diagnostic boundary, original logic and data, widget, local name and icon; block shared infrastructure changes."),
+              ("M_Led", MONOREPO, "snapshot", PIN, "apps/ambient_config", "Preserve original ambient functions, safeguards, local name and icon; block shared infrastructure and dependency conflicts."),
           ]
 
           def api(endpoint):
