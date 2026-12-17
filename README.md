@@ -5,7 +5,7 @@
 
 > Secção gerada automaticamente a partir do código, releases e catálogo. Não implica validação física no MGU. As secções descritivas abaixo mantêm o histórico do projeto.
 
-- **Última alteração na main:** [4ee8b212](https://github.com/nunovelasco-creator/M_STORE/commit/4ee8b21283533220f77dd1c8b1bec1001bb1ed8c) — 2026-12-17
+- **Última alteração na main:** [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) — 2026-12-17
 - **Código e histórico:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Testes / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### Catálogo M_STORE — estado publicado
@@ -35,14 +35,14 @@
 
 ### Histórico recente / Recent changes
 
+- [945f2fc1](https://github.com/nunovelasco-creator/M_STORE/commit/945f2fc139c819c1935e5fca457cd0fd5457da59) · 2026-12-17 — Register M&#95;Service pending independent repository and verified package
+- [a1f6c2ee](https://github.com/nunovelasco-creator/M_STORE/commit/a1f6c2eea0fde73736c34370e08ee332ed172d11) · 2026-12-17 — Sync verified public application catalogs
 - [4ee8b212](https://github.com/nunovelasco-creator/M_STORE/commit/4ee8b21283533220f77dd1c8b1bec1001bb1ed8c) · 2026-12-17 — Register M&#95;WarmUp as pending independent app without installable artifact
 - [771d07f2](https://github.com/nunovelasco-creator/M_STORE/commit/771d07f22778ff10138b57af74e91ff36e0435cd) · 2026-12-17 — docs: document sole approved M&#95;Tube Alpha 3 baseline and current store catalog
 - [3444f68e](https://github.com/nunovelasco-creator/M_STORE/commit/3444f68e589aa19f93f43eb52b14035b5e435de7) · 2026-12-17 — Sync verified public application catalogs
 - [626f6f44](https://github.com/nunovelasco-creator/M_STORE/commit/626f6f447b2ef3e7a05bed416ce900900d871418) · 2026-12-17 — Pin M&#95;Tube Alpha 3 as sole approved catalog edition and withdraw other variants
 - [2cf8d715](https://github.com/nunovelasco-creator/M_STORE/commit/2cf8d7158d0612050da353e72f273591ad348bdc) · 2026-12-17 — Sync verified public application catalogs
 - [ea003336](https://github.com/nunovelasco-creator/M_STORE/commit/ea003336c282269ec0609fe0d7c0c8d4cb958b2b) · 2026-12-17 — Sync M&#95;Redline 2.1.30 hybrid readout fix
-- [ec9b3b9c](https://github.com/nunovelasco-creator/M_STORE/commit/ec9b3b9ce0db80aea70c04787709eee04bb4ca65) · 2026-12-17 — Sync verified public application catalogs
-- [ceb0371a](https://github.com/nunovelasco-creator/M_STORE/commit/ceb0371a00cf994f63c8b3a4e5cbfe6741573f8a) · 2026-12-17 — Sync M&#95;Redline 2.1.29 ID7 compatibility fix
 
 <!-- M-DOCS:END -->
 
