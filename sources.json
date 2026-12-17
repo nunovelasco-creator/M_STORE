@@ -648,6 +648,10 @@
     {
       "repo": "nunovelasco-creator/M_Cluster",
       "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Dyno",
+      "required": false
     }
   ],
   "sharedRuntimeIds": [
@@ -713,8 +717,8 @@
       "repo": "nunovelasco-creator/M_Dyno",
       "id": "dyno",
       "title": "M_Dyno",
-      "description": "Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Independent adaptation pending.",
-      "status": "Pending — independent repository and validated package"
+      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Independent package qualification in progress.",
+      "status": "Pending — first verified release"
     },
     {
       "repo": "nunovelasco-creator/M_Cluster",
