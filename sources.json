@@ -757,8 +757,8 @@
       "repo": "nunovelasco-creator/M_System",
       "id": "sys_monitor",
       "title": "M_System",
-      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later), upstream hexlay/idrive7-system-monitor at 145ca1f72b1e3e13ea9b2fb33ab3300700378077. Original logic and ID retained; approved icon and name integrated. Original regression tests, SDK-free package and shared runtime qualification pending.",
-      "status": "Pending — source and branding integrated; qualification and verified package required"
+      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later). Original logic and sys_monitor ID retained, approved icon and name integrated. Original regressions on Node 8.9.4, 8.16.2 and 22 and SDK-free candidate packaging passed in run 50059939419; exact shared runtime compatibility and publication pending.",
+      "status": "Pending — regression and candidate package passed; shared runtime qualification pending"
     },
     {
       "repo": "nunovelasco-creator/M_Engine",
