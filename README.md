@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [6ba5d720](https://github.com/nunovelasco-creator/M_STORE/commit/6ba5d7206296f19b568313c68b000855e66643f1) — 2026-12-17
+- **Latest change on main:** [cdcaa182](https://github.com/nunovelasco-creator/M_STORE/commit/cdcaa18211bddbbd9d8db77bf1139bd17d062679) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -17,33 +17,35 @@
 | M&#95;Tube Player | 1.2.0 | Dependency |
 | M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependency |
 | Maps on cluster | 2.9.8 | Dependency |
-| M&#95;Cluster | 0.19.12 | Available in catalog |
+| M&#95;Cluster | 0.19.13 | Available in catalog |
 | M&#95;edrive | 2.11.28 | Available in catalog |
 | M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Available in catalog |
 | M&#95;Redline | 2.1.31 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
-| M&#95;Service | 1.7.11 | Available in catalog |
+| M&#95;Service | 1.7.12 | Available in catalog |
 | M&#95;WarmUp | 1.12.14 | Available in catalog |
 | M&#95;OEM Probe | 0.3.0 | Dependency |
+| M&#95;OEM Visibility Lab | 0.4.0 | Available in catalog |
 | M&#95;HEALT | 2.28.19 | Experimental — physical validation pending |
-| M&#95;Scanner | 2.15.17 | Experimental — physical validation pending |
+| M&#95;Scanner | 2.15.18 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
 | mgu-inputgate | 1.2.2 | Dependency |
-| M&#95;Dyno | 1.7.3 | Available in catalog |
-| M&#95;LED | 2.8.17 | Available in catalog |
-| M&#95;signals | 1.2.21 | Available in catalog |
+| M&#95;Dyno | 1.7.4 | Available in catalog |
+| M&#95;LED | 2.8.18 | Available in catalog |
+| M&#95;signals | 1.2.22 | Available in catalog |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;System | — | Pending — regression and candidate package passed; shared runtime qualification pending |
-| M&#95;Engine | — | Pending — published source awaiting exact runtime qualification |
-| M&#95;Transmition | — | Renderer compatibility review |
+| M&#95;System | — | Pending — candidate qualified; release not published |
+| M&#95;Engine | — | Pending — exact shared runtime review |
+| M&#95;Transmition | — | Blocked — shared runtime review required |
 
 [JSON catalog](catalog.json) · [Sync status](status.json) · [Upstream policy](UPSTREAM_POLICY.md) · [Installation channel](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Recent changes
 
+- [cdcaa182](https://github.com/nunovelasco-creator/M_STORE/commit/cdcaa18211bddbbd9d8db77bf1139bd17d062679) · 2026-12-17 — Sync verified public application catalogs
 - [6ba5d720](https://github.com/nunovelasco-creator/M_STORE/commit/6ba5d7206296f19b568313c68b000855e66643f1) · 2026-12-17 — Merge pull request &#35;14 from nunovelasco-creator/candidate/oem-visibility-lab
 - [e4656be9](https://github.com/nunovelasco-creator/M_STORE/commit/e4656be9dfc2fb930f46672a369c196085d65664) · 2026-12-17 — Approve exact premium icon packages after host qualification run 50078947779
 - [24398af5](https://github.com/nunovelasco-creator/M_STORE/commit/24398af57010a19aad3220972e373f5657c2df22) · 2026-12-17 — Synchronize approved premium icon releases with existing qualification gates
@@ -51,7 +53,6 @@
 - [f51828cc](https://github.com/nunovelasco-creator/M_STORE/commit/f51828cc006bc85b861d8783558e9769fce9ce9a) · 2026-12-17 — Merge pull request &#35;13 from nunovelasco-creator/candidate/oem-probe-v030
 - [0b4e0b77](https://github.com/nunovelasco-creator/M_STORE/commit/0b4e0b771fe1e70bcbdfeb01d17e73020374ac23) · 2026-12-17 — Sync verified public application catalogs
 - [e4a0a071](https://github.com/nunovelasco-creator/M_STORE/commit/e4a0a071aa1df73a8909f6f5e320010b79c07bdf) · 2026-12-17 — Merge pull request &#35;12 from nunovelasco-creator/candidate/oem-probe-v020
-- [b98820ee](https://github.com/nunovelasco-creator/M_STORE/commit/b98820ee4277baccb502ece3c1e0fb66c6683e10) · 2026-12-17 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
