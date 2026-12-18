@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [1ad39656](https://github.com/nunovelasco-creator/M_STORE/commit/1ad3965635a3bce62978909ea72cebfe0628259d) — 2026-12-18
+- **Latest change on main:** [65e89e2e](https://github.com/nunovelasco-creator/M_STORE/commit/65e89e2e635548e0e26d8d2b4ac3db3039b2852f) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -25,7 +25,7 @@
 | M&#95;Service | 1.7.14 | Available in catalog |
 | M&#95;WarmUp | 1.12.17 | Available in catalog |
 | M&#95;OEM Probe | 0.3.0 | Dependency |
-| M&#95;OEM Visibility Lab | 0.4.2 | Available in catalog |
+| M&#95;OEM Visibility Lab | 0.4.3 | Available in catalog |
 | M&#95;HEALT | 2.28.23 | Experimental — physical validation pending |
 | M&#95;Scanner | 2.15.20 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
@@ -45,14 +45,14 @@
 
 ### Recent changes
 
+- [65e89e2e](https://github.com/nunovelasco-creator/M_STORE/commit/65e89e2e635548e0e26d8d2b4ac3db3039b2852f) · 2026-12-18 — Qualify and publish owner-requested M&#95;Rline Diag 2.1.36
+- [3de11c98](https://github.com/nunovelasco-creator/M_STORE/commit/3de11c987f5d454dd7562885ce713028e3a0973d) · 2026-12-18 — Sync verified public application catalogs
 - [1ad39656](https://github.com/nunovelasco-creator/M_STORE/commit/1ad3965635a3bce62978909ea72cebfe0628259d) · 2026-12-18 — Fix M&#95;OEM Visibility Lab foreground launch &#40;0.4.3&#41;
 - [7e40652a](https://github.com/nunovelasco-creator/M_STORE/commit/7e40652a9f1fc0fb3512a1f9007df811e2200618) · 2026-12-18 — Publish native-size ID7 app launcher packages
 - [5ecf905a](https://github.com/nunovelasco-creator/M_STORE/commit/5ecf905a6f545fbac5002f93307e70e91ed82425) · 2026-12-18 — Normalize ID7 launcher assets and preserve exact package payloads
 - [6797371f](https://github.com/nunovelasco-creator/M_STORE/commit/6797371fc710f7cb476ddcd6ed14f8cfccdf7552) · 2026-12-18 — Sync verified public application catalogs
 - [afa94103](https://github.com/nunovelasco-creator/M_STORE/commit/afa94103f18409b764eb2b82e09c742b33eadc0d) · 2026-12-17 — Sync verified public application catalogs
 - [1d49ce17](https://github.com/nunovelasco-creator/M_STORE/commit/1d49ce179676ed558c296f31f235192e2ef31301) · 2026-12-17 — Pin verified M&#95;Tube Alpha 3 and M&#95;Redline HD packages for central distribution
-- [c620fbb8](https://github.com/nunovelasco-creator/M_STORE/commit/c620fbb8f5a484e5584805306d1e5f80928a75a5) · 2026-12-17 — Admit six exact source-qualified HD launcher upgrades without changing runtime pins
-- [9017cc83](https://github.com/nunovelasco-creator/M_STORE/commit/9017cc83c5d3762e2d04c9b8ed4413da6aab136a) · 2026-12-17 — Build immutable HD upgrades of exact installed Alpha 3 and Redline packages
 
 <!-- M-DOCS:END -->
 
