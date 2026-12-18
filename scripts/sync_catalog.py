@@ -198,6 +198,26 @@ def verify_retained_entry(c):
     if repo not in (OWNER+'/M_STORE', OWNER+'/M_Healt', OWNER+'/M_FaultScanner'):
         raise ValueError('Unapproved retained package source: '+repo)
     indices={}
+    # This diagnostic app is retained, not a dependency candidate. Permit only
+    # its exact owner-approved package and icon in this retained-entry path.
+    diag_tag = 'm-rline-diag-2.1.38'
+    if repo == OWNER+'/M_STORE' and parts[5:-1] == [diag_tag]:
+        if (c.get('id'), c.get('kind'), c.get('version'), art.get('name'),
+                art.get('sha256'), art.get('size'), c.get('iconSha256')) != (
+                'redline', 'app', '2.1.38', 'redline@2.1.38.tgz',
+                '0e556fcbf42b48e69d1285291923ef3f0d5b13184ea9f1e1ff4c597592c03746',
+                1568754, '4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2'):
+            raise ValueError('Unexpected retained diagnostic pin')
+        if c.get('icon') != 'https://github.com/'+repo+'/releases/download/'+diag_tag+'/redline.png':
+            raise ValueError('Unexpected retained diagnostic icon URL')
+        release = api(repo+'/releases/tags/'+diag_tag)
+        if release.get('draft') or release.get('prerelease') is not True or release.get('tag_name') != diag_tag:
+            raise ValueError('Unexpected retained diagnostic release metadata')
+        assets = [a for a in release.get('assets', []) if a.get('state') == 'uploaded']
+        for name in (art['name'], 'redline.png'):
+            if sum(a.get('name') == name for a in assets) != 1:
+                raise ValueError('Missing or duplicate retained diagnostic asset: '+name)
+        indices[diag_tag] = {a['name']: a for a in assets if a['name'] in (art['name'], 'redline.png')}
     asset=resolve_asset(repo,art['url'],art['name'],indices)
     verify_asset(asset,art['sha256'],art['size'])
     if c.get('icon') and c.get('iconSha256'):
