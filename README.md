@@ -62,7 +62,7 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [2fadd326](https://github.com/nunovelasco-creator/M_STORE/commit/2fadd32692f6e3dca74ab492c7c569a719687ce1) — 2026-12-18
+- **Latest change on main:** [595dac2a](https://github.com/nunovelasco-creator/M_STORE/commit/595dac2a90178066b77b997ab3c890ccf35f4577) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -102,6 +102,7 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 ### Recent changes
 
+- [595dac2a](https://github.com/nunovelasco-creator/M_STORE/commit/595dac2a90178066b77b997ab3c890ccf35f4577) · 2026-12-18 — Verify retained qualified diagnostic during launcher reuse without accepting arbitrary prereleases
 - [2fadd326](https://github.com/nunovelasco-creator/M_STORE/commit/2fadd32692f6e3dca74ab492c7c569a719687ce1) · 2026-12-18 — Admit exact previously qualified M&#95;System CPU Log 1.0.13 pin in catalog synchronization
 - [765cb43b](https://github.com/nunovelasco-creator/M_STORE/commit/765cb43b8d84b6fa6802b186d42cbc6c6be17436) · 2026-12-18 — Fix central validation of exact qualified Redline diagnostic 2.1.38 without relaxing prerelease checks
 - [7a11f395](https://github.com/nunovelasco-creator/M_STORE/commit/7a11f395bc06454e570c9e2ff2e75b7852bbbbf9) · 2026-12-18 — docs: showcase all approved HD app icons and refresh central catalog status
@@ -109,7 +110,6 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 - [b2dae7e7](https://github.com/nunovelasco-creator/M_STORE/commit/b2dae7e79577132304b96f367ba92903cdb362ae) · 2026-12-18 — Point both Store channels to the original qualified M&#95;System CPU Log archive
 - [2ed97de1](https://github.com/nunovelasco-creator/M_STORE/commit/2ed97de1f099949c50d0de423665ee78cb9ccd0c) · 2026-12-18 — Publish the qualified M&#95;System update without changing other release entries
 - [c8f54c7b](https://github.com/nunovelasco-creator/M_STORE/commit/c8f54c7b6521f0523b446a9f2257169f500b9559) · 2026-12-18 — Qualify M&#95;System 1.0.13 in the existing Store channel
-- [d4b91a27](https://github.com/nunovelasco-creator/M_STORE/commit/d4b91a27e0375507952ec406d05e91301e0e27ea) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.38 experimental &#40;verified&#41;
 
 <!-- M-DOCS:END -->
 
