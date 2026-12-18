@@ -19,6 +19,14 @@ OWNER = 'nunovelasco-creator'
 MAX_CATALOG = 2 * 1024 * 1024
 TOKEN = os.environ.get('GITHUB_TOKEN', '')
 
+# Owner-approved, independently built experimental release; no general prerelease bypass.
+REDLINE_EXPERIMENT = (OWNER+'/M_STORE', 'm-redline-2.1.33')
+REDLINE_EXPERIMENT_ASSETS = {
+    'catalog.json': ('09aa727833b7815c3d915c92bc5f8b4c145f6e0b1328eb26b35aebafea0ad147',1480),
+    'redline.png': ('ba0cdeeea562bd9718de0ac2b69b69a88207be6f7d605ca54ab807323403a0ec',6187),
+    'redline@2.1.33.tgz': ('704547586aa501d7f422b630a471e94f5a395714245f4ba7dfaae05dd37467d6',1546624),
+}
+
 def read_url(url, limit, api=False):
     parsed = urllib.parse.urlparse(url)
     if parsed.scheme != 'https' or parsed.hostname not in ('github.com','api.github.com','raw.githubusercontent.com'):
@@ -39,9 +47,15 @@ def api(path):
 
 def artifact_index(repo, tag, initial=None):
     release = initial if initial is not None else api(repo+'/releases/tags/'+urllib.parse.quote(tag,safe=''))
-    if release.get('draft') or release.get('prerelease'):
+    if release.get('draft') or (release.get('prerelease') and (repo,tag)!=REDLINE_EXPERIMENT):
         raise ValueError('Not a published stable catalog release: '+repo+'/'+tag)
-    return {a['name']:a for a in release.get('assets',[]) if a.get('state')=='uploaded'}
+    indexed={a['name']:a for a in release.get('assets',[]) if a.get('state')=='uploaded'}
+    if (repo,tag)==REDLINE_EXPERIMENT:
+        if not release.get('prerelease') or set(indexed)!=set(REDLINE_EXPERIMENT_ASSETS):
+            raise ValueError('Unexpected Redline experimental release metadata')
+        for name,(sha,size) in REDLINE_EXPERIMENT_ASSETS.items():
+            verify_asset(indexed[name],sha,size)
+    return indexed
 
 def resolve_asset(repo, url, name, indices):
     p = urllib.parse.urlparse(url)
@@ -115,6 +129,12 @@ def load_source(repo, tag='catalog'):
             except (ValueError, KeyError):
                 c.pop('icon',None);c.pop('iconSha256',None)
         result.append(c)
+    if (repo,tag)==REDLINE_EXPERIMENT:
+        if (len(result)!=1 or result[0]['id']!='redline' or result[0]['version']!='2.1.33'
+                or result[0]['kind']!='app' or result[0].get('requires')!={'idrive7-renderd':'2.1.19'}
+                or set(result[0].get('mguHmi',[]))!={'ID7','ID8'}
+                or 'Experimental' not in result[0].get('description','')):
+            raise ValueError('Unexpected Redline experimental app contract')
     return result
 
 def version_tuple(v):
@@ -197,13 +217,25 @@ def retained_components(src):
         result.append(verify_retained_entry(c))
     return result
 
+def check_previous_sources(old, status, conf):
+    # Stage one intentionally defers exact-pinned app sources. Their packages are
+    # verified and added by include_experimental, which enforces final dependency
+    # validation and validate_no_downgrade against the complete previous catalog.
+    deferred=set(conf.get('experimentalAppSources',{}).values())
+    deferred.update(conf.get('experimentalPinnedAppSources',{}).values())
+    deferred.update(r['repo'] for r in conf.get('experimentalAdditionalAppPins',{}).values())
+    for repo,st in old.get('sources',{}).items():
+        if st.get('status')=='included' and repo not in deferred and status.get(repo,{}).get('status')!='included':
+            raise ValueError('Previously included source no longer eligible: '+repo)
+
 def main():
     conf=json.loads((ROOT/'sources.json').read_text())
     loaded=[]
     for src in conf['sources']:
         repo=src['repo']
         # Experimental app-only pins are resolved after the existing runtime set.
-        if repo in conf.get('experimentalPinnedAppSources', {}).values():
+        if (repo in conf.get('experimentalPinnedAppSources', {}).values()
+                or repo in {r['repo'] for r in conf.get('experimentalAdditionalAppPins',{}).values()}):
             loaded.append((repo, None))
             continue
         entries=retained_components(src) if 'retainedComponents' in src else (load_source(repo,src['catalogTag']) if src.get('catalogTag') else load_source(repo))
@@ -249,9 +281,7 @@ def main():
     prev=ROOT/'status.json'
     if prev.exists():
         old=json.loads(prev.read_text())
-        for repo,st in old.get('sources',{}).items():
-            if st.get('status')=='included' and repo not in conf.get('experimentalAppSources',{}).values() and status.get(repo,{}).get('status')!='included':
-                raise ValueError('Previously included source no longer eligible: '+repo)
+        check_previous_sources(old, status, conf)
     for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
         p=ROOT/name; tmp=p.with_suffix('.tmp')
         tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')

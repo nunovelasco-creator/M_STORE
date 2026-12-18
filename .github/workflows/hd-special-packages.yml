@@ -1,0 +1,48 @@
+name: Prepare exact HD launcher upgrades
+on:
+  push:
+    branches: [main]
+    paths: ['scripts/build_hd_special.py', '.github/workflows/hd-special-packages.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: hd-special-packages
+  cancel-in-progress: false
+jobs:
+  qualify-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Repack exact previously distributed Alpha 3 and Redline builds
+        run: python scripts/build_hd_special.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hd-special-verified
+          path: hd-special-dist/
+          if-no-files-found: error
+      - name: Publish new immutable versions and verify release digests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=hd-launchers-20261217
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" hd-special-dist/* --target "$GITHUB_SHA" --title "M_Tube Alpha 3 and M_Redline HD launchers" --notes "Icon-only updates from exact previously distributed packages. Every other archive file was compared byte for byte; version metadata updated. Physical MGU validation pending." --latest=false
+          fi
+          python - <<'PY'
+          import hashlib,json,subprocess
+          from pathlib import Path
+          assets={a['name']:a for a in json.loads(subprocess.check_output(['gh','release','view','hd-launchers-20261217','--json','assets']))['assets']}
+          for p in Path('hd-special-dist').iterdir():
+              a=assets[p.name]
+              assert a['size']==p.stat().st_size
+          PY
+          mkdir served-hd
+          gh release download "$tag" --dir served-hd
+          for f in hd-special-dist/*; do cmp "$f" "served-hd/$(basename "$f")"; done

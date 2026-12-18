@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) — 2026-12-17
+- **Latest change on main:** [afa94103](https://github.com/nunovelasco-creator/M_STORE/commit/afa94103f18409b764eb2b82e09c742b33eadc0d) — 2026-12-17
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -17,40 +17,42 @@
 | M&#95;Tube Player | 1.2.0 | Dependency |
 | M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependency |
 | Maps on cluster | 2.9.8 | Dependency |
-| M&#95;Cluster | 0.19.12 | Available in catalog |
-| M&#95;edrive | 2.11.28 | Available in catalog |
-| M&#95;Tube V2.0 Alpha 3 | 2.0.3 | Available in catalog |
-| M&#95;Redline | 2.1.30 | Available in catalog |
+| M&#95;Cluster | 0.19.14 | Available in catalog |
+| M&#95;edrive | 2.11.30 | Available in catalog |
+| M&#95;Tube V2.0 Alpha 3 | 2.0.4 | Available in catalog |
+| M&#95;Redline | 2.1.34 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
-| M&#95;Service | 1.7.11 | Available in catalog |
-| M&#95;WarmUp | 1.12.14 | Available in catalog |
-| M&#95;HEALT | 2.28.17 | Experimental — physical validation pending |
-| M&#95;Scanner | 2.15.16 | Experimental — physical validation pending |
+| M&#95;Service | 1.7.13 | Available in catalog |
+| M&#95;WarmUp | 1.12.16 | Available in catalog |
+| M&#95;OEM Probe | 0.3.0 | Dependency |
+| M&#95;OEM Visibility Lab | 0.4.2 | Available in catalog |
+| M&#95;HEALT | 2.28.22 | Experimental — physical validation pending |
+| M&#95;Scanner | 2.15.19 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
 | mgu-inputgate | 1.2.2 | Dependency |
-| M&#95;Dyno | 1.7.1 | Available in catalog |
-| M&#95;LED | 2.8.17 | Available in catalog |
-| M&#95;signals | 1.2.21 | Available in catalog |
+| M&#95;Dyno | 1.7.5 | Available in catalog |
+| M&#95;LED | 2.8.19 | Available in catalog |
+| M&#95;signals | 1.2.23 | Available in catalog |
+| M&#95;Transmition | 1.5.24 | Available in catalog |
+| M&#95;Engine | 0.9.30 | Available in catalog |
+| M&#95;System | 1.0.12 | Available in catalog |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
-| M&#95;System | — | Pending — regression and candidate package passed; shared runtime qualification pending |
-| M&#95;Engine | — | Pending — published source awaiting exact runtime qualification |
-| M&#95;Transmition | — | Renderer compatibility review |
 
 [JSON catalog](catalog.json) · [Sync status](status.json) · [Upstream policy](UPSTREAM_POLICY.md) · [Installation channel](https://github.com/nunovelasco-creator/M_STORE/releases/tag/catalog)
 
 ### Recent changes
 
-- [cdb7ac8f](https://github.com/nunovelasco-creator/M_STORE/commit/cdb7ac8fdd12ec33273b8179f71e15b529ce8cab) · 2026-12-17 — Approve only the exact qualified M&#95;Dyno 1.7.2 icon update for the existing experimental Store slot
-- [6d985917](https://github.com/nunovelasco-creator/M_STORE/commit/6d985917d525924f0564de6aab2220eaad87d018) · 2026-12-17 — Sync verified public application catalogs
-- [ff488418](https://github.com/nunovelasco-creator/M_STORE/commit/ff488418bdc31ff7afa8c04d542ab49c6302e025) · 2026-12-17 — Sync verified public application catalogs
-- [3e5f48f0](https://github.com/nunovelasco-creator/M_STORE/commit/3e5f48f018e0b7651572d502ec339941570a0f46) · 2026-12-17 — Record verified M&#95;System candidate regression and packaging results
-- [a395bee1](https://github.com/nunovelasco-creator/M_STORE/commit/a395bee1a77d387089e0f2ec5899f1af723dc839) · 2026-12-17 — Register M&#95;Transmition as pending qualified source and upstream audit target
-- [c7ebebb8](https://github.com/nunovelasco-creator/M_STORE/commit/c7ebebb853021c5b87f989fc8d20ac9fc8b64e7a) · 2026-12-17 — Record successful M&#95;Engine source qualification; retain runtime publication gate
-- [3cbf82f5](https://github.com/nunovelasco-creator/M_STORE/commit/3cbf82f5ee848d64e4b015721d1d6e5eaa0b33d1) · 2026-12-17 — Include M&#95;System in 12-hour central upstream review
-- [e71bd682](https://github.com/nunovelasco-creator/M_STORE/commit/e71bd68260c4219ec04f22bc1e4cf46989191cc3) · 2026-12-17 — Include M&#95;Engine in central upstream review
+- [afa94103](https://github.com/nunovelasco-creator/M_STORE/commit/afa94103f18409b764eb2b82e09c742b33eadc0d) · 2026-12-17 — Sync verified public application catalogs
+- [1d49ce17](https://github.com/nunovelasco-creator/M_STORE/commit/1d49ce179676ed558c296f31f235192e2ef31301) · 2026-12-17 — Pin verified M&#95;Tube Alpha 3 and M&#95;Redline HD packages for central distribution
+- [c620fbb8](https://github.com/nunovelasco-creator/M_STORE/commit/c620fbb8f5a484e5584805306d1e5f80928a75a5) · 2026-12-17 — Admit six exact source-qualified HD launcher upgrades without changing runtime pins
+- [9017cc83](https://github.com/nunovelasco-creator/M_STORE/commit/9017cc83c5d3762e2d04c9b8ed4413da6aab136a) · 2026-12-17 — Build immutable HD upgrades of exact installed Alpha 3 and Redline packages
+- [60f4af99](https://github.com/nunovelasco-creator/M_STORE/commit/60f4af99f315047166473d94db55b6372acea219) · 2026-12-17 — Integrate approved HD branding and record main application integration
+- [143d0e95](https://github.com/nunovelasco-creator/M_STORE/commit/143d0e9588169427252f1cb7575549f75e980932) · 2026-12-17 — Sync verified public application catalogs
+- [25b38715](https://github.com/nunovelasco-creator/M_STORE/commit/25b387158062584c1ead1d531a724db79e115a15) · 2026-12-17 — Permit only exact owner-approved Redline 2.1.33 prerelease with pinned asset digests
+- [ff97da44](https://github.com/nunovelasco-creator/M_STORE/commit/ff97da440c64aa29a7990496978894dfa9351b8c) · 2026-12-17 — Distribute owner-approved M&#95;Redline 2.1.33 lossless HUD experiment via verified catalog
 
 <!-- M-DOCS:END -->
 

@@ -1,0 +1,37 @@
+{
+  "id": "m-oem-probe",
+  "kind": "tool",
+  "version": "0.3.0",
+  "title": "M_OEM Probe",
+  "description": "Read-only M Laptimer RHMI private-field simulation. No OEM writes or actual icon visibility changes.",
+  "mguHmi": [
+    "ID7"
+  ],
+  "requires": {
+    "mgu-deploy": "0.7.0"
+  },
+  "files": [
+    {
+      "path": "inventory.js",
+      "mode": "0644"
+    },
+    {
+      "path": "probe.js",
+      "mode": "0644"
+    }
+  ],
+  "units": [],
+  "enable": [],
+  "recmgr": [],
+  "restart": [],
+  "activate": [
+    "node",
+    "probe.js",
+    "scan"
+  ],
+  "deactivate": [
+    "node",
+    "probe.js",
+    "clear"
+  ]
+}

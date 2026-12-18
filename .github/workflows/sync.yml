@@ -31,16 +31,21 @@ jobs:
         uses: actions/checkout@v4
         with:
           repository: nunovelasco-creator/M_Redline
-          ref: 5472b791f2b18d9bc9c38fc104301a12f31db47e
+          ref: d33efee81bffa992eb12c994ad2feb9313ce7e73
           path: .redline-build
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '8.16.2'
       - name: Build and verify M_Redline package
         run: |
           cd .redline-build
           node kit/tools/test_m_redline_pacing.js
+          node kit/tools/test_redline_lossless_delta.js
+          node kit/tools/test_redline_hud.js
+          node kit/tools/test_redline_running.js
+          node kit/tools/test_redline_hud_nav.js
+          node kit/tools/test_redline_hud_cache.js
           node --check apps/redline/main.js
           node --check apps/redline/hud.js
           python3 kit/tools/build.py --store-no-sdk redline
@@ -49,22 +54,43 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=m-redline-2.1.26
+          tag=m-redline-2.1.33
+          set -euo pipefail
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" --target main --title "M_Redline 2.1.26 experimental" --notes "Source: https://github.com/nunovelasco-creator/M_Redline/tree/5472b791f2b18d9bc9c38fc104301a12f31db47e. SDK-free package; on-car validation pending." --latest=false
+            gh release create "$tag" .redline-build/dist/redline@2.1.33.tgz .redline-build/dist/redline.png .redline-build/dist/catalog.json --target "$GITHUB_SHA" --title "M_Redline 2.1.33 HUD Experimental" --notes "Source: https://github.com/nunovelasco-creator/M_Redline/tree/d33efee81bffa992eb12c994ad2feb9313ce7e73. Lossless HUD transport with original Classic option; Node 8 regression-tested; physical validation pending. Previous releases retained." --prerelease --latest=false
           fi
-          for file in .redline-build/dist/redline@2.1.26.tgz .redline-build/dist/redline.png .redline-build/dist/catalog.json; do
-            name="$(basename "$file")"
-            if ! gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"; then
-              gh release upload "$tag" "$file"
-            fi
+          for name in redline@2.1.33.tgz redline.png catalog.json; do
+            gh release view "$tag" --json assets --jq '.assets[].name' | grep -Fxq "$name"
           done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - name: Read and verify upstream catalogs
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           cp catalog.json "$RUNNER_TEMP/m-store-previous.json"
           python scripts/sync_catalog.py
+      - name: Build, test and verify read-only OEM probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+        run: python scripts/publish_oem_probe.py
+      - name: Checkout exact target deploy linker for OEM lab regression
+        uses: actions/checkout@v4
+        with:
+          repository: robertnisipeanu/mgu-store
+          ref: mgu-deploy@0.8.47
+          path: .oem-deploy-test
+          persist-credentials: false
+      - name: Build, test and verify disposable OEM visibility lab
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+          M_STORE_PREVIOUS_CATALOG: ${{ runner.temp }}/m-store-previous.json
+          M_OEM_DEPLOY_TEST_ROOT: ${{ github.workspace }}/.oem-deploy-test
+        run: python scripts/publish_oem_visibility_lab.py
       - name: Include verified experimental test entries
         env:
           GITHUB_TOKEN: ${{ github.token }}

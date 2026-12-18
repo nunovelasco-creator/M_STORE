@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "components": [
+    {
+      "id": "m-oem-probe",
+      "kind": "tool",
+      "path": "tools/oem_app_manager",
+      "optional": true,
+      "uninstallable": true,
+      "mguHmi": [
+        "ID7"
+      ]
+    }
+  ]
+}

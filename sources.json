@@ -58,14 +58,14 @@
         },
         {
           "id": "m_tube_v2",
-          "version": "2.0.3",
-          "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
+          "version": "2.0.4",
+          "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
           "entry": {
             "id": "m_tube_v2",
             "kind": "app",
             "title": "M_Tube V2.0 Alpha 3",
             "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
-            "version": "2.0.3",
+            "version": "2.0.4",
             "mguHmi": [
               "ID7"
             ],
@@ -78,13 +78,13 @@
               "m-tube-sabr-player": "1.0.0"
             },
             "artifact": {
-              "name": "m_tube_v2@2.0.3.tgz",
-              "size": 1723834,
-              "sha256": "f47b2c166b48da37a3d797484b8724fedc76c27329cff09b904fac142bf8d716",
-              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/m_tube_v2%402.0.3.tgz"
+              "name": "m_tube_v2@2.0.4.tgz",
+              "size": 1803619,
+              "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2%402.0.4.tgz"
             },
-            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-39d85cf4450bee2fd30b/icon-3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6.png",
-            "iconSha256": "3ebd83e2cc729c090467c3bc0d03c4844dc2dda8db11d85c67c2d2bb74d0b0f6",
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2.png",
+            "iconSha256": "42f669ff13d24de6ddfa685e431c5442c6c212e98697245d1213d7a816e42142",
             "optional": true,
             "texts": {
               "pt": {
@@ -625,9 +625,48 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
-      "catalogTag": "m-redline-2.1.26",
-      "sourceCommit": "5472b791f2b18d9bc9c38fc104301a12f31db47e",
-      "preferredRepo": "nunovelasco-creator/M_Redline"
+      "sourceCommit": "d33efee81bffa992eb12c994ad2feb9313ce7e73",
+      "preferredRepo": "nunovelasco-creator/M_Redline",
+      "retainedComponents": [
+        {
+          "id": "redline",
+          "version": "2.1.34",
+          "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+          "entry": {
+            "id": "redline",
+            "kind": "app",
+            "title": "M_Redline",
+            "version": "2.1.34",
+            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental: lossless HUD delta transport, selectable Classic mode; physical MGU validation pending. Test parked.",
+            "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
+            "requires": {
+              "idrive7-renderd": "2.1.19"
+            },
+            "mguHmi": [
+              "ID7",
+              "ID8"
+            ],
+            "uninstallable": true,
+            "texts": {
+              "zh-CN": {
+                "title": "M_Redline",
+                "description": "全屏转速表，提供换挡提示灯、挡位、换挡评分和冷机转速保护。记录换挡时间、各挡位的加速表现和强制降挡。HUD 由 @biscotit 提供。"
+              }
+            },
+            "artifact": {
+              "name": "redline@2.1.34.tgz",
+              "size": 1643325,
+              "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline%402.1.34.tgz"
+            },
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline.png",
+            "iconSha256": "cf0941103f1d3c613159c0ec95a961267917e2759e8596eb321b8f5c6e1c095d"
+          }
+        }
+      ],
+      "previousCatalogTag": "m-redline-2.1.33",
+      "hdQualificationRun": 50180146963,
+      "hdQualificationCommit": "9017cc83c5d3762e2d04c9b8ed4413da6aab136a"
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
@@ -663,6 +702,10 @@
     },
     {
       "repo": "nunovelasco-creator/M_Transmition",
+      "required": false
+    },
+    {
+      "repo": "nunovelasco-creator/M_Engine",
       "required": false
     }
   ],
@@ -692,7 +735,7 @@
       "repo": "nunovelasco-creator/M_STORE",
       "id": "redline",
       "title": "M_Redline",
-      "description": "Redline 2.1.26 experimental: original UI, adaptive HUD pacing and background diagnostics; package pending."
+      "description": "Redline 2.1.33 experimental: pixel-exact HUD delta transport, reversible Classic mode and foreground/background metrics; physical validation pending."
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
@@ -704,13 +747,15 @@
       "repo": "nunovelasco-creator/M_FaultScanner",
       "id": "dtc_scanner",
       "title": "M_Scanner",
-      "description": "M_Scanner (formerly M_FaultScanner); experimental. Qualified release required."
+      "description": "M_Scanner 2.15.18: approved premium launcher icon; regression and package validation passed. Central mirror and physical MGU validation pending.",
+      "status": "Pending — verified source release awaiting central mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Healt",
       "id": "car_vitals",
       "title": "M_HEALT",
-      "description": "M Vitals adaptation; vehicle health and live telemetry. Verified package pending."
+      "description": "M_HEALT 2.28.19: approved premium launcher icon. Source release published; physical MGU validation pending.",
+      "status": "Experimental — source release verified"
     },
     {
       "repo": "nunovelasco-creator/M_WarmUp",
@@ -722,56 +767,57 @@
       "repo": "nunovelasco-creator/M_Service",
       "id": "service",
       "title": "M_Service",
-      "description": "M_Service 1.7.10; original regression, branding and package tests passed. Source release published, awaiting verified central mirror. Physical MGU validation pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_Service 1.7.12: approved premium launcher icon; source release published after regression and package validation. Central mirror and physical MGU validation pending.",
+      "status": "Pending — verified source release awaiting central mirror"
     },
     {
       "repo": "nunovelasco-creator/M_Dyno",
       "id": "dyno",
       "title": "M_Dyno",
-      "description": "M_Dyno 1.7.1 based on Virtual Dyno 1.7.0 (MIT): estimated power and torque curves, saved runs, comparison and optional atmospheric correction. Source package v1.7.1 published after successful upstream integration workflow; central mirror and runtime checks pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_Dyno 1.7.4: approved premium launcher icon, 140 x 140 with transparent margins. Source regression and package validation passed; exact central package and host qualification passed; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     },
     {
       "repo": "nunovelasco-creator/M_Cluster",
       "id": "cluster_themes",
       "title": "M_Cluster",
-      "description": "M_Cluster 0.19.12: original Cluster Themes 0.19.11 with approved branding; SDK-free package validated and published. Central mirror pending. Physical G31 and simultaneous overlay validation pending.",
-      "status": "Pending — verified M_Cluster 0.19.12 release, central renderer reuse review"
+      "description": "M_Cluster 0.19.13: approved premium launcher icon queued for qualification against accepted upstream baseline. Last verified distribution is 0.19.12.",
+      "status": "Pending — new branding qualification"
     },
     {
       "repo": "nunovelasco-creator/M_signals",
       "id": "live_data",
       "title": "M_signals",
-      "description": "Live Data 1.2.20 baseline, M_signals 1.2.21: read-only vehicle signals, configurable gauges, engine values, trip computer and home widget. Original logic preserved. Source package v1.2.21 published; shared runtime review and central mirror pending.",
-      "status": "Blocked — shared runtime review and verified store mirror pending"
+      "description": "M_signals 1.2.22: approved premium launcher icon. Original regression and package validation passed; exact central package and host qualification passed; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     },
     {
       "repo": "nunovelasco-creator/M_Led",
       "id": "ambient_config",
       "title": "M_LED",
-      "description": "Ambient Config 2.8.16 baseline, M_LED 2.8.17 candidate with original functionality and approved branding. Source package v2.8.17 published after successful upstream integration workflow; central mirror and runtime checks pending.",
-      "status": "Pending — published source awaiting verified store mirror"
+      "description": "M_LED 2.8.18: approved premium launcher icon. Original application regression and package validation passed; exact central package and host qualification passed; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     },
     {
       "repo": "nunovelasco-creator/M_System",
       "id": "sys_monitor",
       "title": "M_System",
-      "description": "M_System 1.0.10 candidate based on System Monitor 1.0.9 (GPL-3.0-or-later). Original logic and sys_monitor ID retained, approved icon and name integrated. Original regressions on Node 8.9.4, 8.16.2 and 22 and SDK-free candidate packaging passed in run 50059939419; exact shared runtime compatibility and publication pending.",
-      "status": "Pending — regression and candidate package passed; shared runtime qualification pending"
+      "description": "M_System 1.0.11: exact package, approved icon and host regression qualification passed against the pinned runtime archive identities; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     },
     {
       "repo": "nunovelasco-creator/M_Engine",
       "id": "live_adjustments",
       "title": "M_Engine",
-      "description": "M_Engine 0.9.28 based on Engine Config 0.9.27; approved icon, original regression tests and SDK-free package validation passed; source publication workflow succeeded. Central mirror and exact runtime compatibility review pending; physical MGU compatibility unverified.",
-      "status": "Pending — published source awaiting exact runtime qualification"
+      "description": "M_Engine 0.9.29: exact package, approved icon and host regression qualification passed against the pinned runtime archive identities; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     },
     {
       "repo": "nunovelasco-creator/M_Transmition",
       "id": "zf8hp",
       "title": "M_Transmition",
-      "description": "Transmission Config 1.5.21 baseline; M_Transmition 1.5.22 with approved branding and original read-only ZF 8HP diagnostics. Source qualification and shared runtime compatibility review required; physical MGU validation pending."
+      "description": "M_Transmition 1.5.23: exact package, approved icon and host regression qualification passed against the pinned runtime archive identities; physical MGU validation pending.",
+      "status": "Experimental — exact central package and host qualification passed; physical MGU validation pending"
     }
   ],
   "reviewedMinimumVersionExceptions": [
@@ -800,7 +846,7 @@
       "note": "Exact existing verified cluster-render 2.9.11 is reused; no new renderer asset or changes to M_Tube 2.0.3. Catalog eligibility only, physical coexistence pending; restore BMW cluster with Off and test parked."
     }
   ],
-  "lastManualSyncRequest": "Owner-approved stable reference: M_Tube V2.0 Alpha 3 (2.0.3) standard only; freeze verified binaries and withdraw other variants",
+  "lastManualSyncRequest": "Owner-requested complete premium icon set: remaining three exact packages qualified in run 50083414973; preserve existing app and dependency pins.",
   "experimentalAppSources": {
     "car_vitals": "nunovelasco-creator/M_Healt",
     "dtc_scanner": "nunovelasco-creator/M_FaultScanner"
@@ -817,10 +863,25 @@
   },
   "experimentalPinnedAppUpgrades": {
     "dyno": {
-      "version": "1.7.2",
-      "sha256": "840c209ab33178660e3a1d554237933ea817376ff2fb53d89106d03f9b4cc494",
-      "qualificationRun": 50068022257,
-      "qualificationCommit": "9d254a3fb51d5c3db36b5da8439801d75be7e2a0"
+      "version": "1.7.5",
+      "sha256": "4c2a7826e8d862983446fe5640434a6f008743d55baf73a689020d2494a40184",
+      "iconSha256": "21275bf1f34472038d741ff97e88865c2b124ed4e1dcf7eaa0879d47b9763401",
+      "qualificationRun": 50178094122,
+      "qualificationCommit": "f4e68a0bbd4eb679c9b2d491bc9502ec85042bf2"
+    },
+    "ambient_config": {
+      "version": "2.8.19",
+      "sha256": "1b7301474fe8fdb786b11271b3b22e8c979d180d77de29d9c8150cf613b75cd5",
+      "iconSha256": "33cb24b50e09a69393c58f7c9433af982dc33765d8e621962088678a35cf9b62",
+      "qualificationRun": 50178178700,
+      "qualificationCommit": "7340c759bfa8554d55a9fea9d5d5b8f37c3a9346"
+    },
+    "live_data": {
+      "version": "1.2.23",
+      "sha256": "29c1137211851646739f7e4b58d8b9078a4cd5297788c5e6261a11642164d5d8",
+      "iconSha256": "a3e1a93a161053b905cea1ba980a6ae5eca87168c118e7052f52bf79a6d72177",
+      "qualificationRun": 50178260959,
+      "qualificationCommit": "b078abe61dff4459ccca7a72bc11a4b130954c01"
     }
   },
   "withdrawnIds": [
@@ -829,5 +890,77 @@
     "m_tube_g",
     "m_tube_pcm",
     "m_tube_v2_g"
-  ]
+  ],
+  "experimentalAdditionalAppPins": {
+    "zf8hp": {
+      "repo": "nunovelasco-creator/M_Transmition",
+      "version": "1.5.24",
+      "sha256": "6d64022187de29c29db497721078d8904fd825f3851f04f6ec83084f5208a643",
+      "iconSha256": "8adf758388c4e24447e350bc3cb0deae9a1d6725a3c6b028db092ad8795b6d44",
+      "requires": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "qualificationRun": 50178190112,
+      "qualificationCommit": "395fd0ab8bc171d55abbc4bed8d41b554a03d708"
+    },
+    "live_adjustments": {
+      "repo": "nunovelasco-creator/M_Engine",
+      "version": "0.9.30",
+      "sha256": "017f943e6fe1b7ada5bf46677601c12ea3a72527d66bbe47b24e6336422e99d9",
+      "iconSha256": "7f1e3cb440d50bac1a6021ac392d19a5703da264606b6439cc812b1570a94df5",
+      "requires": {
+        "idrive7-renderd": "2.1.18",
+        "mgu-inputgate": "1.1.0"
+      },
+      "qualificationRun": 50178100338,
+      "qualificationCommit": "0ac6d06aec3bcc6da25333828468b26dc963cd85"
+    },
+    "sys_monitor": {
+      "repo": "nunovelasco-creator/M_System",
+      "version": "1.0.12",
+      "sha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
+      "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd",
+      "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+      },
+      "qualificationRun": 50178274960,
+      "qualificationCommit": "bb90c1e21be9af48632f40275b2c754ca026ae62"
+    }
+  },
+  "ownerPhysicalApprovals": {
+    "car_vitals": {
+      "version": "2.28.19",
+      "sha256": "af51b619c1e897803623a5ad76e5d80dab4b5751e3eec06c05be5788de2f5207"
+    },
+    "dtc_scanner": {
+      "version": "2.15.18",
+      "sha256": "8ebf68135718b560e6947185ba9604819677fd44883a7b9c705f1a71cfffaeea"
+    },
+    "dyno": {
+      "version": "1.7.4",
+      "sha256": "b413b3f1e5322126d8d8889b6d340e97fa26241a8b42fe39f47c3f627c7a7fa4"
+    },
+    "ambient_config": {
+      "version": "2.8.18",
+      "sha256": "27abcbe742f32fd78782f23fe6826b7e25c2ccd5b109a44a14382dd8b53aad85"
+    },
+    "live_data": {
+      "version": "1.2.22",
+      "sha256": "59590167792418a0b2d62a667964e7df111bf006821ae9f52eb53e1d7d147d5a"
+    },
+    "zf8hp": {
+      "version": "1.5.23",
+      "sha256": "b35c7af83b2da3fe30b0f41d759794867c8c71940a9f2d7c2bd9ab6a80a9d41a"
+    },
+    "live_adjustments": {
+      "version": "0.9.29",
+      "sha256": "c92447c32cc7b7820a2092555a65acc56975c45c1852d21f8788a11c270032f0"
+    },
+    "sys_monitor": {
+      "version": "1.0.11",
+      "sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426"
+    }
+  }
 }
