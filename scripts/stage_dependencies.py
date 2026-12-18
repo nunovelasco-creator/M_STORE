@@ -1,34 +1,50 @@
 """Generate a candidate catalog without changing the production catalog."""
-import hashlib
+import copy
 import json
 from pathlib import Path
+from dependency_evidence import approve
+from dependency_qualification_plan import PROVIDERS, verify_bytes
 from dependency_replacement import stage
-from sync_catalog import read_url, load_source
+from dependency_rollback import snapshot
+from sync_catalog import load_source
+
+def stage_catalog(catalog, records, *, load=load_source, verify=verify_bytes, qualify=approve):
+    if not records:
+        return copy.deepcopy(catalog), None, None
+    if len(records)!=1:
+        raise ValueError('Qualify one dependency at a time against the current graph')
+    record=records[0]
+    cid=record['id']
+    repo=record['repo']
+    provider=PROVIDERS.get(cid)
+    if not provider or provider[0]!=repo or provider[2] not in ('official','project-owned'):
+        raise ValueError('Candidate provider is not approved')
+    # load_source validates an official publication catalog and its assets.
+    # Direct release-only providers lacking a verified native manifest are
+    # discovery-only until a separate reviewed source adapter exists.
+    entries=[entry for entry in load(repo) or [] if entry['id']==cid and entry['version']==record['version']
+             and entry['artifact']['sha256']==record['sha256']]
+    if len(entries)!=1:
+        raise ValueError('Exact candidate not found in approved source')
+    entry=entries[0]
+    evidence=qualify(catalog['components'],repo,entry,record)
+    verify(entry['artifact'])
+    key=(repo,cid,entry['version'],entry['artifact']['sha256'])
+    result=copy.deepcopy(catalog)
+    result['components']=stage(catalog['components'],[(repo,entry)],{key})
+    previous=next(c for c in catalog['components'] if c['id']==cid)
+    verify(previous['artifact'])
+    rollback=snapshot(catalog,result)
+    return result,evidence,rollback
 
 def main():
-    catalog = json.loads(Path('catalog.json').read_text())
-    conf = json.loads(Path('sources.json').read_text())
-    records = conf.get('qualifiedDependencyArtifacts', [])
-    # A configuration record is not proof of consumer compatibility.
-    # Until trusted workflow artifacts are verified against the complete
-    # consumer graph, refuse all dependency promotions rather than treating
-    # manually supplied hashes or run IDs as qualification.
-    if records:
-        raise ValueError('Dependency promotion blocked: trusted consumer evidence verification not implemented')
-    approvals = set()
-    candidates = []
-    for repo in sorted({r['repo'] for r in records}):
-        for entry in load_source(repo) or []:
-            key = (repo, entry['id'], entry['version'], entry['artifact']['sha256'])
-            if key not in approvals:
-                continue
-            artifact = entry['artifact']
-            data = read_url(artifact['url'], artifact['size'] + 1)
-            if len(data) != artifact['size'] or hashlib.sha256(data).hexdigest() != artifact['sha256']:
-                raise ValueError('Artifact verification failed: ' + entry['id'])
-            candidates.append((repo, entry))
-    catalog['components'] = stage(catalog['components'], candidates, approvals)
-    Path('dependency-candidate.json').write_text(json.dumps(catalog, indent=2) + '\n')
+    catalog=json.loads(Path('catalog.json').read_text())
+    conf=json.loads(Path('sources.json').read_text())
+    result,evidence,rollback=stage_catalog(catalog,conf.get('qualifiedDependencyArtifacts',[]))
+    Path('dependency-candidate.json').write_text(json.dumps(result,indent=2)+'\n')
+    if evidence is not None:
+        Path('dependency-approved-evidence.json').write_text(json.dumps(evidence,indent=2)+'\n')
+        Path('dependency-rollback.json').write_text(json.dumps(rollback,indent=2)+'\n')
 
-if __name__ == '__main__':
+if __name__=='__main__':
     main()
