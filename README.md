@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [9f425ac4](https://github.com/nunovelasco-creator/M_STORE/commit/9f425ac4bff76ff2f6f1307a2320dd306f0b48a2) — 2026-12-18
+- **Latest change on main:** [f628b85b](https://github.com/nunovelasco-creator/M_STORE/commit/f628b85ba589eb363dcd7b5f9e5cf2003fee74c0) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -20,7 +20,7 @@
 | M&#95;Cluster | 0.19.15 | Available in catalog |
 | M&#95;edrive | 2.11.31 | Available in catalog |
 | M&#95;Tube V2.0 Alpha 3 | 2.0.5 | Available in catalog |
-| M&#95;Rline Diag | 2.1.36 | Available in catalog |
+| M&#95;Rline Diag | 2.1.37 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
 | M&#95;Service | 1.7.14 | Available in catalog |
 | M&#95;WarmUp | 1.12.17 | Available in catalog |
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [f628b85b](https://github.com/nunovelasco-creator/M_STORE/commit/f628b85ba589eb363dcd7b5f9e5cf2003fee74c0) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.37 experimental &#40;verified&#41;
 - [9f425ac4](https://github.com/nunovelasco-creator/M_STORE/commit/9f425ac4bff76ff2f6f1307a2320dd306f0b48a2) · 2026-12-18 — Qualify M&#95;Rline Diag 2.1.37 bounded app resource experiment
 - [9b503dcd](https://github.com/nunovelasco-creator/M_STORE/commit/9b503dcd1cf35e483a49b27113e7ae64a889b7f5) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.36 experimental &#40;verified&#41;
 - [65e89e2e](https://github.com/nunovelasco-creator/M_STORE/commit/65e89e2e635548e0e26d8d2b4ac3db3039b2852f) · 2026-12-18 — Qualify and publish owner-requested M&#95;Rline Diag 2.1.36
@@ -52,7 +53,6 @@
 - [1ad39656](https://github.com/nunovelasco-creator/M_STORE/commit/1ad3965635a3bce62978909ea72cebfe0628259d) · 2026-12-18 — Fix M&#95;OEM Visibility Lab foreground launch &#40;0.4.3&#41;
 - [7e40652a](https://github.com/nunovelasco-creator/M_STORE/commit/7e40652a9f1fc0fb3512a1f9007df811e2200618) · 2026-12-18 — Publish native-size ID7 app launcher packages
 - [5ecf905a](https://github.com/nunovelasco-creator/M_STORE/commit/5ecf905a6f545fbac5002f93307e70e91ed82425) · 2026-12-18 — Normalize ID7 launcher assets and preserve exact package payloads
-- [6797371f](https://github.com/nunovelasco-creator/M_STORE/commit/6797371fc710f7cb476ddcd6ed14f8cfccdf7552) · 2026-12-18 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
