@@ -62,7 +62,7 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [595dac2a](https://github.com/nunovelasco-creator/M_STORE/commit/595dac2a90178066b77b997ab3c890ccf35f4577) — 2026-12-18
+- **Latest change on main:** [9665d096](https://github.com/nunovelasco-creator/M_STORE/commit/9665d0963a53ad71afff81912a775a4cc29a0af1) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -94,7 +94,7 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 | M&#95;signals | 1.2.24 | Available in catalog |
 | M&#95;Transmition | 1.5.25 | Available in catalog |
 | M&#95;Engine | 0.9.31 | Available in catalog |
-| M&#95;System | 1.0.13 | Available in catalog |
+| M&#95;System | 1.0.14 | Available in catalog |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 
@@ -102,14 +102,14 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 ### Recent changes
 
+- [9665d096](https://github.com/nunovelasco-creator/M_STORE/commit/9665d0963a53ad71afff81912a775a4cc29a0af1) · 2026-12-18 — Enable verified dependency monitoring on main with frozen M&#95;Tube safeguards
+- [88bc4898](https://github.com/nunovelasco-creator/M_STORE/commit/88bc4898314f719ee4a1d058eb24c7da03f8eb0f) · 2026-12-18 — Sync verified public application catalogs
 - [595dac2a](https://github.com/nunovelasco-creator/M_STORE/commit/595dac2a90178066b77b997ab3c890ccf35f4577) · 2026-12-18 — Verify retained qualified diagnostic during launcher reuse without accepting arbitrary prereleases
 - [2fadd326](https://github.com/nunovelasco-creator/M_STORE/commit/2fadd32692f6e3dca74ab492c7c569a719687ce1) · 2026-12-18 — Admit exact previously qualified M&#95;System CPU Log 1.0.13 pin in catalog synchronization
 - [765cb43b](https://github.com/nunovelasco-creator/M_STORE/commit/765cb43b8d84b6fa6802b186d42cbc6c6be17436) · 2026-12-18 — Fix central validation of exact qualified Redline diagnostic 2.1.38 without relaxing prerelease checks
 - [7a11f395](https://github.com/nunovelasco-creator/M_STORE/commit/7a11f395bc06454e570c9e2ff2e75b7852bbbbf9) · 2026-12-18 — docs: showcase all approved HD app icons and refresh central catalog status
 - [719b41b5](https://github.com/nunovelasco-creator/M_STORE/commit/719b41b5ff303ff7aa99a533ac0ac495713329d9) · 2026-12-18 — Freeze owner-approved M&#95;Tube 2.0.5 final distribution without changing package bytes
 - [b2dae7e7](https://github.com/nunovelasco-creator/M_STORE/commit/b2dae7e79577132304b96f367ba92903cdb362ae) · 2026-12-18 — Point both Store channels to the original qualified M&#95;System CPU Log archive
-- [2ed97de1](https://github.com/nunovelasco-creator/M_STORE/commit/2ed97de1f099949c50d0de423665ee78cb9ccd0c) · 2026-12-18 — Publish the qualified M&#95;System update without changing other release entries
-- [c8f54c7b](https://github.com/nunovelasco-creator/M_STORE/commit/c8f54c7b6521f0523b446a9f2257169f500b9559) · 2026-12-18 — Qualify M&#95;System 1.0.13 in the existing Store channel
 
 <!-- M-DOCS:END -->
 
