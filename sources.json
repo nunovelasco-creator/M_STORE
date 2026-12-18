@@ -625,19 +625,19 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
-      "sourceCommit": "d33efee81bffa992eb12c994ad2feb9313ce7e73",
+      "sourceCommit": "6e9f11ca147a7cab10ef4dcc53d17771bc71c78d",
       "preferredRepo": "nunovelasco-creator/M_Redline",
       "retainedComponents": [
         {
           "id": "redline",
-          "version": "2.1.34",
-          "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
+          "version": "2.1.37",
+          "sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
           "entry": {
             "id": "redline",
             "kind": "app",
-            "title": "M_Redline",
-            "version": "2.1.34",
-            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental: lossless HUD delta transport, selectable Classic mode; physical MGU validation pending. Test parked.",
+            "title": "M_Rline Diag",
+            "version": "2.1.37",
+            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental OAP resource test: medium priority, backgroundPriority 150, cpuLimit 70. All HUD and diagnostics code unchanged. Physical validation pending; test stationary first.",
             "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
             "requires": {
               "idrive7-renderd": "2.1.19"
@@ -649,24 +649,26 @@
             "uninstallable": true,
             "texts": {
               "zh-CN": {
-                "title": "M_Redline",
+                "title": "M_Rline Diag",
                 "description": "全屏转速表，提供换挡提示灯、挡位、换挡评分和冷机转速保护。记录换挡时间、各挡位的加速表现和强制降挡。HUD 由 @biscotit 提供。"
               }
             },
             "artifact": {
-              "name": "redline@2.1.34.tgz",
-              "size": 1643325,
-              "sha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
-              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline%402.1.34.tgz"
+              "name": "redline@2.1.37.tgz",
+              "size": 1567968,
+              "sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline%402.1.37.tgz"
             },
-            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/redline.png",
-            "iconSha256": "cf0941103f1d3c613159c0ec95a961267917e2759e8596eb321b8f5c6e1c095d"
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline.png",
+            "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2"
           }
         }
       ],
       "previousCatalogTag": "m-redline-2.1.33",
       "hdQualificationRun": 50180146963,
-      "hdQualificationCommit": "9017cc83c5d3762e2d04c9b8ed4413da6aab136a"
+      "hdQualificationCommit": "9017cc83c5d3762e2d04c9b8ed4413da6aab136a",
+      "diagnosticQualificationRun": 50272857048,
+      "diagnosticQualificationCommit": "6e9f11ca147a7cab10ef4dcc53d17771bc71c78d"
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
@@ -734,8 +736,8 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "id": "redline",
-      "title": "M_Redline",
-      "description": "Redline 2.1.33 experimental: pixel-exact HUD delta transport, reversible Classic mode and foreground/background metrics; physical validation pending."
+      "title": "M_Rline Diag",
+      "description": "M_Rline Diag: experimental bounded OAP resource test; physical validation pending."
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",

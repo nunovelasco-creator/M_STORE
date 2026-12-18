@@ -1,0 +1,197 @@
+{
+  "cluster_themes": {
+    "inputVersion": "0.19.14",
+    "inputSha256": "ceab4dc4acb946632215b10a7c8a923b88b496415abf846ab42533fbf8626ffc",
+    "outputVersion": "0.19.15",
+    "outputSha256": "afa0d5eff82ca793b98e1889cace4533cd1590ae1456efa269c0fb218f4bd446",
+    "iconSha256": "0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/cluster_themes_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "edrive": {
+    "inputVersion": "2.11.30",
+    "inputSha256": "1575548da1e275f0cdf324e9d5d168ef067ce520931151526b2377867d06570c",
+    "outputVersion": "2.11.31",
+    "outputSha256": "d2492ee1aaddfbe079297d66a271cd280ca0b65ea30ea9f87f89810a71118dbc",
+    "iconSha256": "4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/edrive_icon.png",
+      "package/rhmiDataStartWidget/variantGroups/Common/images/edrive_widget_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "m_tube_v2": {
+    "inputVersion": "2.0.4",
+    "inputSha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
+    "outputVersion": "2.0.5",
+    "outputSha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
+    "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/m_tube_v2_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "redline": {
+    "inputVersion": "2.1.37",
+    "inputSha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+    "outputVersion": "2.1.37",
+    "outputSha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+    "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2",
+    "modifiedArchiveMembers": [],
+    "physicalValidation": "pending",
+    "note": "Built directly with the verified native 140px launcher"
+  },
+  "service": {
+    "inputVersion": "1.7.13",
+    "inputSha256": "aa006905301dd7cd8f736a87de8ee846ccecf3bcf711373a4b98c50c15f9b005",
+    "outputVersion": "1.7.14",
+    "outputSha256": "0aafdba5db79f62e2f64cf0ba39618894cb5daf0a5a4e2d4d67df5ffd74b81c1",
+    "iconSha256": "8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/service_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "warmup": {
+    "inputVersion": "1.12.16",
+    "inputSha256": "8c5f52dd67ff9aa434bad07347a06462a393f00831159cac96870d0fb18022c0",
+    "outputVersion": "1.12.17",
+    "outputSha256": "43aae9fcb7fbea0fa852ee136d7bb3ebd492b760eaa86284ef15aaf43b525792",
+    "iconSha256": "576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/warmup_icon.png",
+      "package/rhmiDataStartWidget/variantGroups/Common/images/warmup_widget_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "car_vitals": {
+    "inputVersion": "2.28.22",
+    "inputSha256": "1d01a9db99fbfc45600556ed417b268d00ba65c906aff6aa78435666a50c0c46",
+    "outputVersion": "2.28.23",
+    "outputSha256": "bcfddf1cb9427ce1bf3d8dfc76c4155feb1afc43a1ce0f9bb925626da4044507",
+    "iconSha256": "8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/car_vitals_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "dtc_scanner": {
+    "inputVersion": "2.15.19",
+    "inputSha256": "55bd3f97a51376ef0dd1346115f00271e2420474aaecf31b498f44d35f9abf1d",
+    "outputVersion": "2.15.20",
+    "outputSha256": "5424a5dc98896f1d5813fac6290f404146a918ea657dc7afce75f32b566a604f",
+    "iconSha256": "dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/dtc_scanner_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "dyno": {
+    "inputVersion": "1.7.5",
+    "inputSha256": "4c2a7826e8d862983446fe5640434a6f008743d55baf73a689020d2494a40184",
+    "outputVersion": "1.7.6",
+    "outputSha256": "6eea52243b3debf9e740b1df6daad287d1c2a5cc591d97a5f348ddc8216ea50f",
+    "iconSha256": "b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/dyno_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "ambient_config": {
+    "inputVersion": "2.8.19",
+    "inputSha256": "1b7301474fe8fdb786b11271b3b22e8c979d180d77de29d9c8150cf613b75cd5",
+    "outputVersion": "2.8.20",
+    "outputSha256": "c972f63b1c94494ee8dd3fb88e60b2ee8c4d3f50d40d75fb155cc8ff9d70aec5",
+    "iconSha256": "7b582d53753784b2d2a59d50a873a3c41ba725510f035815630c3c0462b19109",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/ambient_config_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "live_data": {
+    "inputVersion": "1.2.23",
+    "inputSha256": "29c1137211851646739f7e4b58d8b9078a4cd5297788c5e6261a11642164d5d8",
+    "outputVersion": "1.2.24",
+    "outputSha256": "428770f679b0180836e2c004405bd9febe6d85ffbc68b66b369511e4eeeb1f6a",
+    "iconSha256": "d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/live_data_icon.png",
+      "package/rhmiDataStartWidget/variantGroups/Common/images/live_data_widget_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "zf8hp": {
+    "inputVersion": "1.5.24",
+    "inputSha256": "6d64022187de29c29db497721078d8904fd825f3851f04f6ec83084f5208a643",
+    "outputVersion": "1.5.25",
+    "outputSha256": "7bad21edfd0f1d40672082e8d780022a599cf1f0abe32422f4ca0baec1625efb",
+    "iconSha256": "d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/zf8hp_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "live_adjustments": {
+    "inputVersion": "0.9.30",
+    "inputSha256": "017f943e6fe1b7ada5bf46677601c12ea3a72527d66bbe47b24e6336422e99d9",
+    "outputVersion": "0.9.31",
+    "outputSha256": "e9a7bc6f0e97f509b41f7d92f3ca3d3d96f0a2aa1938097f6af125ebd2ef4dc0",
+    "iconSha256": "372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/live_adjustments_icon.png"
+    ],
+    "physicalValidation": "pending"
+  },
+  "sys_monitor": {
+    "inputVersion": "1.0.12",
+    "inputSha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
+    "outputVersion": "1.0.13",
+    "outputSha256": "5ce70782a190592c7f1add8013bdb65d1619bd9714a26db9da80fc959172f716",
+    "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c",
+    "modifiedArchiveMembers": [
+      "package/javascript/kit/app-spec.json",
+      "package/package.json",
+      "package/rhmiData/application.json",
+      "package/rhmiData/variantGroups/Common/images/sys_monitor_icon.png"
+    ],
+    "physicalValidation": "pending"
+  }
+}

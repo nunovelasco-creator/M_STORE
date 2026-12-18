@@ -16,7 +16,7 @@ from sync_catalog import api, verify_asset, read_url
 ROOT=Path(__file__).resolve().parents[1]
 REPO='nunovelasco-creator/M_STORE'
 CID='m_oem_visibility_lab'
-VERSION='0.4.2'
+VERSION='0.4.3'
 TAG='m-oem-visibility-lab-'+VERSION
 NAME=CID+'@'+VERSION+'.tgz'
 SRC=ROOT/'tools/oem_visibility_lab'
@@ -44,16 +44,16 @@ def files():
           'appearance':'DEFAULT','isGroupHeader':False,'insertionGroup':0})
     # Two distinct identities, with identical placement and lifecycle settings.
     desc={'schemaVersion':'1.3.0','application':{'uuid':uid('app'),'type':'OnlineApp','name':CID,'vendor':'M_STORE','version':VERSION,'defaultLanguage':'en_GB','uiDescriptions':[{'applicationFilePath':'./uiDescriptions/ID7/application.xml','uiDescriptionFilePath':'./uiDescriptions/ID7/uiDescription.json','hmi':['ID7']}],'stringBundleUuid':uid('strings'),'resourceBundleUuid':uid('resources'),'variantGroups':[{'stringsPath':'./variantGroups/Common/texts','resourcesPath':'./variantGroups/Common/images','hmi':['ID7'],'brands':['BMW']}],'entryPoints':ep}}
-    pkg={'name':CID,'version':VERSION,'description':'Disposable ID7 public/private tile experiment','private':True,'main':'javascript/runner.js','mguHmi':['ID7'],'mguLocalOnly':True,'engines':{'node':'>=8.7.0'},'oapAppSettings':{'maxDiskUsage':20971520,'cpuLimit':10,'memoryThresholdKB':131072,'priority':'PRIO_LOW','visibility':'FOREGROUND','latencyClass':'FOREGROUND','loggingId':'MOEM','userLoginRequired':False,'backgroundPriority':150,'someipManifest':'manifest.json'},'dependencies':{'oap-sdk':'24.10.2'},'files':['package.json','npm-shrinkwrap.json','permissions.json','manifest.json','rhmiData','javascript'],'author':'M_STORE','license':'UNLICENSED'}
+    pkg={'name':CID,'version':VERSION,'description':'Disposable ID7 public/private tile experiment','private':False,'main':'javascript/runner.js','mguHmi':['ID7'],'mguLocalOnly':True,'engines':{'node':'>=8.7.0'},'oapAppSettings':{'maxDiskUsage':20971520,'cpuLimit':10,'memoryThresholdKB':131072,'priority':'PRIO_LOW','visibility':'FOREGROUND','latencyClass':'FOREGROUND','loggingId':'MOEM','userLoginRequired':False,'backgroundPriority':150,'someipManifest':'manifest.json'},'dependencies':{'oap-sdk':'24.10.2'},'files':['package.json','npm-shrinkwrap.json','permissions.json','manifest.json','rhmiData','javascript'],'author':'M_STORE','license':'UNLICENSED'}
     proxies={k:'*' for k in ('de.bmw.infotainment.telematic.oapcontroller.OAPController','de.bmw.infotainment.hmi.remote.RemoteHmi','de.bmw.infotainment.hmi.remote.RemoteHmiApplication','de.bmw.infotainment.hmi.entrypoint.EntryPoint','de.bmw.infotainment.hmi.entrypoint.EntryPointManager','de.bmw.infotainment.hmi.resourcemanagement.ResourceManager','de.bmw.infotainment.hmi.resourcemanagement.ResourceBundle','de.bmw.infotainment.hmi.resourcemanagement.StringBundle','de.bmw.infotainment.certification.Certification')}
     proxies['de.bmw.infotainment.telematic.oap.PrivateEntryPoint']={'instances':['${userId}'],'methods':['registerEntryPoint','unregisterEntryPoint','setSelected','setAvailability']}
     manifest={'proxies':proxies,'services':{'de.bmw.infotainment.telematic.oap.AppStatus':{'instances':['${userId}']}}}
-    xml='<?xml version="1.0" encoding="UTF-8"?><application><container id="1" type="state" widget="LT_State_Wide"><layoutGroup id="102" name="Titlebar"><component id="10" type="title"><property id="2" value="1"/></component></layoutGroup><layoutGroup id="103" name="List"><component id="20" type="label" widget="LT_Label_4Row_1TextDyn"><property id="2" value="1"/><property id="3" value="0"/></component></layoutGroup></container></application>'
+    xml='<?xml version="1.0" encoding="UTF-8"?><application><container id="1" type="state" widget="LT_State_Wide"><layoutGroup id="102" name="Titlebar"><component id="10" type="title"><property id="2" value="1"/></component></layoutGroup><layoutGroup id="103" name="List"><property id="3" value="1"/><component id="20" type="label" widget="LT_Label_4Row_1TextDyn"><property id="2" value="1"/><property id="3" value="0"/></component></layoutGroup></container></application>'
     def comp(t,n,sid):
-        return {'type':t,'name':n,'properties':{'Visible':{'value':1,'type':'UInt'},'Focusable':{'value':0,'type':'UInt'}},'rows':[{'Text':{'value':sid,'type':'StringId'}}]}
+        return {'type':t,'name':n,'properties':{'Visible':{'value':1,'type':'UInt'},**({'Focusable':{'value':0,'type':'UInt'}} if t!='title' else {})},'rows':[{'Text':{'value':sid,'type':'StringId'}}]}
     ui={'schemaVersion':'1.3.0','containers':{'1':{'type':'state','name':'M_OEM_Lab_State','components':{'10':comp('title','labTitle','SID_TITLE'),'20':comp('label','labInfo','SID_INFO')}}}}
     strings={'SID_TITLE':'M_OEM Visibility Lab','SID_PUBLIC':'M_OEM Public','SID_PRIVATE':'M_OEM Private','SID_INFO':'Disposable test. No BMW applications modified.'}
-    source={'schema':1,'id':CID,'version':VERSION,'tree':'package','modules':['src/main.js'],'sdk':['oap-sdk/src/core/OnlineApp.js']}
+    source={'schema':1,'id':CID,'version':VERSION,'tree':'package','modules':['src/main.js'],'sdk':['oap-sdk/src/core/OnlineApp.js'],'fastStart':True}
     p='package/rhmiData/'
     j=lambda x:(json.dumps(x,indent=2)+'\n').encode()
     return {'mgu-app.json':j(source),'src/main.js':(SRC/'main.js').read_bytes(),
@@ -117,11 +117,13 @@ def main():
     previous=json.loads(Path(os.environ['M_STORE_PREVIOUS_CATALOG']).read_text())
     old=next((x for x in previous['components'] if x['id']==CID),None)
     if old:
-        # Permit only the exact previously distributed immutable 0.4.0 -> 0.4.1 transition.
+        # Permit only known, immutable previously distributed versions.
         if old['version']=='0.4.0':
             assert old['artifact']['sha256']=='28f3c898de80d3eccced2a45106706c7e842f4dd859362c5927ad8625ac94053'
         elif old['version']=='0.4.1':
             assert old['artifact']['sha256']=='3c476e11b87e628874fc876be5a1b20505898aa78b3e1749fcd4bfa3270747c1'
+        elif old['version']=='0.4.2':
+            assert old['artifact']['sha256']=='e5217dc0754437f5774920fc2b4a1c60fb3528284642017faad6b791449e6c19'
         elif old['version']!=VERSION or old['artifact']['sha256']!=sha:
             raise ValueError('Immutable release mismatch')
         if old['version']==VERSION:
