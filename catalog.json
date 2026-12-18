@@ -11,7 +11,7 @@
         "name": "cluster-render@2.9.11.tgz",
         "size": 1153723,
         "sha256": "38d21955b0dad6ad9daf4886944c196bb3e4e8b514b5627d8176325cc154e9d9",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/cluster-render%402.9.11.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/cluster-render%402.9.11.tgz"
       },
       "requires": {
         "mgu-deploy": "0.4.0"
@@ -173,7 +173,7 @@
         "name": "cockpit-fullview@1.1.0.tgz",
         "size": 4645,
         "sha256": "3768b04cd8ac7523d4b0484647f90d7f8fb876ba75fa44f3f6f597dbe50e95d9",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/cockpit-fullview%401.1.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/cockpit-fullview%401.1.0.tgz"
       },
       "uninstallable": true,
       "mguHmi": [
@@ -197,7 +197,7 @@
         "name": "m-tube-player@1.2.0.tgz",
         "size": 21446815,
         "sha256": "fe7acaf30263cb26130ee3e8bb55327e14db0585d42b7d6f35575231aa37a077",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/m-tube-player%401.2.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/m-tube-player%401.2.0.tgz"
       },
       "optional": true
     },
@@ -218,7 +218,7 @@
         "name": "m-tube-sabr-player@1.0.0.tgz",
         "size": 16687,
         "sha256": "e7c148afde31d8fa4483d53b914993327d2f4ac0fb759a34aa1db3fbac2ef3e7",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/m-tube-sabr-player%401.0.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/m-tube-sabr-player%401.0.0.tgz"
       },
       "optional": true
     },
@@ -232,7 +232,7 @@
         "name": "waze-on-cluster@2.9.8.tgz",
         "size": 4193851,
         "sha256": "db91e34b6c174deb0d6b421a475909a99299bdea0200554f809142cfc2496073",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/waze-on-cluster%402.9.8.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/waze-on-cluster%402.9.8.tgz"
       },
       "requires": {
         "mgu-deploy": "0.8.35",
@@ -383,7 +383,7 @@
         "name": "cluster_themes@0.19.15.tgz",
         "size": 2403079,
         "sha256": "afa0d5eff82ca793b98e1889cace4533cd1590ae1456efa269c0fb218f4bd446",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/cluster_themes%400.19.15.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/cluster_themes%400.19.15.tgz"
       },
       "requires": {
         "cluster-render": "2.9.11"
@@ -392,7 +392,7 @@
         "ID7"
       ],
       "uninstallable": true,
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171.png",
       "iconSha256": "0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171"
     },
     {
@@ -420,9 +420,9 @@
         "name": "edrive@2.11.31.tgz",
         "size": 1421992,
         "sha256": "d2492ee1aaddfbe079297d66a271cd280ca0b65ea30ea9f87f89810a71118dbc",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/edrive%402.11.31.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/edrive%402.11.31.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474.png",
       "iconSha256": "4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474"
     },
     {
@@ -446,9 +446,9 @@
         "name": "m_tube_v2@2.0.5.tgz",
         "size": 1743152,
         "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/m_tube_v2%402.0.5.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/m_tube_v2%402.0.5.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5.png",
       "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
       "optional": true,
       "texts": {
@@ -487,9 +487,9 @@
         "name": "redline@2.1.38.tgz",
         "size": 1568754,
         "sha256": "0e556fcbf42b48e69d1285291923ef3f0d5b13184ea9f1e1ff4c597592c03746",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/redline%402.1.38.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/redline%402.1.38.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2.png",
       "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2"
     },
     {
@@ -502,7 +502,7 @@
         "name": "robertn_waze_cluster@0.7.1.tgz",
         "size": 110505,
         "sha256": "aa6109349fd8666bcb2913b83d503858b5bd8000f47b6c97e64a214ae9e3b417",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/robertn_waze_cluster%400.7.1.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/robertn_waze_cluster%400.7.1.tgz"
       },
       "build": "unit",
       "requires": {
@@ -642,7 +642,7 @@
           "description": "在儀表板上顯示 CarPlay 或 Android Auto 地圖，也可選擇顯示在 HUD 上。在支援的車輛上，安裝並重新啟動主機後自動開啟。"
         }
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087.png",
       "iconSha256": "d12bfc8fdbf591b938ba602c802f2829673345fca665e03cb629cd22daf9d087"
     },
     {
@@ -669,9 +669,9 @@
         "name": "service@1.7.14.tgz",
         "size": 1364063,
         "sha256": "0aafdba5db79f62e2f64cf0ba39618894cb5daf0a5a4e2d4d67df5ffd74b81c1",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/service%401.7.14.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/service%401.7.14.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f.png",
       "iconSha256": "8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f"
     },
     {
@@ -698,9 +698,9 @@
         "name": "warmup@1.12.17.tgz",
         "size": 1364597,
         "sha256": "43aae9fcb7fbea0fa852ee136d7bb3ebd492b760eaa86284ef15aaf43b525792",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/warmup%401.12.17.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/warmup%401.12.17.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812.png",
       "iconSha256": "576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812"
     },
     {
@@ -721,7 +721,7 @@
         "name": "m-oem-probe@0.3.0.tgz",
         "size": 3642,
         "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/m-oem-probe%400.3.0.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/m-oem-probe%400.3.0.tgz"
       }
     },
     {
@@ -743,9 +743,9 @@
         "name": "m_oem_visibility_lab@0.4.3.tgz",
         "size": 11551,
         "sha256": "0fbd9b59488a44bca19047ab93b36357e0858a7ab9162fd38d31d01dfe2463eb",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/m_oem_visibility_lab%400.4.3.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/m_oem_visibility_lab%400.4.3.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838.png",
       "iconSha256": "9c86abb1eb528b8a839edf0ab212976ffaffb351886b7cbf562dea88aeafc838"
     },
     {
@@ -774,9 +774,9 @@
         "name": "car_vitals@2.28.23.tgz",
         "size": 1582371,
         "sha256": "bcfddf1cb9427ce1bf3d8dfc76c4155feb1afc43a1ce0f9bb925626da4044507",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/car_vitals%402.28.23.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/car_vitals%402.28.23.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf.png",
       "iconSha256": "8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf"
     },
     {
@@ -805,9 +805,9 @@
         "name": "dtc_scanner@2.15.20.tgz",
         "size": 4776383,
         "sha256": "5424a5dc98896f1d5813fac6290f404146a918ea657dc7afce75f32b566a604f",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/dtc_scanner%402.15.20.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/dtc_scanner%402.15.20.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282.png",
       "iconSha256": "dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282"
     },
     {
@@ -817,7 +817,7 @@
       "title": "mgu-deploy",
       "artifact": {
         "name": "mgu-deploy@0.8.47.tgz",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/mgu-deploy%400.8.47.tgz",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/mgu-deploy%400.8.47.tgz",
         "sha256": "94cce696a2a5fc1971d9e420e44bc67cd91e04c36db7adc34391dbf2d53cfd82",
         "size": 230598
       },
@@ -833,7 +833,7 @@
       "title": "mgu-python",
       "artifact": {
         "name": "mgu-python@1.0.3.tgz",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/mgu-python%401.0.3.tgz",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/mgu-python%401.0.3.tgz",
         "sha256": "98ce27bcee265ba6846446ad7867193fbdc9e0447195dbf22bcfaabf7e2f2533",
         "size": 14441404
       },
@@ -857,7 +857,7 @@
         "name": "idrive7-renderd@2.1.19.tgz",
         "sha256": "df45c615bd171bb11c6645219da8ab4d279f0a325f1b97f271dc31a59cd80aa6",
         "size": 94253,
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/idrive7-renderd%402.1.19.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/idrive7-renderd%402.1.19.tgz"
       },
       "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
     },
@@ -874,7 +874,7 @@
         "name": "mgu-inputgate@1.2.2.tgz",
         "sha256": "9a0d04a90740ee5b57a8082920c26c6a3be99b2f593db5fd8b391f4d192dcc89",
         "size": 8667,
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/mgu-inputgate%401.2.2.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/mgu-inputgate%401.2.2.tgz"
       },
       "description": " | Experimental: physical MGU validation pending; parked testing only. | Experimental: parked MGU validation pending."
     },
@@ -902,9 +902,9 @@
         "name": "dyno@1.7.6.tgz",
         "size": 1317940,
         "sha256": "6eea52243b3debf9e740b1df6daad287d1c2a5cc591d97a5f348ddc8216ea50f",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/dyno%401.7.6.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/dyno%401.7.6.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2.png",
       "iconSha256": "b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2"
     },
     {
@@ -932,9 +932,9 @@
         "name": "ambient_config@2.8.20.tgz",
         "size": 1359427,
         "sha256": "c972f63b1c94494ee8dd3fb88e60b2ee8c4d3f50d40d75fb155cc8ff9d70aec5",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/ambient_config%402.8.20.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/ambient_config%402.8.20.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-7b582d53753784b2d2a59d50a873a3c41ba725510f035815630c3c0462b19109.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-7b582d53753784b2d2a59d50a873a3c41ba725510f035815630c3c0462b19109.png",
       "iconSha256": "7b582d53753784b2d2a59d50a873a3c41ba725510f035815630c3c0462b19109"
     },
     {
@@ -962,9 +962,9 @@
         "name": "live_data@1.2.24.tgz",
         "size": 1428453,
         "sha256": "428770f679b0180836e2c004405bd9febe6d85ffbc68b66b369511e4eeeb1f6a",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/live_data%401.2.24.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/live_data%401.2.24.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712.png",
       "iconSha256": "d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712"
     },
     {
@@ -992,9 +992,9 @@
         "name": "zf8hp@1.5.25.tgz",
         "size": 1319335,
         "sha256": "7bad21edfd0f1d40672082e8d780022a599cf1f0abe32422f4ca0baec1625efb",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/zf8hp%401.5.25.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/zf8hp%401.5.25.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19.png",
       "iconSha256": "d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19"
     },
     {
@@ -1022,9 +1022,9 @@
         "name": "live_adjustments@0.9.31.tgz",
         "size": 1520410,
         "sha256": "e9a7bc6f0e97f509b41f7d92f3ca3d3d96f0a2aa1938097f6af125ebd2ef4dc0",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/live_adjustments%400.9.31.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/live_adjustments%400.9.31.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f.png",
       "iconSha256": "372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f"
     },
     {
@@ -1045,9 +1045,9 @@
         "name": "sys_monitor@1.0.14.tgz",
         "size": 734410,
         "sha256": "035c142b98542537cc3e60fca64033ff94ea3412005d60eb638618009b8db2f3",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/sys_monitor%401.0.14.tgz"
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/sys_monitor%401.0.14.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a12fe2d9e8cc468fef3e/icon-eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-a3c2bb7b2db81f74acf5/icon-eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c.png",
       "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c"
     }
   ],
