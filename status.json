@@ -9,14 +9,7 @@
         "m_tube_pcm",
         "m_tube_v2_g"
       ],
-      "retained_components_only": true,
-      "owner_final_release": {
-        "version": "2.0.5",
-        "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
-        "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
-        "approvedOn": "2026-12-18",
-        "scope": "Owner-approved final edition based on reported stable use of Alpha 3; no independent physical certification. No automatic changes to the app or its dedicated players."
-      }
+      "retained_components_only": true
     },
     "nunovelasco-creator/M_Vision-AI-": {
       "status": "pending release catalog"
@@ -100,9 +93,9 @@
         "mgu-inputgate": "1.0.0"
       },
       "physical_validation": "pending",
-      "qualification_run": 50178274960,
-      "qualification_commit": "bb90c1e21be9af48632f40275b2c754ca026ae62",
-      "pinned_sha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd"
+      "qualification_run": 50350646122,
+      "qualification_commit": "0b048c96ae56d87e47405ca06e8682fdd96b57f5",
+      "pinned_sha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b"
     },
     "nunovelasco-creator/M_Transmition": {
       "status": "included_experimental",
@@ -177,18 +170,18 @@
   },
   "oem_probe": {
     "version": "0.3.0",
-    "source_commit": "1ad3965635a3bce62978909ea72cebfe0628259d",
+    "source_commit": "595dac2a90178066b77b997ab3c890ccf35f4577",
     "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-    "qualification_run": "50259687015",
+    "qualification_run": "50410873280",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
   },
   "oem_visibility_lab": {
     "version": "0.4.3",
-    "source_commit": "1ad3965635a3bce62978909ea72cebfe0628259d",
+    "source_commit": "595dac2a90178066b77b997ab3c890ccf35f4577",
     "sha256": "0fbd9b59488a44bca19047ab93b36357e0858a7ab9162fd38d31d01dfe2463eb",
-    "qualification_run": "50259687015",
+    "qualification_run": "50410873280",
     "host_tests": "passed",
     "physical_validation": "pending"
   },
@@ -578,10 +571,10 @@
         "physicalValidation": "pending"
       },
       "sys_monitor": {
-        "inputVersion": "1.0.12",
-        "inputSha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
-        "outputVersion": "1.0.13",
-        "outputSha256": "5ce70782a190592c7f1add8013bdb65d1619bd9714a26db9da80fc959172f716",
+        "inputVersion": "1.0.13",
+        "inputSha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b",
+        "outputVersion": "1.0.14",
+        "outputSha256": "035c142b98542537cc3e60fca64033ff94ea3412005d60eb638618009b8db2f3",
         "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c",
         "modifiedArchiveMembers": [
           "package/javascript/kit/app-spec.json",
@@ -592,20 +585,5 @@
         "physicalValidation": "pending"
       }
     }
-  },
-  "redline_diagnostics": {
-    "status": "included_experimental",
-    "version": "2.1.38",
-    "title": "M_Rline Diag",
-    "source_commit": "72f9bf20bd9803c909d399a221d9d7dea19f099c",
-    "qualification_run": 50303460183,
-    "pinned_sha256": "0e556fcbf42b48e69d1285291923ef3f0d5b13184ea9f1e1ff4c597592c03746",
-    "physical_validation": "pending",
-    "resource_settings": {
-      "cpuLimit": 70,
-      "priority": "PRIO_MEDIUM",
-      "backgroundPriority": 150
-    },
-    "previous_artifact_sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29"
   }
 }

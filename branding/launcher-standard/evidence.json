@@ -181,10 +181,10 @@
     "physicalValidation": "pending"
   },
   "sys_monitor": {
-    "inputVersion": "1.0.12",
-    "inputSha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
-    "outputVersion": "1.0.13",
-    "outputSha256": "5ce70782a190592c7f1add8013bdb65d1619bd9714a26db9da80fc959172f716",
+    "inputVersion": "1.0.13",
+    "inputSha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b",
+    "outputVersion": "1.0.14",
+    "outputSha256": "035c142b98542537cc3e60fca64033ff94ea3412005d60eb638618009b8db2f3",
     "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c",
     "modifiedArchiveMembers": [
       "package/javascript/kit/app-spec.json",
