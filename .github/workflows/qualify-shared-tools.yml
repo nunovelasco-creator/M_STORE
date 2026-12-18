@@ -1,0 +1,63 @@
+name: Qualify shared tools 2.1.20 and 1.3.0
+on:
+  push:
+    branches: ['candidate/shared-tools-20261218']
+    paths: ['.github/workflows/qualify-shared-tools.yml', 'scripts/qualify_shared_tools.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cauliflowermossgrape/idrive7-apps
+          ref: 4974da7d4bfe033e7b87cbb506b847e9e66c02f7
+          path: idrive-source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: robertnisipeanu/mgu-store
+          ref: 9af55573ceba5ed521127208040e0c049cd85742
+          path: deploy-source
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify pinned renderer source fingerprint and matching controller gate binary
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import importlib.util
+          from pathlib import Path
+          s=importlib.util.spec_from_file_location('make_kit','idrive-source/kit/tools/make_kit.py')
+          m=importlib.util.module_from_spec(s);s.loader.exec_module(m)
+          assert m.source_hash()==m.prebuilt_hash()=='cdd70d00cff5c9d55b58be69f6a8c9b70ca0e9242a2568aedb6b717926bbc2e3'
+          p=Path('idrive-source/kit/renderd')
+          assert (p/'prebuilt/mgu-inputgate.so').read_bytes()==(p/'inputgate/tool/mgu-inputgate.so').read_bytes()
+          PY
+          readelf -h idrive-source/kit/renderd/prebuilt/mgu-renderd
+          readelf -h idrive-source/kit/renderd/inputgate/tool/mgu-inputgate.so
+      - name: Execute upstream renderer, controller gate and protocol host regression suite
+        run: make -C idrive-source/kit/renderd test
+      - name: Pack exact published upstream tree with pinned deploy tool packaging
+        run: |
+          set -euo pipefail
+          mkdir -p qualified
+          node deploy-source/deploy/hu artifact "$GITHUB_WORKSPACE/idrive-source/kit/renderd/prebuilt" --out "$GITHUB_WORKSPACE/qualified"
+          node deploy-source/deploy/hu artifact "$GITHUB_WORKSPACE/idrive-source/kit/renderd/inputgate/tool" --out "$GITHUB_WORKSPACE/qualified"
+      - name: Verify all exact published consumer archives and stage isolated dependency catalog
+        run: python3 scripts/qualify_shared_tools.py qualified
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shared-tools-candidate
+          path: qualified/
+          if-no-files-found: error
