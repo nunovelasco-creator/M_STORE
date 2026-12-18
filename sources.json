@@ -625,19 +625,19 @@
     {
       "repo": "nunovelasco-creator/M_STORE",
       "required": false,
-      "sourceCommit": "6e9f11ca147a7cab10ef4dcc53d17771bc71c78d",
+      "sourceCommit": "72f9bf20bd9803c909d399a221d9d7dea19f099c",
       "preferredRepo": "nunovelasco-creator/M_Redline",
       "retainedComponents": [
         {
           "id": "redline",
-          "version": "2.1.37",
-          "sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+          "version": "2.1.38",
+          "sha256": "0e556fcbf42b48e69d1285291923ef3f0d5b13184ea9f1e1ff4c597592c03746",
           "entry": {
             "id": "redline",
             "kind": "app",
             "title": "M_Rline Diag",
-            "version": "2.1.37",
-            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental OAP resource test: medium priority, backgroundPriority 150, cpuLimit 70. All HUD and diagnostics code unchanged. Physical validation pending; test stationary first.",
+            "version": "2.1.38",
+            "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental HUD performance test with bounded drawing-options cache and exact Lossless delta reuse. Resource settings unchanged. Physical validation pending; test stationary first.",
             "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
             "requires": {
               "idrive7-renderd": "2.1.19"
@@ -654,12 +654,12 @@
               }
             },
             "artifact": {
-              "name": "redline@2.1.37.tgz",
-              "size": 1567968,
-              "sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
-              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline%402.1.37.tgz"
+              "name": "redline@2.1.38.tgz",
+              "size": 1568754,
+              "sha256": "0e556fcbf42b48e69d1285291923ef3f0d5b13184ea9f1e1ff4c597592c03746",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.38/redline%402.1.38.tgz"
             },
-            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline.png",
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.38/redline.png",
             "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2"
           }
         }
@@ -667,8 +667,8 @@
       "previousCatalogTag": "m-redline-2.1.33",
       "hdQualificationRun": 50180146963,
       "hdQualificationCommit": "9017cc83c5d3762e2d04c9b8ed4413da6aab136a",
-      "diagnosticQualificationRun": 50272857048,
-      "diagnosticQualificationCommit": "6e9f11ca147a7cab10ef4dcc53d17771bc71c78d"
+      "diagnosticQualificationRun": 50303460183,
+      "diagnosticQualificationCommit": "72f9bf20bd9803c909d399a221d9d7dea19f099c"
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
@@ -737,7 +737,7 @@
       "repo": "nunovelasco-creator/M_STORE",
       "id": "redline",
       "title": "M_Rline Diag",
-      "description": "M_Rline Diag: experimental bounded OAP resource test; physical validation pending."
+      "description": "M_Rline Diag: experimental HUD performance test; physical validation pending."
     },
     {
       "repo": "nunovelasco-creator/M_eDRIVE",
