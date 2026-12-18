@@ -21,7 +21,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
-from sync_catalog import read_url, api, resolve_asset, verify_asset, version_tuple
+from sync_catalog import read_url, api, resolve_asset, verify_asset, verify_retained_entry, version_tuple
 
 REPO = 'nunovelasco-creator/M_STORE'
 BASE = 'https://github.com/' + REPO + '/releases/download/'
@@ -144,6 +144,10 @@ def download_verified(entry):
     return data
 
 def verify_published(entry):
+    # The exact retained diagnostic is an approved pre-release, never a generic feed.
+    if entry.get('id')=='redline' and '/releases/download/m-rline-diag-2.1.38/' in entry['artifact']['url']:
+        verify_retained_entry(entry)
+        return
     for name,url,digest,size in (
         (entry['artifact']['name'],entry['artifact']['url'],entry['artifact']['sha256'],entry['artifact']['size']),
         (urllib.parse.unquote(Path(urllib.parse.urlparse(entry['icon']).path).name),entry['icon'],entry['iconSha256'],None),
