@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: nunovelasco-creator/M_Redline
-          ref: 6e9f11ca147a7cab10ef4dcc53d17771bc71c78d
+          ref: 72f9bf20bd9803c909d399a221d9d7dea19f099c
           path: .redline-diag
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -46,8 +46,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir baseline-diag
-          gh release download m-rline-diag-2.1.36 --pattern 'redline@2.1.36.tgz' --dir baseline-diag
-          echo 'd65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b  baseline-diag/redline@2.1.36.tgz' | sha256sum -c -
+          gh release download m-rline-diag-2.1.37 --pattern 'redline@2.1.37.tgz' --dir baseline-diag
+          echo '19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29  baseline-diag/redline@2.1.37.tgz' | sha256sum -c -
       - name: Node 8 regression and SDK-free package
         run: |
           set -euo pipefail
@@ -57,10 +57,10 @@ jobs:
           node --check apps/redline/hud.js
           python3 kit/tools/build.py --store-no-sdk redline
           cd ..
-          python3 tools/m-rline-diag/qualify.py .redline-diag diag-dist baseline-diag/redline@2.1.36.tgz
+          python3 tools/m-rline-diag/qualify.py .redline-diag diag-dist baseline-diag/redline@2.1.37.tgz
       - uses: actions/upload-artifact@v4
         with:
-          name: m-rline-diag-2.1.37-qualified
+          name: m-rline-diag-2.1.38-qualified
           path: diag-dist/
           if-no-files-found: error
   publish:
@@ -75,7 +75,7 @@ jobs:
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
-          name: m-rline-diag-2.1.37-qualified
+          name: m-rline-diag-2.1.38-qualified
           path: diag-dist
       - name: Check current catalog and publish verified package
         env:
@@ -86,9 +86,9 @@ jobs:
           git merge --ff-only origin/main
           # Refuse to advance a stale candidate if another Redline update landed.
           python3 tools/m-rline-diag/publish_catalog.py diag-dist
-          tag=m-rline-diag-2.1.37
+          tag=m-rline-diag-2.1.38
           if ! gh release view "$tag" >/dev/null 2>&1; then
-            gh release create "$tag" diag-dist/* --target "$GITHUB_SHA" --title "M_Rline Diag 2.1.37 — experimental" --notes "Bounded application-local OAP resource experiment: PRIO_MEDIUM, backgroundPriority 150, cpuLimit 70. Exact executable and rendering bytes unchanged; previous release retained. Physical MGU validation pending; bench/stationary first. No renderer or OEM policy changes." --prerelease --latest=false
+            gh release create "$tag" diag-dist/* --target "$GITHUB_SHA" --title "M_Rline Diag 2.1.38 — experimental" --notes "HUD performance diagnostics: bounded drawing option cache and one exact Lossless delta scan. Existing FPS, OAP resources and renderer dependencies preserved. Physical MGU validation pending; stationary test first." --prerelease --latest=false
           fi
           mkdir served-diag
           gh release download "$tag" --dir served-diag
@@ -104,7 +104,7 @@ jobs:
           before="$(git rev-parse HEAD)"
           git add catalog.json sources.json status.json branding/launcher-standard/baseline.json branding/launcher-standard/evidence.json
           if ! git diff --cached --quiet; then
-            git commit -m "Publish M_Rline Diag 2.1.37 experimental (verified)"
+            git commit -m "Publish M_Rline Diag 2.1.38 experimental (verified)"
             git fetch origin main
             git diff --quiet "$before" origin/main -- . ':!README.md'
             git rebase origin/main

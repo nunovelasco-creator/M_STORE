@@ -6,11 +6,11 @@ import os
 import sys
 from pathlib import Path
 
-SOURCE='6e9f11ca147a7cab10ef4dcc53d17771bc71c78d'
-VERSION='2.1.37'
+SOURCE='72f9bf20bd9803c909d399a221d9d7dea19f099c'
+VERSION='2.1.38'
 TITLE='M_Rline Diag'
-PREVIOUS='2.1.36'
-PREVIOUS_SHA='d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b'
+PREVIOUS='2.1.37'
+PREVIOUS_SHA='19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29'
 ICON_SHA='4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2'
 folder=Path(sys.argv[1])
 def read(path): return json.loads(Path(path).read_text())
@@ -30,7 +30,8 @@ assert entry['requires']=={'idrive7-renderd':'2.1.19'}
 
 catalog=read('catalog.json')
 old=next(x for x in catalog['components'] if x['id']=='redline')
-assert old==entry or (old['version']==PREVIOUS and old['artifact']['sha256']==PREVIOUS_SHA), 'Concurrent Redline update; refusing to replace'
+prepared={'name':'redline@2.1.38.tgz','size':1549021,'sha256':'0892b508274249f7bd27ec7de9b7614cb76d9f2a8f6a96c7b2874bfb2bab808e','url':'https://raw.githubusercontent.com/nunovelasco-creator/M_Redline/72f9bf20bd9803c909d399a221d9d7dea19f099c/test-builds/redline%402.1.38.tgz'}
+assert old==entry or (old['version']==VERSION and old['artifact']==prepared) or (old['version']==PREVIOUS and old['artifact']['sha256']==PREVIOUS_SHA), 'Concurrent Redline update; refusing to replace'
 for dep, minimum in entry['requires'].items():
     selected=next(x['version'] for x in catalog['components'] if x['id']==dep)
     assert tuple(map(int,selected.split('.'))) >= tuple(map(int,minimum.split('.')))
@@ -53,7 +54,7 @@ src.update(sourceCommit=SOURCE,retainedComponents=[{'id':'redline','version':VER
            diagnosticQualificationRun=int(os.environ['GITHUB_RUN_ID']),diagnosticQualificationCommit=SOURCE)
 for pending in sources.get('pendingApps',[]):
     if pending['id']=='redline':
-        pending.update(title=TITLE,description='M_Rline Diag: experimental bounded OAP resource test; physical validation pending.')
+        pending.update(title=TITLE,description='M_Rline Diag: experimental HUD performance test; physical validation pending.')
 status=read('status.json')
 status['launcher_normalization']['components']['redline']=ev
 status['redline_diagnostics']={'status':'included_experimental','version':VERSION,'title':TITLE,'source_commit':SOURCE,
