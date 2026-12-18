@@ -1,5 +1,62 @@
 # M_STORE — Central BMW MGU application catalog
 
+<!-- M-ICON-GALLERY:BEGIN -->
+## Approved HD app icon gallery
+
+The complete 16-image approved 352 px master artwork set. The actual ID7 launcher packages use the qualified native 140 px format; the artwork displayed here does not imply a release or physical vehicle validation. Select an icon to visit its repository.
+
+<table>
+<tr>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/MGU-Manager"><img src="branding/hd-352/M_STORE.png" alt="M_STORE HD icon" width="116" /><br><b>M_STORE</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Tube"><img src="branding/hd-352/M_Tube.png" alt="M_Tube HD icon" width="116" /><br><b>M_Tube</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Redline"><img src="branding/hd-352/M_Redline.png" alt="M_Redline HD icon" width="116" /><br><b>M_Redline</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_eDRIVE"><img src="branding/hd-352/M_eDrive.png" alt="M_eDRIVE HD icon" width="116" /><br><b>M_eDRIVE</b></a></td>
+</tr>
+<tr>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_FaultScanner"><img src="branding/hd-352/M_Scanner.png" alt="M_Scanner HD icon" width="116" /><br><b>M_Scanner</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Healt"><img src="branding/hd-352/M_Healt.png" alt="M_HEALT HD icon" width="116" /><br><b>M_HEALT</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_WarmUp"><img src="branding/hd-352/M_WarmUp.png" alt="M_WarmUp HD icon" width="116" /><br><b>M_WarmUp</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Service"><img src="branding/hd-352/M_Service.png" alt="M_Service HD icon" width="116" /><br><b>M_Service</b></a></td>
+</tr>
+<tr>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Cluster"><img src="branding/hd-352/M_Cluster.png" alt="M_Cluster HD icon" width="116" /><br><b>M_Cluster</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Dyno"><img src="branding/hd-352/M_Dyno.png" alt="M_Dyno HD icon" width="116" /><br><b>M_Dyno</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Led"><img src="branding/hd-352/M_LED.png" alt="M_LED HD icon" width="116" /><br><b>M_LED</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_signals"><img src="branding/hd-352/M_signals.png" alt="M_signals HD icon" width="116" /><br><b>M_signals</b></a></td>
+</tr>
+<tr>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Transmition"><img src="branding/hd-352/M_Transmition.png" alt="M_Transmition HD icon" width="116" /><br><b>M_Transmition</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Engine"><img src="branding/hd-352/M_Engine.png" alt="M_Engine HD icon" width="116" /><br><b>M_Engine</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_System"><img src="branding/hd-352/M_System.png" alt="M_System HD icon" width="116" /><br><b>M_System</b></a></td>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Cockpit-Plus"><img src="branding/hd-352/M_Cockpit-Plus.png" alt="M_Cockpit Plus HD icon" width="116" /><br><b>M_Cockpit Plus</b></a></td>
+</tr>
+</table>
+
+[Original HD artwork and manifest](branding/hd-352/) · [Native launcher qualification](branding/launcher-standard/evidence.json)
+
+### Additional project artwork
+
+<table>
+<tr>
+  <td align="center"><a href="https://github.com/nunovelasco-creator/M_Vision-AI-"><img src="https://raw.githubusercontent.com/nunovelasco-creator/M_Vision-AI-/main/apps/m_vision/icon.png" alt="M_Vision AI current icon" width="116" /><br><b>M_Vision AI</b></a><br>Package pending</td>
+  <td align="center"><a href="tools/oem_visibility_lab/"><img src="tools/oem_visibility_lab/icon.png" alt="M_OEM Visibility Lab icon" width="116" /><br><b>M_OEM Visibility Lab</b></a><br>Diagnostic lab</td>
+</tr>
+</table>
+
+M_Hub is a separate Windows preview; no new approved icon is recorded in its repository.
+<!-- M-ICON-GALLERY:END -->
+
+## Recent project updates — 2026-12-18
+
+- **M_Tube:** final stable 2.0.5 approved by the owner, with exact package and dedicated players frozen.
+- **Launcher artwork:** all 16 approved HD masters are available; native-size application packages use the 140 px launcher contract and preserve the original runtime payload.
+- **M_Rline Diag 2.1.38:** published diagnostic HUD performance experiment; physical validation pending.
+- **M_System 1.0.13:** original qualified CPU Log package published in both tracked Store channels.
+- **M_HEALT:** updated G31 Touring tyre-pressure artwork with unobstructed pressure readings.
+- **M_Cockpit Plus:** premium V2.0 candidate remains private and withdrawn from the catalog until owner testing.
+- **Upstream and dependencies:** maintain per-app upstream history and reviewed integration; new shared-runtime changes remain gated. The frozen M_Tube is excluded from automatic source integration.
+
+
 <!-- M-DOCS:BEGIN -->
 ## Current status
 
@@ -68,24 +125,28 @@ Alternatively use the GitHub Releases source `nunovelasco-creator/M_STORE` and i
 
 ## Application repositories
 
-| Application | Original project / purpose | Distribution |
-|---|---|---|
-| [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | Final stable 2.0.5 only |
-| [M_Redline](https://github.com/nunovelasco-creator/M_Redline) | Redline / HUD tachometer | Catalog |
-| [M_eDRIVE](https://github.com/nunovelasco-creator/M_eDRIVE) | eDrive / electric range and battery | Catalog |
-| [M_Scanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner (formerly M_FaultScanner) | Experimental; rebrand enters catalog after package qualification |
-| [M_HEALT](https://github.com/nunovelasco-creator/M_Healt) | M Vitals | Experimental |
-| [M_WarmUp](https://github.com/nunovelasco-creator/M_WarmUp) | Warm-Up | Catalog |
-| [M_Service](https://github.com/nunovelasco-creator/M_Service) | Service / CBS | Catalog |
-| [M_Cluster](https://github.com/nunovelasco-creator/M_Cluster) | Cluster Themes | Catalog |
-| [M_Dyno](https://github.com/nunovelasco-creator/M_Dyno) | Virtual Dyno | Pending qualification |
-| [M_signals](https://github.com/nunovelasco-creator/M_signals) | Live Data | Blocked by runtime review |
-| [M_LED](https://github.com/nunovelasco-creator/M_Led) | Ambient Config | Registered source; package pending |
-| [M_Vision AI](https://github.com/nunovelasco-creator/M_Vision-AI-) | ADAS research | Package pending |
-| [M_Cockpit Plus](https://github.com/nunovelasco-creator/M_Cockpit-Plus) | Cockpit+ | Withdrawn; V2.0 private validation pending |
-| [M_Hub](https://github.com/nunovelasco-creator/M_Hub) | Windows application manager | Not an MGU app |
+| Application | Original project / purpose | Catalog version | Distribution |
+|---|---|---:|---|
+| [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | 2.0.5 | Final — owner approved |
+| [M_Redline](https://github.com/nunovelasco-creator/M_Redline) | Redline / HUD tachometer | 2.1.38 | Experimental diagnostics |
+| [M_eDRIVE](https://github.com/nunovelasco-creator/M_eDRIVE) | Electric range and battery | 2.11.31 | Available in catalog |
+| [M_Scanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner / DTC diagnostics | 2.15.20 | Experimental — physical validation pending |
+| [M_HEALT](https://github.com/nunovelasco-creator/M_Healt) | M Vitals / vehicle health | 2.28.23 | Experimental — physical validation pending |
+| [M_WarmUp](https://github.com/nunovelasco-creator/M_WarmUp) | Warm-Up | 1.12.17 | Available in catalog |
+| [M_Service](https://github.com/nunovelasco-creator/M_Service) | Read-only BMW CBS | 1.7.14 | Available in catalog |
+| [M_Cluster](https://github.com/nunovelasco-creator/M_Cluster) | Cluster Themes | 0.19.15 | Available in catalog |
+| [M_Dyno](https://github.com/nunovelasco-creator/M_Dyno) | Virtual Dyno | 1.7.6 | Available — physical validation pending |
+| [M_LED](https://github.com/nunovelasco-creator/M_Led) | Ambient Config | 2.8.20 | Available — physical validation pending |
+| [M_signals](https://github.com/nunovelasco-creator/M_signals) | Live Data | 1.2.24 | Available — physical validation pending |
+| [M_Transmition](https://github.com/nunovelasco-creator/M_Transmition) | Transmission Config | 1.5.25 | Available — physical validation pending |
+| [M_Engine](https://github.com/nunovelasco-creator/M_Engine) | Engine Config | 0.9.31 | Available — physical validation pending |
+| [M_System](https://github.com/nunovelasco-creator/M_System) | System Monitor / CPU Log | 1.0.13 | Available — physical validation pending |
+| [M_Cockpit Plus](https://github.com/nunovelasco-creator/M_Cockpit-Plus) | Cockpit+ redesign | — | Withdrawn — private V2.0 |
+| [M_Vision AI](https://github.com/nunovelasco-creator/M_Vision-AI-) | ADAS research | — | Package pending |
+| [MGU Manager / M_STORE](https://github.com/nunovelasco-creator/MGU-Manager) | M_STORE-branded store client | 0.9.63 (separate client) | Separate store client — 0.9.63 |
+| [M_Hub](https://github.com/nunovelasco-creator/M_Hub) | Windows application manager | — | Windows preview — not in catalog |
 
-The distribution column is a snapshot as of 2026-12-17; consult the generated catalog above for current versions.
+Snapshot checked on 2026-12-18; consult the generated catalog and sync status for subsequent changes. Central and source-release versions are distinct.
 
 ## M_Tube — frozen distribution baseline
 
@@ -104,9 +165,9 @@ Upstream checks run on a 12-hour policy cadence. Only compatible and qualified c
 
 M_STORE mirrors eligible published packages and icons into snapshot releases after checking metadata and asset hashes. Failed synchronization retains the previous eligible catalog. Offers without eligible packages are not installable. Duplicate IDs and unresolved shared-runtime conflicts block publication; the newest dependency is not automatically assumed compatible. The dependency qualification mechanism is subject to its own development and verification; the policy is not proof of completed qualification.
 
-M_Cockpit Plus remains withdrawn, although explicitly retained helper components and Maps on cluster remain in the catalog. The selected shared `cluster-render` version is 2.9.11; catalog-level minimum-version exceptions do not prove physical runtime coexistence. Do not install competing versions of the renderer. M_HEALT and M_Scanner (formerly M_FaultScanner) are experimental; see [sync status](status.json) for their runtime contract. M_signals is blocked by `idrive7-renderd` review. Do not bypass these restrictions. Test with the vehicle stationary.
+M_Cockpit Plus remains withdrawn, although explicitly retained helper components and Maps on cluster remain in the catalog. The selected shared `cluster-render` version is 2.9.11; catalog-level minimum-version exceptions do not prove physical runtime coexistence. Do not install competing versions of the renderer. M_HEALT, M_Scanner and M_Rline Diag remain experimental; several other catalog entries have pending physical validation. See [sync status](status.json) for runtime contracts. Existing eligible M_signals is listed, while new infrastructure changes still require review. Do not bypass qualification restrictions. Test with the vehicle stationary.
 
-## Original app references
+## Historical original app references (initial baselines)
 
 - [Warm-Up](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/warmup) — upstream 1.12.13; M 1.12.14.
 - [Service](https://github.com/cauliflowermossgrape/idrive7-apps/tree/24afb6465027f4b4cb342251ae7ae306c8643086/apps/service) — upstream 1.7.9; M 1.7.11; read-only CBS.
