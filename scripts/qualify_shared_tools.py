@@ -63,8 +63,11 @@ def read_component(package):
         for m in members:
             p=pathlib.PurePosixPath(m.name)
             assert not p.is_absolute() and ".." not in p.parts and (m.isfile() or m.isdir()),m.name
-        return json.load(t.extractfile("component.json"))
-def stage(catalog, artifacts):
+        spec=json.load(t.extractfile("component.json"))
+        for f in spec.get("files",[]):
+            assert hashlib.sha256(t.extractfile("files/"+f["path"]).read()).hexdigest()==f["sha256"],f["path"]
+        return spec
+def stage(catalog, artifacts, source_specs):
     baseline=index(catalog); updated=copy.deepcopy(catalog); new=index(updated)
     for cid,version in VERSIONS.items():
         assert baseline[cid]["version"] == BASELINE[cid]
@@ -72,7 +75,12 @@ def stage(catalog, artifacts):
         spec=read_component(path)
         old=baseline[cid]
         assert (spec["id"],spec["kind"],spec["version"]) == (cid,"tool",version)
-        assert spec.get("requires",{}) == old.get("requires",{}), cid
+        source=source_specs[cid]
+        assert (source["id"],source["kind"],source["version"])==(cid,"tool",version),cid
+        # deploy/hu intentionally strips catalog-only requires from the packed manifest.
+        assert source.get("requires",{})==old.get("requires",{}),cid
+        if "requires" in spec:
+            assert spec["requires"]==source.get("requires",{}),cid
         assert set(old.get("mguHmi",[])) <= set(spec.get("mguHmi",[])), cid  # retain the narrower ID7 catalog scope
         new[cid]["version"]=version
         if "highest" in new[cid]: new[cid]["highest"]=version
@@ -87,7 +95,9 @@ def stage(catalog, artifacts):
 def main():
     out=pathlib.Path(sys.argv[1]);out.mkdir(exist_ok=True)
     baseline=json.loads((ROOT/"catalog.json").read_text())
-    staged,affected=stage(baseline,out)
+    source=ROOT/"idrive-source"/"kit"/"renderd"
+    source_specs={cid:json.loads((source/rel/"component.json").read_text()) for cid,rel in {"idrive7-renderd":"prebuilt","mgu-inputgate":"inputgate/tool"}.items()}
+    staged,affected=stage(baseline,out,source_specs)
     old=index(baseline); new=index(staged)
     cache=out/"consumer-archives";cache.mkdir(exist_ok=True)
     evidence={}
