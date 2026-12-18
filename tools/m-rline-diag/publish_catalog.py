@@ -6,11 +6,11 @@ import os
 import sys
 from pathlib import Path
 
-SOURCE='c5597c33ffd5e9778e41092c98e985f3551da42f'
-VERSION='2.1.36'
+SOURCE='6e9f11ca147a7cab10ef4dcc53d17771bc71c78d'
+VERSION='2.1.37'
 TITLE='M_Rline Diag'
-PREVIOUS='2.1.35'
-PREVIOUS_SHA='12a3dc6073dd0bd07fe5cb7736dc0493df674f90d0b312e11c6b18f584a13bc1'
+PREVIOUS='2.1.36'
+PREVIOUS_SHA='d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b'
 ICON_SHA='4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2'
 folder=Path(sys.argv[1])
 def read(path): return json.loads(Path(path).read_text())
@@ -25,6 +25,7 @@ assert entry['artifact']['sha256']==sha(folder/entry['artifact']['name'])
 assert entry['artifact']['size']==(folder/entry['artifact']['name']).stat().st_size
 assert entry['iconSha256']==ICON_SHA==sha(folder/'redline.png')
 assert proof['sourceCommit']==SOURCE and proof['artifactSha256']==entry['artifact']['sha256']
+assert proof['previousArtifactSha256']==PREVIOUS_SHA and proof['resourceSettings']=={'cpuLimit':70,'priority':'PRIO_MEDIUM','backgroundPriority':150}
 assert entry['requires']=={'idrive7-renderd':'2.1.19'}
 
 catalog=read('catalog.json')
@@ -52,11 +53,11 @@ src.update(sourceCommit=SOURCE,retainedComponents=[{'id':'redline','version':VER
            diagnosticQualificationRun=int(os.environ['GITHUB_RUN_ID']),diagnosticQualificationCommit=SOURCE)
 for pending in sources.get('pendingApps',[]):
     if pending['id']=='redline':
-        pending.update(title=TITLE,description='M_Rline Diag: experimental HUD motion and visibility diagnostics; physical validation pending.')
+        pending.update(title=TITLE,description='M_Rline Diag: experimental bounded OAP resource test; physical validation pending.')
 status=read('status.json')
 status['launcher_normalization']['components']['redline']=ev
 status['redline_diagnostics']={'status':'included_experimental','version':VERSION,'title':TITLE,'source_commit':SOURCE,
-    'qualification_run':int(os.environ['GITHUB_RUN_ID']),'pinned_sha256':entry['artifact']['sha256'],'physical_validation':'pending'}
+    'qualification_run':int(os.environ['GITHUB_RUN_ID']),'pinned_sha256':entry['artifact']['sha256'],'physical_validation':'pending','resource_settings':proof['resourceSettings'],'previous_artifact_sha256':PREVIOUS_SHA}
 for p,obj in [('catalog.json',catalog),('branding/launcher-standard/baseline.json',baseline),('branding/launcher-standard/evidence.json',evidence),('sources.json',sources),('status.json',status)]:
     write(p,obj)
 print('Verified catalog pin updated: '+TITLE+' '+VERSION+' — all other entries preserved')
