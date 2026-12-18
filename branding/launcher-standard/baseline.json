@@ -466,8 +466,8 @@
       "id": "redline",
       "kind": "app",
       "title": "M_Rline Diag",
-      "version": "2.1.36",
-      "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental motion diagnostics: foreground/background, callback timing, client image acceptance. Classic and lossless HUD transports retained. Physical validation pending.",
+      "version": "2.1.37",
+      "description": "Full-screen rev tach with shift lights, gear, shift scoring and cold-engine rev guard; shift times, pull per gear and kickdowns; HUD by @biscotit | Experimental OAP resource test: medium priority, backgroundPriority 150, cpuLimit 70. All HUD and diagnostics code unchanged. Physical validation pending; test stationary first.",
       "author": "cauliflowermossgrape and contributors; M_Redline adaptations by nunovelasco-creator",
       "requires": {
         "idrive7-renderd": "2.1.19"
@@ -484,12 +484,12 @@
         }
       },
       "artifact": {
-        "name": "redline@2.1.36.tgz",
-        "size": 1567977,
-        "sha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.36/redline%402.1.36.tgz"
+        "name": "redline@2.1.37.tgz",
+        "size": 1567968,
+        "sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline%402.1.37.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.36/redline.png",
+      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/m-rline-diag-2.1.37/redline.png",
       "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2"
     },
     {

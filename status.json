@@ -433,10 +433,10 @@
         "physicalValidation": "pending"
       },
       "redline": {
-        "inputVersion": "2.1.36",
-        "inputSha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
-        "outputVersion": "2.1.36",
-        "outputSha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
+        "inputVersion": "2.1.37",
+        "inputSha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+        "outputVersion": "2.1.37",
+        "outputSha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
         "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2",
         "modifiedArchiveMembers": [],
         "physicalValidation": "pending",
@@ -588,11 +588,17 @@
   },
   "redline_diagnostics": {
     "status": "included_experimental",
-    "version": "2.1.36",
+    "version": "2.1.37",
     "title": "M_Rline Diag",
-    "source_commit": "c5597c33ffd5e9778e41092c98e985f3551da42f",
-    "qualification_run": 50265885499,
-    "pinned_sha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
-    "physical_validation": "pending"
+    "source_commit": "6e9f11ca147a7cab10ef4dcc53d17771bc71c78d",
+    "qualification_run": 50272857048,
+    "pinned_sha256": "19ab749de1db23834c6b4a2b2cee9604bbc00eb2efa36eb7c3fc60aabf369b29",
+    "physical_validation": "pending",
+    "resource_settings": {
+      "cpuLimit": 70,
+      "priority": "PRIO_MEDIUM",
+      "backgroundPriority": 150
+    },
+    "previous_artifact_sha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b"
   }
 }
