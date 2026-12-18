@@ -3,7 +3,7 @@ import pathlib
 import sys
 import unittest
 sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]/'scripts'))
-from include_qualified_apps import APPROVED,include_additional_apps
+from include_qualified_apps import APPROVED,APPROVED_CPU_LOG,include_additional_apps
 from qualify_shared_renderer_apps import RUNTIMES
 
 def component(cid,kind,v,h,req):
@@ -51,4 +51,18 @@ class AdditionalPremiumAppsTests(unittest.TestCase):
         with self.assertRaises(ValueError): self.invoke()
     def test_missing_source_blocks(self):
         del self.sources[APPROVED['sys_monitor']['repo']]
+        with self.assertRaises(ValueError): self.invoke()
+
+    def test_exact_cpu_log_update_preserves_other_pins(self):
+        self.conf['experimentalAdditionalAppPins']=copy.deepcopy(APPROVED_CPU_LOG)
+        for cid,r in APPROVED_CPU_LOG.items():
+            e=component(cid,'app',r['version'],r['sha256'],r['requires'])
+            e['iconSha256']=r['iconSha256']
+            self.sources[r['repo']]=[e]
+        staged,status=self.invoke()
+        idx={c['id']:c for c in staged['components']}
+        self.assertEqual(idx['sys_monitor']['version'],'1.0.13')
+        self.assertEqual(idx['sys_monitor']['artifact']['sha256'],APPROVED_CPU_LOG['sys_monitor']['sha256'])
+        self.assertEqual(status['sources']['nunovelasco-creator/M_System']['qualification_run'],50350646122)
+        self.conf['experimentalAdditionalAppPins']['sys_monitor']['sha256']='0'*64
         with self.assertRaises(ValueError): self.invoke()

@@ -81,6 +81,20 @@ APPROVED_HD = {
     }
 }
 
+# CPU Log is independently qualified and already published in the central catalog.
+APPROVED_CPU_LOG = dict(APPROVED_HD, sys_monitor={
+    "repo": "nunovelasco-creator/M_System",
+    "version": "1.0.13",
+    "sha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b",
+    "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd",
+    "requires": {
+        "idrive7-renderd": "2.1.7",
+        "mgu-inputgate": "1.0.0"
+    },
+    "qualificationRun": 50350646122,
+    "qualificationCommit": "0b048c96ae56d87e47405ca06e8682fdd96b57f5"
+})
+
 def verify_icon(entry, digest):
     if entry.get('iconSha256')!=digest or hashlib.sha256(read_url(entry['icon'],128*1024)).hexdigest()!=digest:
         raise ValueError('Approved icon bytes mismatch: '+entry['id'])
@@ -91,7 +105,7 @@ def include_additional_apps(catalog,status,previous,conf,loader=load_source,veri
     records=conf.get('experimentalAdditionalAppPins',{})
     if not records:
         return catalog
-    if records not in (APPROVED,APPROVED_HD):
+    if records not in (APPROVED,APPROVED_HD,APPROVED_CPU_LOG):
         raise ValueError('Additional app pins do not match exact successful qualification')
     if set(records)&set(conf.get('withdrawnIds',[])):
         raise ValueError('Cannot publish withdrawn additional app')
@@ -102,6 +116,8 @@ def include_additional_apps(catalog,status,previous,conf,loader=load_source,veri
         r=records[cid]
         if cid in previous and identity(previous[cid])==(r['version'],r['sha256']):
             entries=[previous[cid]]
+        elif cid=='sys_monitor' and r==APPROVED_CPU_LOG['sys_monitor'] and loader is load_source:
+            entries=loader(repo,'v1.0.13')
         else:
             entries=loader(repo)
         if not entries or len(entries)!=1:
