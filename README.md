@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [d4b91a27](https://github.com/nunovelasco-creator/M_STORE/commit/d4b91a27e0375507952ec406d05e91301e0e27ea) — 2026-12-18
+- **Latest change on main:** [c8f54c7b](https://github.com/nunovelasco-creator/M_STORE/commit/c8f54c7b6521f0523b446a9f2257169f500b9559) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [c8f54c7b](https://github.com/nunovelasco-creator/M_STORE/commit/c8f54c7b6521f0523b446a9f2257169f500b9559) · 2026-12-18 — Qualify M&#95;System 1.0.13 in the existing Store channel
 - [d4b91a27](https://github.com/nunovelasco-creator/M_STORE/commit/d4b91a27e0375507952ec406d05e91301e0e27ea) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.38 experimental &#40;verified&#41;
 - [77d33ad5](https://github.com/nunovelasco-creator/M_STORE/commit/77d33ad53b85914840cdc282b63f726ddb13bfa5) · 2026-12-18 — Qualify and publish M&#95;Rline Diag 2.1.38 in the existing Store channel
 - [15493fa6](https://github.com/nunovelasco-creator/M_STORE/commit/15493fa6c4c362fe2b4471906b7f502ad8164290) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.38 test update in M&#95;STORE
@@ -52,7 +53,6 @@
 - [9f425ac4](https://github.com/nunovelasco-creator/M_STORE/commit/9f425ac4bff76ff2f6f1307a2320dd306f0b48a2) · 2026-12-18 — Qualify M&#95;Rline Diag 2.1.37 bounded app resource experiment
 - [9b503dcd](https://github.com/nunovelasco-creator/M_STORE/commit/9b503dcd1cf35e483a49b27113e7ae64a889b7f5) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.36 experimental &#40;verified&#41;
 - [65e89e2e](https://github.com/nunovelasco-creator/M_STORE/commit/65e89e2e635548e0e26d8d2b4ac3db3039b2852f) · 2026-12-18 — Qualify and publish owner-requested M&#95;Rline Diag 2.1.36
-- [3de11c98](https://github.com/nunovelasco-creator/M_STORE/commit/3de11c987f5d454dd7562885ce713028e3a0973d) · 2026-12-18 — Sync verified public application catalogs
 
 <!-- M-DOCS:END -->
 
