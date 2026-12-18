@@ -1043,12 +1043,12 @@
       "uninstallable": true,
       "artifact": {
         "name": "sys_monitor@1.0.13.tgz",
-        "size": 731319,
-        "sha256": "5ce70782a190592c7f1add8013bdb65d1619bd9714a26db9da80fc959172f716",
-        "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/sys_monitor%401.0.13.tgz"
+        "size": 808692,
+        "sha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b",
+        "url": "https://github.com/nunovelasco-creator/M_System/releases/download/v1.0.13/sys_monitor%401.0.13.tgz"
       },
-      "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/icon-eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c.png",
-      "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c"
+      "icon": "https://github.com/nunovelasco-creator/M_System/releases/download/v1.0.13/sys_monitor.png",
+      "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd"
     }
   ],
   "offers": [

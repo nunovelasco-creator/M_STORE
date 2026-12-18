@@ -25,7 +25,6 @@ jobs:
           mkdir -p "$work/before" "$work/after"
           gh api repos/nunovelasco-creator/M_System/actions/runs/50350646122 > "$work/ci.json"
           gh release download v1.0.13 --repo nunovelasco-creator/M_System --pattern 'sys_monitor@1.0.13.tgz' --output "$work/original.tgz"
-          gh release download packages-3e39302ee4575f93de8d --pattern 'sys_monitor@1.0.13.tgz' --output "$work/mirror.tgz"
           gh release download catalog --pattern catalog.json --dir "$work/before"
           python3 - "$work" <<'PY'
           import hashlib, json, pathlib, sys, tarfile
@@ -39,20 +38,18 @@ jobs:
           new, = [e for e in main["components"] if e["id"] == "sys_monitor"]
           assert new["version"] == pin["version"] and new["requires"] == pin["requires"]
           assert new["artifact"]["name"] == "sys_monitor@1.0.13.tgz"
-          assert sha(root / "original.tgz") == pin["sha256"]
-          assert sha(root / "mirror.tgz") == new["artifact"]["sha256"]
-          assert (root / "mirror.tgz").stat().st_size == new["artifact"]["size"]
-          allowed_urls = {
-              "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/sys_monitor%401.0.13.tgz",
-              "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/sys_monitor@1.0.13.tgz",
-          }
-          assert new["artifact"]["url"] in allowed_urls
-          with tarfile.open(root / "original.tgz") as src, tarfile.open(root / "mirror.tgz") as dst:
-              s = {m.name for m in src.getmembers() if m.isfile() and m.name.startswith("package/javascript/")}
-              d = {m.name for m in dst.getmembers() if m.isfile() and m.name.startswith("package/javascript/")}
-              assert s == d and "package/javascript/cpu-log.js" in s
-              for name in sorted(s):
-                  assert src.extractfile(name).read() == dst.extractfile(name).read(), name
+          assert sha(root / "original.tgz") == pin["sha256"] == new["artifact"]["sha256"]
+          assert (root / "original.tgz").stat().st_size == new["artifact"]["size"]
+          asset_root = "https://github.com/nunovelasco-creator/M_System/releases/download/v1.0.13/"
+          assert new["artifact"]["url"] == asset_root + "sys_monitor%401.0.13.tgz"
+          assert new["icon"] == asset_root + "sys_monitor.png" and new["iconSha256"] == pin["iconSha256"]
+          with tarfile.open(root / "original.tgz") as src:
+              manifest = json.load(src.extractfile("package/package.json"))
+              assert (manifest["name"], manifest["version"]) == ("sys_monitor", pin["version"])
+              assert b"class CpuLog" in src.extractfile("package/javascript/cpu-log.js").read()
+              assert b"./cpu-log" in src.extractfile("package/javascript/app.js").read()
+              icon = src.extractfile("package/rhmiData/variantGroups/Common/images/sys_monitor_icon.png").read()
+              assert hashlib.sha256(icon).hexdigest() == new["iconSha256"]
           release = json.loads((root / "before" / "catalog.json").read_text())
           entries = release["components"]
           index, = [i for i, value in enumerate(entries) if value["id"] == "sys_monitor"]
