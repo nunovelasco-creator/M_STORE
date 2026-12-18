@@ -5,7 +5,7 @@
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [2ed97de1](https://github.com/nunovelasco-creator/M_STORE/commit/2ed97de1f099949c50d0de423665ee78cb9ccd0c) — 2026-12-18
+- **Latest change on main:** [b2dae7e7](https://github.com/nunovelasco-creator/M_STORE/commit/b2dae7e79577132304b96f367ba92903cdb362ae) — 2026-12-18
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -45,6 +45,7 @@
 
 ### Recent changes
 
+- [b2dae7e7](https://github.com/nunovelasco-creator/M_STORE/commit/b2dae7e79577132304b96f367ba92903cdb362ae) · 2026-12-18 — Point both Store channels to the original qualified M&#95;System CPU Log archive
 - [2ed97de1](https://github.com/nunovelasco-creator/M_STORE/commit/2ed97de1f099949c50d0de423665ee78cb9ccd0c) · 2026-12-18 — Publish the qualified M&#95;System update without changing other release entries
 - [c8f54c7b](https://github.com/nunovelasco-creator/M_STORE/commit/c8f54c7b6521f0523b446a9f2257169f500b9559) · 2026-12-18 — Qualify M&#95;System 1.0.13 in the existing Store channel
 - [d4b91a27](https://github.com/nunovelasco-creator/M_STORE/commit/d4b91a27e0375507952ec406d05e91301e0e27ea) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.38 experimental &#40;verified&#41;
@@ -52,7 +53,6 @@
 - [15493fa6](https://github.com/nunovelasco-creator/M_STORE/commit/15493fa6c4c362fe2b4471906b7f502ad8164290) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.38 test update in M&#95;STORE
 - [f628b85b](https://github.com/nunovelasco-creator/M_STORE/commit/f628b85ba589eb363dcd7b5f9e5cf2003fee74c0) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.37 experimental &#40;verified&#41;
 - [9f425ac4](https://github.com/nunovelasco-creator/M_STORE/commit/9f425ac4bff76ff2f6f1307a2320dd306f0b48a2) · 2026-12-18 — Qualify M&#95;Rline Diag 2.1.37 bounded app resource experiment
-- [9b503dcd](https://github.com/nunovelasco-creator/M_STORE/commit/9b503dcd1cf35e483a49b27113e7ae64a889b7f5) · 2026-12-18 — Publish M&#95;Rline Diag 2.1.36 experimental &#40;verified&#41;
 
 <!-- M-DOCS:END -->
 
