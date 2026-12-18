@@ -170,18 +170,18 @@
   },
   "oem_probe": {
     "version": "0.3.0",
-    "source_commit": "c241e6642e22e504d99d6d125fc5f0439750da52",
+    "source_commit": "1ad3965635a3bce62978909ea72cebfe0628259d",
     "sha256": "3c7045573bad844a4445fe8bf2e5575eb3b18e4a7d4619e0e576a23947127d91",
-    "qualification_run": "50232887244",
+    "qualification_run": "50259687015",
     "fixture_tests": "passed",
     "physical_validation": "pending",
     "mode": "read-only"
   },
   "oem_visibility_lab": {
-    "version": "0.4.2",
-    "source_commit": "c241e6642e22e504d99d6d125fc5f0439750da52",
-    "sha256": "e5217dc0754437f5774920fc2b4a1c60fb3528284642017faad6b791449e6c19",
-    "qualification_run": "50232887244",
+    "version": "0.4.3",
+    "source_commit": "1ad3965635a3bce62978909ea72cebfe0628259d",
+    "sha256": "0fbd9b59488a44bca19047ab93b36357e0858a7ab9162fd38d31d01dfe2463eb",
+    "qualification_run": "50259687015",
     "host_tests": "passed",
     "physical_validation": "pending"
   },
