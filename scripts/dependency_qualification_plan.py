@@ -1,5 +1,6 @@
 """Read-only, exact-artifact qualification matrix. No compatibility approvals."""
 import hashlib
+import base64
 import io
 import tarfile
 import json
@@ -21,6 +22,35 @@ PROVIDERS = {
     'cluster-render': ('nunovelasco-creator/M_Cockpit-Plus', 'v1.4.3', 'distribution-only'),
     'waze-on-cluster': ('nunovelasco-creator/M_Cockpit-Plus', 'v1.4.3', 'distribution-only'),
 }
+
+# These tools are distributed from upstream source trees, not a versioned
+# release feed. Detect versions without falsely treating source bytes as packages.
+SOURCE_PROVIDERS = {
+    'idrive7-renderd': ('cauliflowermossgrape/idrive7-apps','kit/renderd/prebuilt/component.json'),
+    'mgu-inputgate': ('cauliflowermossgrape/idrive7-apps','kit/renderd/inputgate/tool/component.json'),
+}
+def discover_source_tools(index, get=api):
+    heads={}
+    result={}
+    for cid,(repo,path) in SOURCE_PROVIDERS.items():
+        if cid not in index:
+            continue
+        if repo not in heads:
+            heads[repo]=get(repo+'/commits/main')['sha']
+        commit=heads[repo]
+        if not re.fullmatch('[a-f0-9]{40}',commit):
+            raise ValueError('Invalid upstream source SHA: '+repo)
+        file=get(repo+'/contents/'+path+'?ref='+commit)
+        if file.get('encoding')!='base64':
+            raise ValueError('Unexpected source manifest encoding: '+cid)
+        spec=json.loads(base64.b64decode(file['content']))
+        if spec.get('id')!=cid or spec.get('kind')!='tool' or not VER.fullmatch(spec.get('version','')):
+            raise ValueError('Invalid upstream tool manifest: '+cid)
+        result[cid]={'status':'source_candidate_requires_packaging_and_qualification' if version_tuple(spec['version'])>version_tuple(index[cid]['version']) else 'source_version_not_newer',
+                     'repo':repo,'commit':commit,'path':path,'sourceVersion':spec['version'],
+                     'catalogVersion':index[cid]['version'],'requires':spec.get('requires',{}),
+                     'publishable':False}
+    return result
 
 def digest(value):
     return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
@@ -129,7 +159,14 @@ def main():
               'scope':'release metadata, exact candidate and consumer package integrity when candidates exist; no native execution',
               'provenance':{}, 'plans':[], 'errors':{}, 'publishable':False,
               'official_discovery_scope':'100 most recent releases per verified official provider'}
+    try:
+        report['sourceTools']=discover_source_tools(index)
+    except Exception as exc:
+        report['errors']['sourceTools']=str(exc)
     for cid in sorted(deps):
+        if cid in SOURCE_PROVIDERS:
+            report['provenance'][cid]={'status':'source_provider_registered_package_provenance_requires_qualification','provider':SOURCE_PROVIDERS[cid][0],'baseline':identity(index[cid])}
+            continue
         if cid not in PROVIDERS:
             report['provenance'][cid] = {'status':'official_provider_unresolved', 'baseline':identity(index[cid])}
             continue
