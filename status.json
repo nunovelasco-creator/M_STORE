@@ -433,18 +433,14 @@
         "physicalValidation": "pending"
       },
       "redline": {
-        "inputVersion": "2.1.34",
-        "inputSha256": "c0c8185fce4f1b540089b290c8026c7f1377c67cd0310ddbf9a473d3c68ed8a7",
-        "outputVersion": "2.1.35",
-        "outputSha256": "12a3dc6073dd0bd07fe5cb7736dc0493df674f90d0b312e11c6b18f584a13bc1",
+        "inputVersion": "2.1.36",
+        "inputSha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
+        "outputVersion": "2.1.36",
+        "outputSha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
         "iconSha256": "4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2",
-        "modifiedArchiveMembers": [
-          "package/javascript/kit/app-spec.json",
-          "package/package.json",
-          "package/rhmiData/application.json",
-          "package/rhmiData/variantGroups/Common/images/redline_icon.png"
-        ],
-        "physicalValidation": "pending"
+        "modifiedArchiveMembers": [],
+        "physicalValidation": "pending",
+        "note": "Built directly with the verified native 140px launcher"
       },
       "service": {
         "inputVersion": "1.7.13",
@@ -589,5 +585,14 @@
         "physicalValidation": "pending"
       }
     }
+  },
+  "redline_diagnostics": {
+    "status": "included_experimental",
+    "version": "2.1.36",
+    "title": "M_Rline Diag",
+    "source_commit": "c5597c33ffd5e9778e41092c98e985f3551da42f",
+    "qualification_run": 50265885499,
+    "pinned_sha256": "d65c5b808f34b38558cc23c3bdaf46e3442a2c5bccf989d0b6a32ef6c1fc1a5b",
+    "physical_validation": "pending"
   }
 }
