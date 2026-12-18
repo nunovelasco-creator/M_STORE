@@ -1,0 +1,57 @@
+name: Dependency qualification
+on:
+  push:
+    branches: [main, candidate/dependency-automation, candidate/dependency-main-integration]
+    paths:
+      - 'scripts/dependency_*.py'
+      - 'scripts/stage_dependencies.py'
+      - 'scripts/sync_catalog.py'
+      - 'tests/**'
+      - 'sources.json'
+      - '.github/workflows/dependency-qualification.yml'
+  pull_request:
+    paths:
+      - 'scripts/dependency_*.py'
+      - 'tests/**'
+      - 'sources.json'
+      - '.github/workflows/dependency-qualification.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '37 */12 * * *'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Inventory
+        run: python scripts/dependency_inventory.py
+      - name: Discover candidate releases
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/dependency_discovery.py
+      - name: Verify release provenance and build exact consumer qualification matrix
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/dependency_qualification_plan.py
+      - name: Stage qualified dependency catalog
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/stage_dependencies.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-report
+          path: |
+            dependency-report.json
+            dependency-candidate.json
+            dependency-qualification-plan.json
+            dependency-approved-evidence.json
+            dependency-rollback.json
