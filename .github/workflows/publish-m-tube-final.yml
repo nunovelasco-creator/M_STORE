@@ -1,0 +1,57 @@
+name: Publish M_Tube final catalog metadata
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-m-tube-final.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: m-store-sync
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify unchanged frozen package and publish only M_Tube metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/m-tube-final"
+          mkdir -p "$work/before" "$work/after"
+          gh release download packages-3e39302ee4575f93de8d --pattern 'm_tube_v2@2.0.5.tgz' --dir "$work"
+          gh release download packages-3e39302ee4575f93de8d --pattern 'icon-bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5.png' --dir "$work"
+          gh release download catalog --pattern catalog.json --dir "$work/before"
+          python3 - "$work" <<'PY'
+          import hashlib, json, pathlib, sys, tarfile
+          root = pathlib.Path(sys.argv[1])
+          sha = lambda file: hashlib.sha256(file.read_bytes()).hexdigest()
+          cfg = json.loads(pathlib.Path("sources.json").read_text())
+          pin = cfg["ownerFinalReleases"]["m_tube_v2"]
+          new, = [e for e in json.loads(pathlib.Path("catalog.json").read_text())["components"] if e["id"] == "m_tube_v2"]
+          assert new["title"] == "M_Tube" and new["version"] == pin["version"] == "2.0.5"
+          assert sha(root / new["artifact"]["name"]) == pin["sha256"] == new["artifact"]["sha256"]
+          assert (root / new["artifact"]["name"]).stat().st_size == new["artifact"]["size"]
+          assert sha(root / ("icon-" + pin["iconSha256"] + ".png")) == new["iconSha256"]
+          with tarfile.open(root / new["artifact"]["name"]) as archive:
+              manifest = json.load(archive.extractfile("package/package.json"))
+              assert (manifest["name"], manifest["version"]) == ("m_tube_v2", "2.0.5")
+          release = json.loads((root / "before" / "catalog.json").read_text())
+          index, = [i for i, e in enumerate(release["components"]) if e["id"] == "m_tube_v2"]
+          current = release["components"][index]
+          # Only descriptive metadata may change. No package, icon or dependency changes.
+          metadata = {"title", "description", "texts"}
+          assert {k:v for k,v in current.items() if k not in metadata} == {k:v for k,v in new.items() if k not in metadata}
+          release["components"][index] = new
+          (root / "after" / "catalog.json").write_text(json.dumps(release, ensure_ascii=False, indent=2) + "\n")
+          PY
+          mkdir -p "$work/recheck" "$work/served"
+          gh release download catalog --pattern catalog.json --dir "$work/recheck"
+          cmp "$work/before/catalog.json" "$work/recheck/catalog.json"
+          gh release upload catalog "$work/after/catalog.json" --clobber
+          gh release download catalog --pattern catalog.json --dir "$work/served"
+          cmp "$work/after/catalog.json" "$work/served/catalog.json"

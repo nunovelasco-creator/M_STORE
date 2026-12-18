@@ -19,7 +19,7 @@
 | Maps on cluster | 2.9.8 | Dependency |
 | M&#95;Cluster | 0.19.15 | Available in catalog |
 | M&#95;edrive | 2.11.31 | Available in catalog |
-| M&#95;Tube V2.0 Alpha 3 | 2.0.5 | Available in catalog |
+| M&#95;Tube | 2.0.5 | Final — owner approved |
 | M&#95;Rline Diag | 2.1.38 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
 | M&#95;Service | 1.7.14 | Available in catalog |
@@ -70,7 +70,7 @@ Alternatively use the GitHub Releases source `nunovelasco-creator/M_STORE` and i
 
 | Application | Original project / purpose | Distribution |
 |---|---|---|
-| [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | Alpha 3 standard only |
+| [M_Tube](https://github.com/nunovelasco-creator/M_Tube) | Independent multimedia application | Final stable 2.0.5 only |
 | [M_Redline](https://github.com/nunovelasco-creator/M_Redline) | Redline / HUD tachometer | Catalog |
 | [M_eDRIVE](https://github.com/nunovelasco-creator/M_eDRIVE) | eDrive / electric range and battery | Catalog |
 | [M_Scanner](https://github.com/nunovelasco-creator/M_FaultScanner) | Fault Scanner (formerly M_FaultScanner) | Experimental; rebrand enters catalog after package qualification |
@@ -89,7 +89,7 @@ The distribution column is a snapshot as of 2026-12-17; consult the generated ca
 
 ## M_Tube — frozen distribution baseline
 
-**M_Tube V2.0 Alpha 3 (2.0.3)** standard is the only edition approved by the owner for M_STORE distribution since 2026-12-17. Installation ID: `m_tube_v2` (ID7). M_Tube Player 1.2.0 and M_Tube SABR Player 1.0 remain pinned. V1.7.3, V1.7.3 G, V1.6.11 PCM and V2.0G Alpha 3 are withdrawn from the catalog; source and release history are preserved. The approved versions and SHA-256 hashes are pinned in [sources.json](sources.json). Do not reintroduce withdrawn variants or replace the baseline without explicit owner approval. This is the owner's reference version, not a general physical compatibility certification.
+**M_Tube (2.0.5)** is the final stable edition approved by the owner on 2026-12-18, formerly V2.0 Alpha 3. The exact already-distributed package and launcher are frozen; no rebuilding or automatic changes are authorized. Installation ID: `m_tube_v2` (ID7). M_Tube Player 1.2.0 and M_Tube SABR Player 1.0 remain pinned. V1.7.3, V1.7.3 G, V1.6.11 PCM and V2.0G Alpha 3 are withdrawn from the catalog; source and release history are preserved. The approved versions and SHA-256 hashes are pinned in [sources.json](sources.json). Do not reintroduce withdrawn variants or replace the baseline without explicit owner approval. The owner's stability approval is not an independent physical compatibility certification.
 
 ## Upstream attribution and maintenance
 

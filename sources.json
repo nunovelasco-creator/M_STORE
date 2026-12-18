@@ -58,14 +58,14 @@
         },
         {
           "id": "m_tube_v2",
-          "version": "2.0.4",
-          "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
+          "version": "2.0.5",
+          "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
           "entry": {
             "id": "m_tube_v2",
             "kind": "app",
-            "title": "M_Tube V2.0 Alpha 3",
-            "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
-            "version": "2.0.4",
+            "title": "M_Tube",
+            "description": "Final stable edition approved by the owner on 2026-12-18; formerly V2.0 Alpha 3. Original playback engine and package frozen. Use video only while parked.",
+            "version": "2.0.5",
             "mguHmi": [
               "ID7"
             ],
@@ -78,22 +78,22 @@
               "m-tube-sabr-player": "1.0.0"
             },
             "artifact": {
-              "name": "m_tube_v2@2.0.4.tgz",
-              "size": 1803619,
-              "sha256": "67ce908aa4743f8a1fdcaa5d32727e0071ac409059a6cb05cde942533efd0551",
-              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2%402.0.4.tgz"
+              "name": "m_tube_v2@2.0.5.tgz",
+              "size": 1743152,
+              "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
+              "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/m_tube_v2%402.0.5.tgz"
             },
-            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/hd-launchers-20261217/m_tube_v2.png",
-            "iconSha256": "42f669ff13d24de6ddfa685e431c5442c6c212e98697245d1213d7a816e42142",
+            "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/icon-bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5.png",
+            "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
             "optional": true,
             "texts": {
               "pt": {
-                "title": "M_Tube V2.0 Alpha 3",
-                "description": "Versão experimental Alpha 3. Instalação independente e opcional. Testar apenas com o BMW estacionado."
+                "title": "M_Tube",
+                "description": "Versão final estável aprovada pelo proprietário em 18-12-2026; anteriormente V2.0 Alpha 3. Pacote original preservado. Utilizar vídeo apenas com o veículo estacionado."
               },
               "en": {
-                "title": "M_Tube V2.0 Alpha 3",
-                "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending."
+                "title": "M_Tube",
+                "description": "Final stable edition approved by the owner on 2026-12-18; formerly V2.0 Alpha 3. Original playback engine and package frozen. Use video only while parked."
               }
             }
           }
@@ -963,6 +963,15 @@
     "sys_monitor": {
       "version": "1.0.11",
       "sha256": "bb4ef32eb60f05a9cebe6402f338bb4fa9e542f2a1ad1a8ed338237bfdfb2426"
+    }
+  },
+  "ownerFinalReleases": {
+    "m_tube_v2": {
+      "version": "2.0.5",
+      "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
+      "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
+      "approvedOn": "2026-12-18",
+      "scope": "Owner-approved final edition based on reported stable use of Alpha 3; no independent physical certification. No automatic changes to the app or its dedicated players."
     }
   }
 }

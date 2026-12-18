@@ -10,6 +10,11 @@ Decisão do proprietário, 16 de dezembro de 2026. Aplicável a todas as aplica�
 - Registar conflitos e falhas com app, SHA original, ficheiros afetados, logs e ligação para a execução/issue; alertar o proprietário no chat de acompanhamento do ChatGPT através da tarefa agendada. A deteção depende da cadência de monitorização, não é uma notificação instantânea por webhook.
 - Antes de ativar cada nova aplicação com upstream: configurar workflow, baseline, testes de regressão, regras de preservação, publicação e inclusão no catálogo e auditoria central; confirmar primeira execução e atualizar a monitorização do ChatGPT quando necessário.
 
+## M_Tube — versão final congelada (18-12-2026)
+
+- A aplicação anteriormente denominada M_Tube V2.0 Alpha 3 passa a ser apresentada como M_Tube, versão final estável aprovada pelo proprietário. A distribuição central mantém o pacote 2.0.5, ID `m_tube_v2`, SHA-256 `0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897` e o ícone atualmente publicados, sem recompilação ou alteração de código.
+- Manter o pacote e os componentes dedicados M_Tube Player 1.2.0 e M_Tube SABR Player 1.0.0 congelados. Monitorização de dependências é permitida, mas alterações à distribuição congelada, ao ícone, ao código, aos componentes dedicados e ao contrato de dependências exigem autorização expressa do proprietário. Preservar histórico e variantes retiradas; a aprovação não constitui certificação independente de todas as configurações MGU.
+
 ## Documentação e página principal — regra permanente
 
 - Cada aplicação, incluindo M_Tube e novos forks, deve possuir `.github/workflows/docs-sync.yml` na main desde a criação. Atualizar a secção gerida do README após alterações à main e publicações; verificar também de hora a hora para abranger commits/releases feitos com GITHUB_TOKEN.

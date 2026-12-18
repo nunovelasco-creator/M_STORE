@@ -9,7 +9,14 @@
         "m_tube_pcm",
         "m_tube_v2_g"
       ],
-      "retained_components_only": true
+      "retained_components_only": true,
+      "owner_final_release": {
+        "version": "2.0.5",
+        "sha256": "0528027cef5529497a9b0d90fe4107aaf7567a33788f36e2f0b677820f12d897",
+        "iconSha256": "bd95312f10d1f310ebe78f1a833c95f2b002c4fe95841eadd21a71fe6ebd28a5",
+        "approvedOn": "2026-12-18",
+        "scope": "Owner-approved final edition based on reported stable use of Alpha 3; no independent physical certification. No automatic changes to the app or its dedicated players."
+      }
     },
     "nunovelasco-creator/M_Vision-AI-": {
       "status": "pending release catalog"

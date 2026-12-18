@@ -428,8 +428,8 @@
     {
       "id": "m_tube_v2",
       "kind": "app",
-      "title": "M_Tube V2.0 Alpha 3",
-      "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending.",
+      "title": "M_Tube",
+      "description": "Final stable edition approved by the owner on 2026-12-18; formerly V2.0 Alpha 3. Original playback engine and package frozen. Use video only while parked.",
       "version": "2.0.5",
       "mguHmi": [
         "ID7"
@@ -453,12 +453,12 @@
       "optional": true,
       "texts": {
         "pt": {
-          "title": "M_Tube V2.0 Alpha 3",
-          "description": "Versão experimental Alpha 3. Instalação independente e opcional. Testar apenas com o BMW estacionado."
+          "title": "M_Tube",
+          "description": "Versão final estável aprovada pelo proprietário em 18-12-2026; anteriormente V2.0 Alpha 3. Pacote original preservado. Utilizar vídeo apenas com o veículo estacionado."
         },
         "en": {
-          "title": "M_Tube V2.0 Alpha 3",
-          "description": "Experimental Alpha 3. Independent optional install; M_Tube Playback Engine 2.0. BMW stationary testing only; physical qualification pending."
+          "title": "M_Tube",
+          "description": "Final stable edition approved by the owner on 2026-12-18; formerly V2.0 Alpha 3. Original playback engine and package frozen. Use video only while parked."
         }
       }
     },

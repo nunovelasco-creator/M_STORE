@@ -161,8 +161,18 @@ def apply(raw, previous, prior_evidence, out):
     evidence={}
     out.mkdir(parents=True,exist_ok=True)
     pending=[]
+    frozen=json.loads((ROOT/'sources.json').read_text()).get('ownerFinalReleases',{})
     for e in catalog['components']:
         cid=e['id']
+        if cid in frozen:
+            pin=frozen[cid]
+            prior=previous_idx.get(cid,e)
+            if any((v['version'],v['artifact']['sha256'],v.get('iconSha256')) != (pin['version'],pin['sha256'],pin['iconSha256']) for v in (e,prior)):
+                raise ValueError('Owner-frozen app identity changed: '+cid)
+            verify_published(e)
+            if cid in prior_evidence:
+                evidence[cid]=prior_evidence[cid]
+            continue
         if cid not in ICONS or e['kind']!='app': continue
         old=e['version']
         assert not e.get('build') or e['build'] != 'unit',cid
