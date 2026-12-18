@@ -1,0 +1,3 @@
+# Native ID7 launcher artwork
+
+The approved 352 px PNG files remain untouched as high-resolution masters. Installed launcher images are derived at 140 × 140 RGBA (the upstream ID7 icon generator's native size), with the original proportions and a maximum 124 px visible extent. Store catalog icons and RHMI launcher assets are generated from the same pixels. Existing package contents are compared byte-for-byte; only the named launcher and version manifests may differ. The exact upstream baseline and published derivative evidence are maintained independently to prevent downgrade or loss of future upstream updates. Third-party icons outside the M branding set and non-app dependencies are not modified. Physical vehicle validation is pending.
