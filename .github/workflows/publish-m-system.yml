@@ -1,0 +1,68 @@
+name: Publish verified M_System catalog entry
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-m-system.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: m-store-sync
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the qualified package and publish only sys_monitor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/m-system-publish"
+          mkdir -p "$work/before" "$work/after"
+          gh api repos/nunovelasco-creator/M_System/actions/runs/50350646122 > "$work/ci.json"
+          gh release download v1.0.13 --repo nunovelasco-creator/M_System --pattern 'sys_monitor@1.0.13.tgz' --output "$work/original.tgz"
+          gh release download packages-3e39302ee4575f93de8d --pattern 'sys_monitor@1.0.13.tgz' --output "$work/mirror.tgz"
+          gh release download catalog --pattern catalog.json --dir "$work/before"
+          python3 - "$work" <<'PY'
+          import hashlib, json, pathlib, sys, tarfile
+          root = pathlib.Path(sys.argv[1])
+          sha = lambda file: hashlib.sha256(file.read_bytes()).hexdigest()
+          ci = json.loads((root / "ci.json").read_text())
+          pin = json.loads(pathlib.Path("sources.json").read_text())["experimentalAdditionalAppPins"]["sys_monitor"]
+          assert ci["conclusion"] == "success" and ci["head_sha"] == pin["qualificationCommit"]
+          assert ci["id"] == pin["qualificationRun"] and pin["version"] == "1.0.13"
+          main = json.loads(pathlib.Path("catalog.json").read_text())
+          new, = [e for e in main["components"] if e["id"] == "sys_monitor"]
+          assert new["version"] == pin["version"] and new["requires"] == pin["requires"]
+          assert new["artifact"]["name"] == "sys_monitor@1.0.13.tgz"
+          assert sha(root / "original.tgz") == pin["sha256"]
+          assert sha(root / "mirror.tgz") == new["artifact"]["sha256"]
+          assert (root / "mirror.tgz").stat().st_size == new["artifact"]["size"]
+          allowed_urls = {
+              "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/sys_monitor%401.0.13.tgz",
+              "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-3e39302ee4575f93de8d/sys_monitor@1.0.13.tgz",
+          }
+          assert new["artifact"]["url"] in allowed_urls
+          with tarfile.open(root / "original.tgz") as src, tarfile.open(root / "mirror.tgz") as dst:
+              s = {m.name for m in src.getmembers() if m.isfile() and m.name.startswith("package/javascript/")}
+              d = {m.name for m in dst.getmembers() if m.isfile() and m.name.startswith("package/javascript/")}
+              assert s == d and "package/javascript/cpu-log.js" in s
+              for name in sorted(s):
+                  assert src.extractfile(name).read() == dst.extractfile(name).read(), name
+          release = json.loads((root / "before" / "catalog.json").read_text())
+          entries = release["components"]
+          index, = [i for i, value in enumerate(entries) if value["id"] == "sys_monitor"]
+          assert entries[index]["version"] in {"1.0.11", "1.0.12", "1.0.13"}
+          entries[index] = new
+          (root / "after" / "catalog.json").write_text(json.dumps(release, ensure_ascii=False, indent=2) + "\n")
+          PY
+          mkdir -p "$work/recheck" "$work/served"
+          gh release download catalog --pattern catalog.json --dir "$work/recheck"
+          cmp "$work/before/catalog.json" "$work/recheck/catalog.json"
+          gh release upload catalog "$work/after/catalog.json" --clobber
+          gh release download catalog --pattern catalog.json --dir "$work/served"
+          cmp "$work/after/catalog.json" "$work/served/catalog.json"
