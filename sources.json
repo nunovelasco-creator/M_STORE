@@ -920,15 +920,15 @@
     },
     "sys_monitor": {
       "repo": "nunovelasco-creator/M_System",
-      "version": "1.0.12",
-      "sha256": "2bb921019b3970c4166e00e010ce1b178b5c347cfbe566b5ad263305f365eadd",
+      "version": "1.0.13",
+      "sha256": "5f21fa2c5e081878d7282eba25adecad8f88780ed95e4b6aae13638bc9d9c96b",
       "iconSha256": "aaea15bb2498a6710308d2035e26282c4ff94991f99c0efc5f7cf7aaa63244fd",
       "requires": {
         "idrive7-renderd": "2.1.7",
         "mgu-inputgate": "1.0.0"
       },
-      "qualificationRun": 50178274960,
-      "qualificationCommit": "bb90c1e21be9af48632f40275b2c754ca026ae62"
+      "qualificationRun": 50350646122,
+      "qualificationCommit": "0b048c96ae56d87e47405ca06e8682fdd96b57f5"
     }
   },
   "ownerPhysicalApprovals": {
