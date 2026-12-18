@@ -29,6 +29,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python scripts/dependency_discovery.py
+      - name: Verify release provenance and build exact consumer qualification matrix
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/dependency_qualification_plan.py
       - name: Stage qualified dependency catalog
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -40,3 +44,4 @@ jobs:
           path: |
             dependency-report.json
             dependency-candidate.json
+            dependency-qualification-plan.json
