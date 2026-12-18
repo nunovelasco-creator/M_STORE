@@ -1,0 +1,108 @@
+name: Publish M_Rline Diag experimental
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-m-rline-diag.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m-store-sync
+  cancel-in-progress: false
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: nunovelasco-creator/M_Redline
+          ref: c5597c33ffd5e9778e41092c98e985f3551da42f
+          path: .redline-diag
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '8.16.2'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify native approved launcher artwork
+        run: |
+          python -m pip install Pillow==11.3.0
+          python - <<'PY'
+          import hashlib,sys
+          from pathlib import Path
+          sys.path.insert(0,'branding/launcher-standard')
+          from normalize import normalize
+          icon=normalize(Path('branding/hd-352/M_Redline.png').read_bytes())
+          assert hashlib.sha256(icon).hexdigest()=='4007fdf88e5b609804fc6680426ba8633b4dadd9e4755eb6187f3c25aeaab5f2'
+          Path('.redline-diag/apps/redline/icon.png').write_bytes(icon)
+          PY
+      - name: Node 8 regression and SDK-free package
+        run: |
+          set -euo pipefail
+          cd .redline-diag
+          for t in m_redline_pacing m_redline_diagnostics redline_lossless_delta redline_hud redline_running redline_features redline_hud_nav redline_nav redline_hud_cache; do node "kit/tools/test_$t.js"; done
+          node --check apps/redline/main.js
+          node --check apps/redline/hud.js
+          python3 kit/tools/build.py --store-no-sdk redline
+          cd ..
+          python3 tools/m-rline-diag/qualify.py .redline-diag diag-dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m-rline-diag-2.1.36-qualified
+          path: diag-dist/
+          if-no-files-found: error
+  publish:
+    needs: qualify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: m-rline-diag-2.1.36-qualified
+          path: diag-dist
+      - name: Check current catalog and publish verified package
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          git merge --ff-only origin/main
+          # Refuse to advance a stale candidate if another Redline update landed.
+          python3 tools/m-rline-diag/publish_catalog.py diag-dist
+          tag=m-rline-diag-2.1.36
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" diag-dist/* --target "$GITHUB_SHA" --title "M_Rline Diag 2.1.36 — experimental" --notes "Read-only HUD motion diagnostics, previous lossless and Classic transport retained. Node 8 regression qualified; physical MGU validation pending. Same redline application ID; no renderer or vehicle policy changes." --prerelease --latest=false
+          fi
+          mkdir served-diag
+          gh release download "$tag" --dir served-diag
+          for f in diag-dist/*; do cmp "$f" "served-diag/$(basename "$f")"; done
+      - name: Commit only the verified catalog changes and publish catalog asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -m unittest discover -s tests
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before="$(git rev-parse HEAD)"
+          git add catalog.json sources.json status.json branding/launcher-standard/baseline.json branding/launcher-standard/evidence.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish M_Rline Diag 2.1.36 experimental (verified)"
+            git fetch origin main
+            git diff --quiet "$before" origin/main -- . ':!README.md'
+            git rebase origin/main
+            git push origin HEAD:main
+          fi
+          gh release upload catalog catalog.json --clobber
+          gh release download catalog --pattern catalog.json --output "$RUNNER_TEMP/served-catalog.json"
+          cmp catalog.json "$RUNNER_TEMP/served-catalog.json"
