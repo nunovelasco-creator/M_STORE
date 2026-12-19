@@ -1,0 +1,43 @@
+name: Qualify foreground-only CPU 20 candidates
+on:
+  push:
+    branches: ['candidate/foreground-cpu20']
+    paths:
+      - 'scripts/build_foreground_cpu20.py'
+      - 'tools/foreground_policy/**'
+      - 'tests/test_foreground_cpu20.py'
+      - 'tests/test_foreground_lifecycle.js'
+      - '.github/workflows/foreground-cpu20.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: foreground-cpu20
+  cancel-in-progress: false
+jobs:
+  qualify:
+    if: github.ref == 'refs/heads/candidate/foreground-cpu20'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit and lifecycle tests
+        run: |
+          python -m unittest discover -s tests -p test_foreground_cpu20.py
+          node tests/test_foreground_lifecycle.js
+      - name: Repack exact catalog assets and verify archive payloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/build_foreground_cpu20.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: foreground-cpu20-candidates-${{ github.sha }}
+          path: foreground-cpu20-dist/
+          if-no-files-found: error
