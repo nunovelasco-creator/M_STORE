@@ -37,9 +37,14 @@ def stage_catalog(catalog, records, *, load=load_source, verify=verify_bytes, qu
     rollback=snapshot(catalog,result)
     return result,evidence,rollback
 
+def check_frozen(conf):
+    if 'm_tube_v2' in conf.get('ownerFinalReleases',{}) and any(r.get('id') in ('m-tube-player','m-tube-sabr-player') for r in conf.get('qualifiedDependencyArtifacts',[])):
+        raise ValueError('Owner-frozen dedicated M_Tube player is not eligible for automatic staging')
+
 def main():
     catalog=json.loads(Path('catalog.json').read_text())
     conf=json.loads(Path('sources.json').read_text())
+    check_frozen(conf)
     result,evidence,rollback=stage_catalog(catalog,conf.get('qualifiedDependencyArtifacts',[]))
     Path('dependency-candidate.json').write_text(json.dumps(result,indent=2)+'\n')
     if evidence is not None:
