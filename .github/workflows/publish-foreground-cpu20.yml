@@ -1,0 +1,76 @@
+name: Publish qualified foreground CPU 20 test updates
+on:
+  push:
+    branches: ['candidate/foreground-cpu20']
+    paths: ['.github/workflows/publish-foreground-cpu20.yml','tools/foreground_policy/publish.py','tools/foreground_policy/pins.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: m-store-sync
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/candidate/foreground-cpu20'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: live
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Retrieve exact previously qualified artifact and preflight catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 50501990407 --repo "${{ github.repository }}" --name foreground-cpu20-candidates-9dc001dc4cad798d1f846dc0b0b552111c0b217f --dir "$RUNNER_TEMP/cpu20"
+          cd live
+          gh release download catalog --pattern catalog.json --output "$RUNNER_TEMP/served-before.json"
+          python -c 'import json,sys; assert json.load(open("catalog.json")) == json.load(open(sys.argv[1])), "Served and main catalogs differ"' "$RUNNER_TEMP/served-before.json"
+          python ../tools/foreground_policy/publish.py prepare "$RUNNER_TEMP/cpu20"
+      - name: Publish immutable prerelease assets, then verify every byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=foreground-cpu20-20261219
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" "$RUNNER_TEMP"/cpu20/*.tgz "$RUNNER_TEMP"/cpu20/qualification.json --target 9dc001dc4cad798d1f846dc0b0b552111c0b217f --title "M_STORE foreground-only CPU 20 test updates" --notes "Owner-authorized installation tests. Exact host-qualified packages, no automatic start or widgets, CPU limit 20, normal MainApp inactive request. Physical shutdown validation pending; test parked. Redline, LED and M_Tube unchanged." --prerelease --latest=false
+          fi
+          mkdir "$RUNNER_TEMP/served-cpu20"
+          gh release download "$tag" --dir "$RUNNER_TEMP/served-cpu20"
+          for file in "$RUNNER_TEMP"/cpu20/*.tgz "$RUNNER_TEMP"/cpu20/qualification.json; do
+            cmp "$file" "$RUNNER_TEMP/served-cpu20/$(basename "$file")"
+          done
+      - name: Apply exact pins to current main, preserve all other entries
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd live
+          before="$(git rev-parse HEAD)"
+          git fetch origin main
+          git diff --quiet "$before" origin/main -- . ':!README.md'
+          git merge --ff-only origin/main
+          python ../tools/foreground_policy/publish.py apply "$RUNNER_TEMP/cpu20"
+          python -m unittest discover -s tests
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          before="$(git rev-parse HEAD)"
+          git add catalog.json status.json tools/foreground_policy/ scripts/sync_catalog.py branding/launcher-standard/normalize.py
+          git commit -m "Publish owner-authorized CPU 20 foreground-only experimental updates"
+          git fetch origin main
+          git diff --quiet "$before" origin/main -- . ':!README.md'
+          git rebase origin/main
+          git push origin HEAD:main
+          gh release upload catalog catalog.json --clobber
+          gh release download catalog --pattern catalog.json --output "$RUNNER_TEMP/served-after.json"
+          cmp catalog.json "$RUNNER_TEMP/served-after.json"
