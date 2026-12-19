@@ -72,8 +72,19 @@ def patch_runtime(raw):
 def patch_json(entry, n, fn):
     require(n in entry and entry[n][1] is not None,'Missing '+n)
     m,b=entry[n]; obj=json.loads(b); fn(obj); entry[n]=(m,js(obj))
-def replace_version(j, key, cid, old, new):
-    require(j.get(key)==cid and j.get('version')==old,f'Identity/version mismatch: {cid}')
+def replace_version(j, key, cid, old, new, stale=False):
+    found=j.get('version')
+    require(j.get(key)==cid,f'Identity mismatch: {cid}: {j.get(key)!r}')
+    if stale:
+        # Some immutable branded releases increment package and runtime metadata without
+        # incrementing the generated lock or RHMI metadata. Never change identity, and
+        # only repair an older numeric version of the same major/minor.
+        numeric=lambda x: isinstance(x,str) and re.fullmatch(r'\d+\.\d+\.\d+',x)
+        require(numeric(found) and numeric(old),f'Invalid generated version: {cid}: {found!r}')
+        parts=lambda x:tuple(map(int,x.split('.')))
+        require(parts(found)[:2]==parts(old)[:2] and parts(found)<=parts(old),
+                f'Unexpected generated version: {cid}: {found} vs {old}')
+    else: require(found==old,f'Identity/version mismatch: {cid}: {found!r} vs {old}')
     j['version']=new
 def repack(entry, data, lifecycle=None):
     cid, old=entry['id'],entry['version']
@@ -97,8 +108,8 @@ def repack(entry, data, lifecycle=None):
         if 'cpuLimit' in j: j['cpuLimit']=min(j['cpuLimit'],CAP)
         if 'startWidget' in j: j['startWidget']=None
     patch_json(after,SPEC,spec)
-    patch_json(after,LOCK,lambda j:replace_version(j,'name',cid,old,new))
-    def rhmi(j): replace_version(j['application'],'name',cid,old,new)
+    patch_json(after,LOCK,lambda j:replace_version(j,'name',cid,old,new,stale=True))
+    def rhmi(j): replace_version(j['application'],'name',cid,old,new,stale=True)
     patch_json(after,RHMI,rhmi)
     require(RUNTIME in after,'No recognized kit runtime')
     m,b=after[RUNTIME]; after[RUNTIME]=(m,patch_runtime(b))
@@ -108,6 +119,7 @@ def repack(entry, data, lifecycle=None):
     # Widgets can independently start an application, so remove their descriptors/resources.
     removed={n for n in after if n==WIDGET or n.startswith(WIDGET+'/')}
     for n in removed: del after[n]
+    original_versions={'package':json.loads(before[PKG][1])['version'], 'runtime':json.loads(before[SPEC][1])['version'], 'lock':json.loads(before[LOCK][1])['version'], 'rhmi':json.loads(before[RHMI][1])['application']['version']}
     changed={PKG,SPEC,LOCK,RHMI,RUNTIME}
     require(set(before)-set(after)==removed and set(after)-set(before)=={LIFECYCLE},'Unexpected archive member delta')
     for n in set(before)&set(after)-changed: require(before[n][1]==after[n][1],'Unexpected payload change '+n)
@@ -126,7 +138,7 @@ def repack(entry, data, lifecycle=None):
         expected=after[n][0]
         require((m.mode,m.type,m.uid,m.gid)==(expected.mode,expected.type,expected.uid,expected.gid),'Roundtrip metadata '+n)
     return result,{'id':cid,'inputVersion':old,'candidateVersion':new,'inputSha256':sha(data),
-                   'sha256':sha(result),'size':len(result),'cpuLimit':json.loads(verified[PKG][1])['oapAppSettings']['cpuLimit'],
+                   'sha256':sha(result),'size':len(result),'originalVersions':original_versions,'cpuLimit':json.loads(verified[PKG][1])['oapAppSettings']['cpuLimit'],
                    'autostart':False,'widgetsRemoved':sorted(removed),'changedMembers':sorted(changed|{LIFECYCLE}),
                    'physicalValidation':'PENDING — confirm MainApp shutdown and CPU/process inactivity before publication'}
 def download(entry, directory):
@@ -161,18 +173,26 @@ def main():
     report={'scope':'candidate only, not a catalog','excluded':sorted(EXCLUDED & apps.keys()),
             'externalNeedsReview':sorted(EXTERNAL & apps.keys()),'futureUnpublished':sorted(DEFERRED),'apps':[]}
     with tempfile.TemporaryDirectory() as td:
+        errors=[]
         for cid in sorted(TARGETS|ALREADY_LOW):
-            entry=apps[cid]; folder=Path(td)/cid;folder.mkdir()
-            baseline=download(entry,folder)
-            if cid in ALREADY_LOW:
-                report['apps'].append(validate_low(entry,baseline));continue
-            candidate,ev=repack(entry,baseline)
-            out=a.out/f"{cid}@{ev['candidateVersion']}.tgz";out.write_bytes(candidate)
-            # syntax-check the exact modified files from the staged archive
-            files=members(candidate)
-            for name in (LIFECYCLE,RUNTIME):
-                f=folder/Path(name).name;f.write_bytes(files[name][1])
-                subprocess.run(['node','--check',str(f)],check=True)
-            report['apps'].append(ev);print(cid,ev['candidateVersion'],ev['sha256'],flush=True)
+            print('Checking '+cid,flush=True)
+            try:
+                entry=apps[cid]; folder=Path(td)/cid;folder.mkdir()
+                baseline=download(entry,folder)
+                if cid in ALREADY_LOW:
+                    report['apps'].append(validate_low(entry,baseline));continue
+                candidate,ev=repack(entry,baseline)
+                out=a.out/f"{cid}@{ev['candidateVersion']}.tgz";out.write_bytes(candidate)
+                # syntax-check the exact modified files from the staged archive
+                files=members(candidate)
+                for name in (LIFECYCLE,RUNTIME):
+                    f=folder/Path(name).name;f.write_bytes(files[name][1])
+                    subprocess.run(['node','--check',str(f)],check=True)
+                report['apps'].append(ev);print(cid,ev['candidateVersion'],ev['sha256'],flush=True)
+            except Exception as exc:
+                errors.append({'id':cid,'error':str(exc)})
+                print(cid,'FAILED',str(exc),flush=True)
+    report['errors']=errors
     (a.out/'qualification.json').write_bytes(js(report))
+    require(not errors,'One or more exact packages failed qualification; see qualification.json')
 if __name__=='__main__':main()

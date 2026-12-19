@@ -37,6 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/build_foreground_cpu20.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: foreground-cpu20-candidates-${{ github.sha }}
           path: foreground-cpu20-dist/
