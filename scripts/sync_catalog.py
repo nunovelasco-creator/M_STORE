@@ -299,10 +299,15 @@ def main():
         raise ValueError('Refusing to publish empty catalog')
     # Preserve previously published sources on an accidental disappearance.
     prev=ROOT/'status.json'
+    previous_foreground_status = None
     if prev.exists():
         old=json.loads(prev.read_text())
         check_previous_sources(old, status, conf)
-    for name,obj in [('catalog.json',catalog),('status.json',{'sources':status,'component_sources':owners})]:
+        previous_foreground_status = old.get('foreground_cpu20')
+    new_status={'sources':status,'component_sources':owners}
+    if previous_foreground_status is not None:
+        new_status['foreground_cpu20']=previous_foreground_status
+    for name,obj in [('catalog.json',catalog),('status.json',new_status)]:
         p=ROOT/name; tmp=p.with_suffix('.tmp')
         tmp.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
         tmp.replace(p)

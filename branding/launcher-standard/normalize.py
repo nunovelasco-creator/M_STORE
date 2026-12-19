@@ -235,6 +235,14 @@ def main():
     previous=json.loads(prior_path.read_text())
     status=Path('status.json')
     st=json.loads(status.read_text())
+    foreground_pins_path = Path('tools/foreground_policy/active-pins.json')
+    foreground_pins = None
+    if foreground_pins_path.exists():
+        import sys
+        sys.path.insert(0,str(foreground_pins_path.parent.resolve()))
+        from pins import restore as restore_foreground, apply as apply_foreground
+        foreground_pins=json.loads(foreground_pins_path.read_text())
+        previous=restore_foreground(previous,st,foreground_pins)
     # Persistent evidence is kept separately from source qualification pins.
     ep=Path('branding/launcher-standard/evidence.json')
     prior_evidence=json.loads(ep.read_text()) if ep.exists() else {}
@@ -244,6 +252,8 @@ def main():
     write(Path('branding/launcher-standard/baseline.json'),raw)
     write(ep,proof)
     st['launcher_normalization']={'nativeCanvas':[SIZE,SIZE],'maxArtwork':[ART,ART],'components':proof}
+    if foreground_pins is not None:
+        output,st=apply_foreground(output,st,foreground_pins)
     write(raw_path,output)
     write(status,st)
 

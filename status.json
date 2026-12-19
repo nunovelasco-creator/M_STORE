@@ -188,12 +188,21 @@
   "experimental_channel": {
     "release": "https://github.com/nunovelasco-creator/M_STORE/releases/download/experimental-9da94bb0b72c/catalog.json",
     "components": {
-      "car_vitals": "2.28.22",
-      "dtc_scanner": "2.15.19",
+      "car_vitals": "2.28.24",
+      "dtc_scanner": "2.15.21",
       "mgu-deploy": "0.8.47",
       "mgu-python": "1.0.3",
       "idrive7-renderd": "2.1.19",
-      "mgu-inputgate": "1.2.2"
+      "mgu-inputgate": "1.2.2",
+      "cluster_themes": "0.19.16",
+      "dyno": "1.7.7",
+      "edrive": "2.11.32",
+      "live_adjustments": "0.9.32",
+      "live_data": "1.2.25",
+      "service": "1.7.15",
+      "sys_monitor": "1.0.15",
+      "warmup": "1.12.18",
+      "zf8hp": "1.5.26"
     },
     "physical_validation": "pending"
   },
@@ -583,6 +592,408 @@
           "package/rhmiData/variantGroups/Common/images/sys_monitor_icon.png"
         ],
         "physicalValidation": "pending"
+      }
+    }
+  },
+  "foreground_cpu20": {
+    "status": "published_experimental",
+    "qualification_run": 50501990407,
+    "qualification_commit": "9dc001dc4cad798d1f846dc0b0b552111c0b217f",
+    "release": "foreground-cpu20-20261219",
+    "physical_validation": "pending",
+    "components": {
+      "car_vitals": {
+        "version": "2.28.24",
+        "sha256": "bea327fb82039df21e08cfe31de3b78bf9e2b308372627dffd28b424a6e32636",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "cluster_themes": {
+        "version": "0.19.16",
+        "sha256": "d88704f1112f570b5ab705ff0243e392fa133f43ee3e8b56dc893adce253c52c",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "dtc_scanner": {
+        "version": "2.15.21",
+        "sha256": "cc1ed2acb4a75c8900d9f68c6d75b62262ff2a39240b49ccfceb3176904ec87c",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "dyno": {
+        "version": "1.7.7",
+        "sha256": "7405f2a5ca917ec48f98f4800461af989c459b9c787668f53a8161e925850a46",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "edrive": {
+        "version": "2.11.32",
+        "sha256": "718b71f75db7ad2d76dc43853e1578778229c24452f81547f224402c3fd09086",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "live_adjustments": {
+        "version": "0.9.32",
+        "sha256": "ffbedbe195c26633e75915495674e8b4d855886cf542752c84ad7d2e1b7ed211",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "live_data": {
+        "version": "1.2.25",
+        "sha256": "1d557c0bf947ff2eec2e072fd823bce37078a7f6f338937c249d63621b2d5396",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "service": {
+        "version": "1.7.15",
+        "sha256": "84cbd27ea5362368cab9dad2b4ff0fdef1af63c932458dc541e89faaf2b93eca",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "sys_monitor": {
+        "version": "1.0.15",
+        "sha256": "41148768feee44ad365f00061828e0c543d483d6f554977ea77006560a2bba5a",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "warmup": {
+        "version": "1.12.18",
+        "sha256": "7e2aaf42e84d52131778a576c8597d30afa686ef7dc9faadec76b740bc8c759c",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      },
+      "zf8hp": {
+        "version": "1.5.26",
+        "sha256": "6ba118de4f1c14de267ef64a59800254571e54dee3b8b0a939d8a4ba0d8e3b4e",
+        "cpuLimit": 20,
+        "autostart": false,
+        "shutdown": "MainApp inactive request; physical validation pending"
+      }
+    },
+    "underlyingCatalog": {
+      "cluster_themes": {
+        "id": "cluster_themes",
+        "kind": "app",
+        "title": "M_Cluster",
+        "description": "Redraws the instrument cluster: GT3 race dash, M-style, M view, Vector (with a music panel), Sport, Minimal, Track, Drag, Rally, Retro 80s, Cruise, Dyno (BMW-coloured readout tiles) or Ribbon (with holiday editions), with shift lights, boost, temps, tyres, a G-meter and a 0-60 timer | Reuses existing cluster-render 2.9.11. Physical coexistence unverified; use Off to restore BMW cluster; test parked.",
+        "version": "0.19.15",
+        "artifact": {
+          "name": "cluster_themes@0.19.15.tgz",
+          "size": 2403079,
+          "sha256": "afa0d5eff82ca793b98e1889cace4533cd1590ae1456efa269c0fb218f4bd446",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/cluster_themes%400.19.15.tgz"
+        },
+        "requires": {
+          "cluster-render": "2.9.11"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171.png",
+        "iconSha256": "0c61789b6711c7e83952fe6bf14f290b98b1371d8143f73729113d6758b4a171"
+      },
+      "edrive": {
+        "id": "edrive",
+        "kind": "app",
+        "title": "M_edrive",
+        "version": "2.11.31",
+        "description": "Real electric range (plug-in hybrids and fully electric cars such as the iX3), live battery power, cells and climate power, HV battery health (SOH) and energy, last charge, charge log, the 12 V battery (charge, voltage, what it does, regen, history) and a home-screen widget; on a 48 V mild hybrid its 48 V battery and DC/DC converter | HV SOC/SOH display offsets. Experimental; test parked.",
+        "author": "cauliflowermossgrape and contributors; M_edrive adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.19"
+        },
+        "mguHmi": [
+          "ID7",
+          "ID8"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_edrive",
+            "description": "为插电混动和纯电动车（如 iX3）估算实际纯电续航，显示实时电池功率、电芯、空调功耗、高压电池健康状态（SOH）、电量、上次充电和充电记录。还提供 12 V 电池电量、电压、工作状态、能量回收和历史记录，以及主屏幕小组件。48 V 轻混车型可查看 48 V 电池和 DC/DC 转换器数据。"
+          }
+        },
+        "artifact": {
+          "name": "edrive@2.11.31.tgz",
+          "size": 1421992,
+          "sha256": "d2492ee1aaddfbe079297d66a271cd280ca0b65ea30ea9f87f89810a71118dbc",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/edrive%402.11.31.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474.png",
+        "iconSha256": "4819bc2914be146a251b6c735ec50f8c6ef480058d6892e94e0015d6f6d29474"
+      },
+      "service": {
+        "id": "service",
+        "kind": "app",
+        "title": "M_Service",
+        "version": "1.7.14",
+        "description": "Service requirements from the instrument cluster: oil, brakes, brake fluid, vehicle check, inspection - distance, date, details; brake fluid and vehicle check reset; your own intervals, wheels, the 12 V battery, refuels, parts and milestones | M_Service branding. Experimental; test parked.",
+        "author": "cauliflowermossgrape and contributors; M_Service adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.19"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_Service",
+            "description": "读取仪表盘的机油、制动、制动液、车辆检查和年检保养提示，显示剩余里程、日期和详情。支持重置制动液和车辆检查项目，还可记录自定义保养周期、车轮、12 V 电池、加油、零件和里程节点。"
+          }
+        },
+        "artifact": {
+          "name": "service@1.7.14.tgz",
+          "size": 1364063,
+          "sha256": "0aafdba5db79f62e2f64cf0ba39618894cb5daf0a5a4e2d4d67df5ffd74b81c1",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/service%401.7.14.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f.png",
+        "iconSha256": "8d70f6eb58034b3731e500cf3e5db5d58993204401b9581a19c6e7629045212f"
+      },
+      "warmup": {
+        "id": "warmup",
+        "kind": "app",
+        "title": "M_WarmUp",
+        "version": "1.12.17",
+        "description": "Oil and coolant warm-up calculator (time to ready), ready for harder driving, safe rev limit, turbo cool-down, a cold start counter, and each drive summed up, compared and before / after a change | M_STORE branding; physical MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_WarmUp adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.19"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_WarmUp",
+            "description": "根据机油和冷却液温度估算剩余暖机时间，提示何时可提高负荷，并提供安全转速上限、涡轮冷却倒计时和冷启动计数。支持汇总并比较每次行程，以及对比调整前后的数据。"
+          }
+        },
+        "artifact": {
+          "name": "warmup@1.12.17.tgz",
+          "size": 1364597,
+          "sha256": "43aae9fcb7fbea0fa852ee136d7bb3ebd492b760eaa86284ef15aaf43b525792",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/warmup%401.12.17.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812.png",
+        "iconSha256": "576ae19a049fe284a3878c680b6c1ffa9f3bfc55ac74a316255576bf511e7812"
+      },
+      "car_vitals": {
+        "id": "car_vitals",
+        "kind": "app",
+        "title": "M_HEALT",
+        "version": "2.28.23",
+        "description": "Live engine, thermal, intake / fuel / ignition, tyre and chassis gauges | M_HEALT branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_HEALT adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.18",
+          "mgu-inputgate": "1.1.0"
+        },
+        "mguHmi": [
+          "ID7",
+          "ID8"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_HEALT",
+            "description": "实时显示发动机、温度、进气、燃油、点火、轮胎和底盘数据。"
+          }
+        },
+        "artifact": {
+          "name": "car_vitals@2.28.23.tgz",
+          "size": 1582371,
+          "sha256": "bcfddf1cb9427ce1bf3d8dfc76c4155feb1afc43a1ce0f9bb925626da4044507",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/car_vitals%402.28.23.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf.png",
+        "iconSha256": "8e3fc5b343d5312d73951445457f1de2471a208c22121a8678c3b24f2a1da6cf"
+      },
+      "dtc_scanner": {
+        "id": "dtc_scanner",
+        "kind": "app",
+        "title": "M_Scanner",
+        "version": "2.15.20",
+        "description": "Read and clear fault memory of every control unit, what each unit kept about a fault, how fast units answer, plus active Check Control messages and values that do not fit together or arrive late | Results and counters show active or pending faults and respect local exclusions. Experimental; test parked. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_Scanner adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.18",
+          "mgu-inputgate": "1.1.0"
+        },
+        "mguHmi": [
+          "ID7",
+          "ID8"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_Scanner",
+            "description": "读取和清除各控制单元的故障码，查看故障记录和响应速度，同时显示当前的 Check Control 提示以及不一致或延迟的数据。"
+          }
+        },
+        "artifact": {
+          "name": "dtc_scanner@2.15.20.tgz",
+          "size": 4776383,
+          "sha256": "5424a5dc98896f1d5813fac6290f404146a918ea657dc7afce75f32b566a604f",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/dtc_scanner%402.15.20.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282.png",
+        "iconSha256": "dbc43eb5300bffb2352dda4655a222a6f6ce3e49a902d76b33e4ffe7f7f89282"
+      },
+      "dyno": {
+        "id": "dyno",
+        "kind": "app",
+        "title": "M_Dyno",
+        "version": "1.7.6",
+        "description": "Power and torque curves from a full-throttle pull, saved and compared | M_Dyno branding. Experimental; acceleration testing in a controlled environment. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_Dyno adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.15"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_Dyno",
+            "description": "记录全油门加速时的功率和扭矩曲线，支持保存和对比。"
+          }
+        },
+        "artifact": {
+          "name": "dyno@1.7.6.tgz",
+          "size": 1317940,
+          "sha256": "6eea52243b3debf9e740b1df6daad287d1c2a5cc591d97a5f348ddc8216ea50f",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/dyno%401.7.6.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2.png",
+        "iconSha256": "b7149d6026a48d80dc162ad870961ab635023735d08da8e17504d27f00b180a2"
+      },
+      "live_data": {
+        "id": "live_data",
+        "kind": "app",
+        "title": "M_signals",
+        "version": "1.2.24",
+        "description": "Read-only live values from the car and its control units, a trip computer with fuel cost, and gauge screens of your own, one of them as the home-screen widget | M_signals branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_signals adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.18",
+          "mgu-inputgate": "1.1.0"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_signals",
+            "description": "只读查看车辆和控制单元实时数据，提供带燃油费用的行程电脑、自定义仪表页面和主屏幕小组件。"
+          }
+        },
+        "artifact": {
+          "name": "live_data@1.2.24.tgz",
+          "size": 1428453,
+          "sha256": "428770f679b0180836e2c004405bd9febe6d85ffbc68b66b369511e4eeeb1f6a",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/live_data%401.2.24.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712.png",
+        "iconSha256": "d70a2d70c02c2928211724ea2c96962292ee230224ad7addbab5566a295d6712"
+      },
+      "zf8hp": {
+        "id": "zf8hp",
+        "kind": "app",
+        "title": "M_Transmition",
+        "version": "1.5.25",
+        "description": "Transmission Config, experimental ZF 8HP monitor: live data, clutch fill adaptations, shift maps and temperature history | M_Transmition branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_Transmition adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.18",
+          "mgu-inputgate": "1.1.0"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_Transmition",
+            "description": "实验性 ZF 8HP 变速箱监测，显示实时数据、离合器充油适应值、换挡图和温度历史。"
+          }
+        },
+        "artifact": {
+          "name": "zf8hp@1.5.25.tgz",
+          "size": 1319335,
+          "sha256": "7bad21edfd0f1d40672082e8d780022a599cf1f0abe32422f4ca0baec1625efb",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/zf8hp%401.5.25.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19.png",
+        "iconSha256": "d9c15a2dc177795bbfc6e9fa5f19336c476288ed432db1b239e5e5011cfbef19"
+      },
+      "live_adjustments": {
+        "id": "live_adjustments",
+        "kind": "app",
+        "title": "M_Engine",
+        "version": "0.9.31",
+        "description": "Engine Config for BMW MGU ID7. Exhaust Flap: OEM, OPEN and CLOSE over the car's own diagnostic link, or following the driving mode (Sport open, Eco Pro closed); held against the DME's timeout, Close handed back above a set engine speed. With BM3 or MHD picked in Settings: engine map switching, burbles, ASD and Max Cooling. Experimental: xDrive off until the ignition cycle (DSC LMV_FUNKTION), behind its own setting | M_Engine branding. Experimental; test parked. | Experimental: parked MGU validation pending.",
+        "author": "cauliflowermossgrape and contributors; M_Engine adaptation by nunovelasco-creator",
+        "requires": {
+          "idrive7-renderd": "2.1.18",
+          "mgu-inputgate": "1.1.0"
+        },
+        "mguHmi": [
+          "ID7"
+        ],
+        "uninstallable": true,
+        "texts": {
+          "zh-CN": {
+            "title": "M_Engine",
+            "description": "适用于 BMW MGU ID7。可通过原车诊断连接开启或关闭排气阀门、交回原厂控制，或按驾驶模式控制（Sport 开启，Eco Pro 关闭）。持续保持设定以防 DME 超时恢复，超过设定转速时解除强制关闭。选用 BM3 或 MHD 后可切换发动机程序，调整排气回火、ASD 和最大冷却。实验性 xDrive 关闭功能有独立开关，重新点火后恢复。"
+          }
+        },
+        "artifact": {
+          "name": "live_adjustments@0.9.31.tgz",
+          "size": 1520410,
+          "sha256": "e9a7bc6f0e97f509b41f7d92f3ca3d3d96f0a2aa1938097f6af125ebd2ef4dc0",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/live_adjustments%400.9.31.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f.png",
+        "iconSha256": "372566e4c0541cc3b0485174553d6207f400b0ee4991dfd21f13b7635274878f"
+      },
+      "sys_monitor": {
+        "id": "sys_monitor",
+        "kind": "app",
+        "title": "M_System",
+        "description": "What uses the head unit's memory and processor: free RAM, a live history, and every app and program with the memory it takes. Read only. | Experimental: parked MGU validation pending.",
+        "version": "1.0.14",
+        "mguHmi": [
+          "ID7"
+        ],
+        "requires": {
+          "idrive7-renderd": "2.1.7",
+          "mgu-inputgate": "1.0.0"
+        },
+        "uninstallable": true,
+        "artifact": {
+          "name": "sys_monitor@1.0.14.tgz",
+          "size": 734410,
+          "sha256": "035c142b98542537cc3e60fca64033ff94ea3412005d60eb638618009b8db2f3",
+          "url": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/sys_monitor%401.0.14.tgz"
+        },
+        "icon": "https://github.com/nunovelasco-creator/M_STORE/releases/download/packages-35febc2ed16df9efeb6c/icon-eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c.png",
+        "iconSha256": "eec55dfce9c346b8146f5b97b30fd0426a0432913fe8b7384ec2890c02709e0c"
       }
     }
   }
