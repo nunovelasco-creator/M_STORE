@@ -62,7 +62,7 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 > Automatically generated from source, releases and catalog. This does not imply physical MGU validation. The descriptive sections below preserve project history.
 
-- **Latest change on main:** [33be4961](https://github.com/nunovelasco-creator/M_STORE/commit/33be4961cac3f0ed814a2dea0468594afcab23f6) — 2026-12-19
+- **Latest change on main:** [7d378650](https://github.com/nunovelasco-creator/M_STORE/commit/7d3786505ed61925357e8bb08b1375f1de6c59b8) — 2026-12-19
 - **Code and history:** [Commits](https://github.com/nunovelasco-creator/M_STORE/commits/main) · [Releases](https://github.com/nunovelasco-creator/M_STORE/releases) · [Tests / Actions](https://github.com/nunovelasco-creator/M_STORE/actions)
 
 ### M_STORE catalog — published status
@@ -74,27 +74,27 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 | M&#95;Tube Player | 1.2.0 | Dependency |
 | M&#95;Tube SABR Player 1.0 | 1.0.0 | Dependency |
 | Maps on cluster | 2.9.8 | Dependency |
-| M&#95;Cluster | 0.19.15 | Available in catalog |
-| M&#95;edrive | 2.11.31 | Available in catalog |
+| M&#95;Cluster | 0.19.16 | Experimental — physical validation pending |
+| M&#95;edrive | 2.11.32 | Experimental — physical validation pending |
 | M&#95;Tube | 2.0.5 | Available in catalog |
 | M&#95;Rline Diag | 2.1.38 | Available in catalog |
 | Maps on cluster | 0.7.1 | Available in catalog |
-| M&#95;Service | 1.7.14 | Available in catalog |
-| M&#95;WarmUp | 1.12.17 | Available in catalog |
+| M&#95;Service | 1.7.15 | Experimental — physical validation pending |
+| M&#95;WarmUp | 1.12.18 | Experimental — physical validation pending |
 | M&#95;OEM Probe | 0.3.0 | Dependency |
 | M&#95;OEM Visibility Lab | 0.4.3 | Available in catalog |
-| M&#95;HEALT | 2.28.23 | Experimental — physical validation pending |
-| M&#95;Scanner | 2.15.20 | Experimental — physical validation pending |
+| M&#95;HEALT | 2.28.24 | Experimental — physical validation pending |
+| M&#95;Scanner | 2.15.21 | Experimental — physical validation pending |
 | mgu-deploy | 0.8.47 | Dependency |
 | mgu-python | 1.0.3 | Dependency |
 | idrive7-renderd | 2.1.19 | Dependency |
 | mgu-inputgate | 1.2.2 | Dependency |
-| M&#95;Dyno | 1.7.6 | Available in catalog |
+| M&#95;Dyno | 1.7.7 | Experimental — physical validation pending |
 | M&#95;LED | 2.8.20 | Available in catalog |
-| M&#95;signals | 1.2.24 | Available in catalog |
-| M&#95;Transmition | 1.5.25 | Available in catalog |
-| M&#95;Engine | 0.9.31 | Available in catalog |
-| M&#95;System | 1.0.14 | Available in catalog |
+| M&#95;signals | 1.2.25 | Experimental — physical validation pending |
+| M&#95;Transmition | 1.5.26 | Experimental — physical validation pending |
+| M&#95;Engine | 0.9.32 | Experimental — physical validation pending |
+| M&#95;System | 1.0.15 | Experimental — physical validation pending |
 | M&#95;Vision AI | — | Preparing release package |
 | M&#95;Cockpit Plus | — | Withdrawn — V2.0 validation pending |
 
@@ -102,14 +102,14 @@ M_Hub is a separate Windows preview; no new approved icon is recorded in its rep
 
 ### Recent changes
 
+- [7d378650](https://github.com/nunovelasco-creator/M_STORE/commit/7d3786505ed61925357e8bb08b1375f1de6c59b8) · 2026-12-19 — Publish owner-authorized CPU 20 foreground-only experimental updates
+- [7d94fc62](https://github.com/nunovelasco-creator/M_STORE/commit/7d94fc62962e9b9612a9f971c41c9c3543fe8fc6) · 2026-12-19 — Sync verified public application catalogs
 - [33be4961](https://github.com/nunovelasco-creator/M_STORE/commit/33be4961cac3f0ed814a2dea0468594afcab23f6) · 2026-12-19 — Sync verified public application catalogs
 - [9c7d0564](https://github.com/nunovelasco-creator/M_STORE/commit/9c7d0564220ac29575db648e12ca513aad753c53) · 2026-12-18 — Sync verified public application catalogs
 - [9665d096](https://github.com/nunovelasco-creator/M_STORE/commit/9665d0963a53ad71afff81912a775a4cc29a0af1) · 2026-12-18 — Enable verified dependency monitoring on main with frozen M&#95;Tube safeguards
 - [88bc4898](https://github.com/nunovelasco-creator/M_STORE/commit/88bc4898314f719ee4a1d058eb24c7da03f8eb0f) · 2026-12-18 — Sync verified public application catalogs
 - [595dac2a](https://github.com/nunovelasco-creator/M_STORE/commit/595dac2a90178066b77b997ab3c890ccf35f4577) · 2026-12-18 — Verify retained qualified diagnostic during launcher reuse without accepting arbitrary prereleases
 - [2fadd326](https://github.com/nunovelasco-creator/M_STORE/commit/2fadd32692f6e3dca74ab492c7c569a719687ce1) · 2026-12-18 — Admit exact previously qualified M&#95;System CPU Log 1.0.13 pin in catalog synchronization
-- [765cb43b](https://github.com/nunovelasco-creator/M_STORE/commit/765cb43b8d84b6fa6802b186d42cbc6c6be17436) · 2026-12-18 — Fix central validation of exact qualified Redline diagnostic 2.1.38 without relaxing prerelease checks
-- [7a11f395](https://github.com/nunovelasco-creator/M_STORE/commit/7a11f395bc06454e570c9e2ff2e75b7852bbbbf9) · 2026-12-18 — docs: showcase all approved HD app icons and refresh central catalog status
 
 <!-- M-DOCS:END -->
 
